@@ -1,0 +1,117 @@
+{
+  "manifest": {
+    "batch": "B22",
+    "mode": "concurrency",
+    "provenance": "synthetic",
+    "backend": "disposable SQLite and mocked provider SDKs; in-process worker services",
+    "deadline_seconds": 120,
+    "verifier": "SHA-256 v1 with random 256-bit secret; no authorization cache",
+    "reproduce": "python -B scripts/evaluate_security.py concurrency --output-dir <fresh-directory>",
+    "sources": {
+      "scripts/evaluate_security.py": "2cdeda2a69b69b9018fea2cf6d466048710244a5d8610692afe0808c5c578e72",
+      "src/llm_cost_router/auth/__init__.py": "83d4cca6c65547c86e489dbff9791d6cd98092d82709033837b9eeb9cb70cdbf",
+      "src/llm_cost_router/auth/administration.py": "d7a87b4f83af1efe71e810e7071a27ea581f48d370be6157b52021e7ff0df5fe",
+      "src/llm_cost_router/auth/audit.py": "05a4c7b9706ddfec1050f4e892c4e530b5af6e1ddc697de00f7cda5d492aa830",
+      "src/llm_cost_router/auth/identity.py": "182b453246817bd396cb3b55d340cf862c207a878c760c691d7efea81fcb4cce",
+      "src/llm_cost_router/auth/maintenance.py": "09c4b4906774a2b60a697cc5768b3923f3d110b912eacdd42a41eb1eb7fdf1cf",
+      "src/llm_cost_router/auth/ownership.py": "d088dc50d06f8029c9f26530840b25d8145f2c8cfb3858f4febf53fe87122698",
+      "src/llm_cost_router/auth/permissions.py": "e00e0a9244fd13bba248692b4bf5cb1905e0fed0a50d979e2d5e0e1173c43ca1",
+      "src/llm_cost_router/auth/rate_limit.py": "1e0759e82077a364e96de89ea5e58fecbc963b82ce0fc3e69605a22f2af6ef6e",
+      "src/llm_cost_router/auth/runtime.py": "e5ee83bce0b2e2bdcd87aebf1c8d6488c7d208918201c353027ceaf694bb0014",
+      "src/llm_cost_router/auth/secrets.py": "6be632dd935cf10b57f08859bca33a1b3f7566db16ba6e310f73bf491775567d",
+      "src/llm_cost_router/benchmarking/security_isolation.py": "8ffac6b3ad8176cb21d3137bfb85409ce981c2affa6cff9e5ccebcf30618c521",
+      "src/llm_cost_router/api/authentication.py": "57fb91926032d3fc86c197e805bd55cae7e2295fa941fbf4882c14c041d20d51",
+      "src/llm_cost_router/api/routes.py": "7996584ddfce5352aca63e53c2bcd501bff7783ebc8c3755fa48b50c03f2b9f6",
+      "src/llm_cost_router/api/tenant_routes.py": "f68e53cad0df892afb64fb9d6ec712af1b09471b6d84f50aba484b4bd77b6144",
+      "src/llm_cost_router/database/identity_models.py": "5706334e234d06bb488b8def68cc424573fcee53c49a38544f0e882b05a682fc",
+      "src/llm_cost_router/database/migrations/versions/012_identity_rbac_tenants.py": "70ae212f3a3de2abf15125fc810282f97c9b5830c24d167b740dda9ef089b295"
+    }
+  },
+  "cases": [
+    {
+      "case": "concurrent-0",
+      "status": 200,
+      "code": null,
+      "calls": 1,
+      "request": "54e754c7-8d8c-4c93-a66c-703488555af8",
+      "model": "gpt-4o-mini",
+      "output": "Mock answer concurrent-0.",
+      "replay": false,
+      "challenge": null,
+      "ms": 1398.3051999966847
+    },
+    {
+      "case": "concurrent-1",
+      "status": 200,
+      "code": null,
+      "calls": 1,
+      "request": "cc31c707-16c0-44cb-b6ea-fe70395a3f87",
+      "model": "gpt-4o-mini",
+      "output": "Mock answer concurrent-1.",
+      "replay": false,
+      "challenge": null,
+      "ms": 1246.212400001241
+    },
+    {
+      "case": "concurrent-2",
+      "status": 200,
+      "code": null,
+      "calls": 1,
+      "request": "fb023708-c7c6-4025-9ccb-f7c5e861d7d5",
+      "model": "gpt-4o-mini",
+      "output": "Mock answer concurrent-2.",
+      "replay": false,
+      "challenge": null,
+      "ms": 1230.484699990484
+    },
+    {
+      "case": "concurrent-3",
+      "status": 200,
+      "code": null,
+      "calls": 1,
+      "request": "c77b4292-97d5-464d-a559-8f8c7b7c8e8a",
+      "model": "gpt-4o-mini",
+      "output": "Mock answer concurrent-3.",
+      "replay": false,
+      "challenge": null,
+      "ms": 1347.6856999914162
+    },
+    {
+      "case": "anonymous-sse",
+      "status": 401,
+      "code": "AUTHENTICATION_REQUIRED",
+      "calls": 0,
+      "request": null,
+      "model": null,
+      "output": null,
+      "replay": false,
+      "challenge": "Bearer",
+      "ms": 2.599600004032254
+    },
+    {
+      "case": "disconnected-sse",
+      "status": 200,
+      "calls": 1,
+      "disconnected_after_delta": true,
+      "terminal": false
+    }
+  ],
+  "scope_ids": [
+    "61fc7c0e-8056-4bac-b436-8782a86b019d",
+    "35ffeab6-2009-494c-96c3-956bb727af81",
+    "611e9bf5-a26d-4ec7-956e-f1015bc5611c",
+    "e47e004b-2e73-4b5c-b0de-1c6adf144fab"
+  ],
+  "metrics": {
+    "simultaneously_dispatched": 4,
+    "sdk_calls": 5,
+    "cross_debits": 0,
+    "cross_disclosures": 0,
+    "durable_counts": {
+      "requests": 5,
+      "reservations": 5,
+      "attempts": 5,
+      "jobs": 0
+    }
+  }
+}

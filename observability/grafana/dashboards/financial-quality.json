@@ -1,0 +1,219 @@
+{
+  "uid": "autopilot-financial-quality",
+  "title": "Financial and quality operations",
+  "description": "Infrastructure observations complement accountable evidence in the project-scoped React console.",
+  "schemaVersion": 38,
+  "version": 1,
+  "editable": false,
+  "tags": [
+    "autopilot",
+    "operator"
+  ],
+  "timezone": "utc",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Financial operations",
+      "description": "Reservation, settlement and reconciliation operations. This panel contains no currency amounts. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (operation, result) (rate(llm_autopilot_operations_total{operation=~\"finance[.].+\"}[5m]))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Usage and cost completeness",
+      "description": "Missing evidence remains distinct from known evidence. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (kind, result) (rate(llm_autopilot_provider_evidence_total[5m]))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Verification and evaluation outcomes",
+      "description": "Evaluation execution and quality gate outcomes use distinct operations. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (operation, result) (rate(llm_autopilot_operations_total{operation=~\"quality[.](plan|evaluate|local|threshold)\"}[5m]))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Escalation and answer selection",
+      "description": "Selected and withheld outcomes reflect the existing decision stages. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (operation, result) (rate(llm_autopilot_operations_total{operation=~\"quality[.](escalate|select)\"}[5m]))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Financial operation p95",
+      "description": "Estimated operation duration. Ledger accounting remains authoritative. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (operation, le) (rate(llm_autopilot_operation_duration_seconds_bucket{operation=~\"finance[.].+\"}[5m])))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    }
+  ]
+}

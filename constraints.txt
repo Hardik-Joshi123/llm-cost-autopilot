@@ -1,0 +1,42 @@
+# LLM Cost Autopilot — Direct Dependency Constraints
+# Note: This file documents tested direct dependency version constraints.
+# It is NOT an automated full-transitive lockfile and is not automatically consumed
+# by the installation workflow (which relies on pyproject.toml).
+# Usage (optional): pip install -c constraints.txt -e ".[dev]"
+
+# Core Runtime
+fastapi==0.162.0
+uvicorn==0.54.0
+pydantic==2.14.2
+pydantic-settings==2.1.0
+pyyaml==6.0.2
+python-dotenv==1.0.0
+openai==3.45.0
+anthropic==2.4.0
+google-genai==2.34.0
+httpx==0.28.1
+psycopg2-binary==2.9.9
+sqlalchemy==2.0.23
+alembic==1.20.1
+redis==5.0.1
+celery==5.3.4
+cryptography==45.0.4
+opentelemetry-api==1.45.2
+opentelemetry-sdk==1.45.2
+opentelemetry-exporter-otlp-proto-common==1.45.2
+prometheus-client==0.19.0
+
+
+# Machine Learning (extra: ml)
+scikit-learn==1.9.1
+joblib==1.6.0
+
+# Dashboard (extra: dashboard)
+streamlit==1.52.1
+pandas==2.3.3
+plotly==7.1.0
+
+# Testing (extra: test)
+pytest==8.4.2
+pytest-asyncio==0.21.1
+pytest-cov==7.1.0

@@ -1,0 +1,13 @@
+services:
+  web:
+    command: [tls]
+    environment:
+      AUTOPILOT_PUBLIC_HOST: ${AUTOPILOT_PUBLIC_HOST:?Set the operator HTTPS hostname}
+    ports: !override
+      - "${AUTOPILOT_PUBLIC_BIND:?Set a host IP for public traffic}:80:8080"
+      - "${AUTOPILOT_PUBLIC_BIND:?Set a host IP for public traffic}:443:8443"
+    secrets: [site_certificate, site_key]
+
+secrets:
+  site_certificate: {file: "${AUTOPILOT_TLS_DIR:?Set the operator TLS directory}/site_certificate"}
+  site_key: {file: "${AUTOPILOT_TLS_DIR:?Set the operator TLS directory}/site_key"}

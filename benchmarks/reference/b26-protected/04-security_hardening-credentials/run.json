@@ -1,0 +1,52 @@
+{
+  "manifest": {
+    "mode": "credentials",
+    "environment": "disposable SQLite, Redis protocol simulation and mocked SDKs",
+    "deadline_seconds": 120,
+    "command": "python -B scripts/evaluate_security_hardening.py credentials --output-dir <fresh-directory>",
+    "sources": {
+      "scripts/evaluate_security_hardening.py": "4416ac2c741e81d92aff2aab6092bea11d8e176ea2570a16941c3f9c00169cfc",
+      "src/llm_cost_router/auth/__init__.py": "83d4cca6c65547c86e489dbff9791d6cd98092d82709033837b9eeb9cb70cdbf",
+      "src/llm_cost_router/auth/administration.py": "d7a87b4f83af1efe71e810e7071a27ea581f48d370be6157b52021e7ff0df5fe",
+      "src/llm_cost_router/auth/audit.py": "05a4c7b9706ddfec1050f4e892c4e530b5af6e1ddc697de00f7cda5d492aa830",
+      "src/llm_cost_router/auth/identity.py": "182b453246817bd396cb3b55d340cf862c207a878c760c691d7efea81fcb4cce",
+      "src/llm_cost_router/auth/maintenance.py": "09c4b4906774a2b60a697cc5768b3923f3d110b912eacdd42a41eb1eb7fdf1cf",
+      "src/llm_cost_router/auth/ownership.py": "d088dc50d06f8029c9f26530840b25d8145f2c8cfb3858f4febf53fe87122698",
+      "src/llm_cost_router/auth/permissions.py": "e00e0a9244fd13bba248692b4bf5cb1905e0fed0a50d979e2d5e0e1173c43ca1",
+      "src/llm_cost_router/auth/rate_limit.py": "1e0759e82077a364e96de89ea5e58fecbc963b82ce0fc3e69605a22f2af6ef6e",
+      "src/llm_cost_router/auth/runtime.py": "e5ee83bce0b2e2bdcd87aebf1c8d6488c7d208918201c353027ceaf694bb0014",
+      "src/llm_cost_router/auth/secrets.py": "6be632dd935cf10b57f08859bca33a1b3f7566db16ba6e310f73bf491775567d",
+      "src/llm_cost_router/benchmarking/security_hardening.py": "e802a4df23e9ec1581597f28551931228dc324938c9491f139b7ae0f44763f47",
+      "src/llm_cost_router/api/authentication.py": "57fb91926032d3fc86c197e805bd55cae7e2295fa941fbf4882c14c041d20d51",
+      "src/llm_cost_router/workers/runtime.py": "3aaac3f93b23fe34a0f05b5e6570ee1f10082d7b532d2b0a88412b32fa475f9e",
+      "src/llm_cost_router/database/security_models.py": "bd6cc45e5b0d74274af8ba3611c1ac533bbdd56e81c835111492dd6493376ffa"
+    }
+  },
+  "tenant": "599a9be6-0b7f-4fa0-9ed7-a34455f069e1",
+  "project": "5e7d5ddf-29cf-4561-bdba-2242793dd281",
+  "original_credential": "469ffe9d-12b3-4e85-86da-a92129a6c19c",
+  "replacement_credential": "5963dd09-4481-42fc-8aea-6f02756386bb",
+  "metrics": {
+    "sdk_calls": 1,
+    "replays": 1,
+    "durable": {
+      "requests": 1,
+      "reservations": 1,
+      "attempts": 1,
+      "jobs": 0
+    },
+    "audit": {
+      "organization_bootstrapped": 1,
+      "project_created": 1,
+      "credential_issued": 2,
+      "budget_created": 1,
+      "budget_period_created": 1,
+      "authentication_accepted": 2,
+      "credential_revoked": 1,
+      "replay_access": 1,
+      "authentication_denied": 1,
+      "rate_limit_denied": 1,
+      "permission_denied": 1
+    }
+  }
+}

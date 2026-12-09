@@ -1,0 +1,24 @@
+{
+  "dataset": {
+    "id": "b12-quality",
+    "version": "1"
+  },
+  "expectations": 146,
+  "fixtures": 122,
+  "kind": {
+    "challenge": 12,
+    "negative": 47,
+    "partial": 6,
+    "positive": 57
+  },
+  "outcomes": {
+    "blocked": 1,
+    "completed": 117,
+    "empty": 2,
+    "incomplete": 1,
+    "truncated": 1
+  },
+  "provenance": "codex-synthetic-fixture-v1",
+  "sha256": "8b6ffe9be2acf0221b05367b7bb9599b4eb3ae9007b497260a7b0aef4fa76c40",
+  "version": "b12-responses-v1"
+}

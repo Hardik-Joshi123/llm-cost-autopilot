@@ -1,0 +1,3122 @@
+{
+  "manifest": {
+    "batch": "B20",
+    "mode": "diagnostics",
+    "provenance": "synthetic",
+    "source": "B19 actual ASGI workload and exact Decimal fixture",
+    "backend": "disposable SQLite or in-memory ranking",
+    "sources": {
+      "src/llm_cost_router/benchmarking/adaptive_foundation.py": "c0bfd7dd9ca2a79e11a8dbe2efaf01b9461a3b7a264cdb1e327328a90a8c7f73",
+      "scripts/evaluate_adaptive_foundation.py": "8175bf3cf864ba34d71a492f1577ae2c879d0691be8d5c2085a785334075280c"
+    },
+    "limitations": [
+      "SDK calls are scripted",
+      "Local timings are descriptive",
+      "No production or causal estimates"
+    ],
+    "reproduce": "python -B scripts/evaluate_adaptive_foundation.py diagnostics --output-dir <fresh-directory>"
+  },
+  "source": "B19 actual ASGI workload and exact Decimal fixture",
+  "source_manifest_sha256": "120548b6bcd8734518a830822e2f37a86a0115ccfdf7208611bd69eb138915fb",
+  "cases": {
+    "existing": [
+      {
+        "request": "460aa45a-376f-485c-8c2e-6b9ffa13ef11",
+        "original": "f2b29a05-cc4d-489c-8955-cc939ee5647d",
+        "delivered": "f2b29a05-cc4d-489c-8955-cc939ee5647d",
+        "decision": "f27ed4fd-7660-460e-aa8a-38ad41274af4",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": "0.0",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o"
+        ],
+        "hold_to_actual": [
+          null,
+          "0.000548"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "3e8d4201-5b5d-480c-892f-17380b34aaec",
+        "original": "f49cb017-0f1e-4f57-ab07-d9cea09fc4cb",
+        "delivered": "f49cb017-0f1e-4f57-ab07-d9cea09fc4cb",
+        "decision": "45289dbb-bc5a-42f8-98ba-3ce65d5aebfe",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": "16.00000000325963",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o"
+        ],
+        "hold_to_actual": [
+          null,
+          "0.000548"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "95374951-068f-4f6c-8d92-10c4a23df4e5",
+        "original": "aae719d5-dca5-454d-99d7-28aef5a21312",
+        "delivered": "aae719d5-dca5-454d-99d7-28aef5a21312",
+        "decision": "19752ff5-b849-4153-bf3b-c6a74bcadec3",
+        "policy": "96f58d1228c5a73c60556d644e3587da93e5ff49f51f78313ae656088c752914",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "predicted_quality_shortfall",
+            "severity": "information",
+            "evidence": "recorded"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": "0.0",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o"
+        ],
+        "hold_to_actual": [
+          null,
+          "0.000548"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "e5fc1216-ecef-4b09-8765-ba7e2137f122",
+        "original": "20b4f560-5c6e-4d52-8097-4ab7fa36a1c2",
+        "delivered": "20b4f560-5c6e-4d52-8097-4ab7fa36a1c2",
+        "decision": "62184754-6b32-495a-9572-21aaaf9c1f91",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": "0.0",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o"
+        ],
+        "hold_to_actual": [
+          null,
+          "0.000548"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "b6d548c1-31db-4aba-8b9f-e0b9fd8e2a2e",
+        "original": "3cd65c13-90c9-4f1c-bccc-7bbc7e9a5ce5",
+        "delivered": "3cd65c13-90c9-4f1c-bccc-7bbc7e9a5ce5",
+        "decision": "7d257507-5c0a-4200-8f62-f1c3cf4b0558",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": "0.0",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o"
+        ],
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "b34fe11d-9f73-47d1-92be-06f17c31c3dc",
+        "original": null,
+        "delivered": null,
+        "decision": "ec45066d-297c-438d-9bda-348c097876a0",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "blocked",
+        "findings": [
+          {
+            "code": "unbound_original",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "604faecd-b045-4c89-ad5a-e44f730e8f6f",
+        "original": "c4d13ebe-9bf1-41cf-a3e0-aa879c601706",
+        "delivered": "c4d13ebe-9bf1-41cf-a3e0-aa879c601706",
+        "decision": "ebfbda28-5fe1-4a06-870b-5b7ec557b4e2",
+        "policy": "bbd5c6e89452012f74529181468a127b3e11f54364bec9d8264420f5e15d3df5",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": "0.0",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 2,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o"
+        ],
+        "hold_to_actual": [
+          null,
+          "0.000548"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "597d4d9d-e09c-4b11-b633-e20bd9919515",
+        "original": "153571e3-eeeb-4dfe-b010-0c9a40e72f64",
+        "delivered": "153571e3-eeeb-4dfe-b010-0c9a40e72f64",
+        "decision": "9d102b9c-74b1-4c8c-beb9-46d8d268385a",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": "14.999999999417923",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o"
+        ],
+        "hold_to_actual": [
+          null,
+          "0.000548"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "1a487e11-344d-4514-aa97-87d450c19182",
+        "original": "7eece802-a668-408a-89f5-39baa63556f2",
+        "delivered": "7eece802-a668-408a-89f5-39baa63556f2",
+        "decision": "29d7512d-817b-4291-94d9-c3f4abad1462",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "latency_target_incompatible",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o"
+        ],
+        "hold_to_actual": [
+          null,
+          "0.000548"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "640d003d-d859-49f2-b725-89480901cb8c",
+        "original": "e847a90d-55f3-4bd5-b637-1d548548438a",
+        "delivered": "e847a90d-55f3-4bd5-b637-1d548548438a",
+        "decision": "06a051e8-8bd1-4ba4-8601-888ef9cd839f",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": "14.999999999417923",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o"
+        ],
+        "hold_to_actual": [
+          null,
+          "0.000548"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "7f739c00-ef98-4faa-8b3d-1f27ae737c3f",
+        "original": "75699868-5380-479b-801d-010672809fbf",
+        "delivered": "75699868-5380-479b-801d-010672809fbf",
+        "decision": "b57e880a-b234-4f1b-a564-9c91920ce07a",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": "16.00000000325963",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o"
+        ],
+        "hold_to_actual": [
+          null,
+          "0.000548"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "f9a51fd7-e855-4133-ad53-bb27968625ec",
+        "original": "987fba32-fb83-4a6e-9e62-9cf37723d23d",
+        "delivered": "987fba32-fb83-4a6e-9e62-9cf37723d23d",
+        "decision": "11953fd1-498b-4b13-9373-306747f3b4d9",
+        "policy": "d479f59782f63daec0d340a55de528f035c7ba9e8ee07be84c40e19547852fb5",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "latency_target_incompatible",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o"
+        ],
+        "hold_to_actual": [
+          null,
+          "0.000548"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "c2ad4e7e-3a5a-41f8-881c-968b3f0c703e",
+        "original": null,
+        "delivered": null,
+        "decision": "091eea0a-511f-4da4-b9ce-8e592b239f21",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "unbound_original",
+            "severity": "information",
+            "evidence": "unavailable"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "0b5ec536-df13-4381-bf6e-00de8c210bcb",
+        "original": "fd0eb9cd-22f1-4fff-9df6-ad85904414bb",
+        "delivered": "fd0eb9cd-22f1-4fff-9df6-ad85904414bb",
+        "decision": "1208bc8d-3a59-4435-ac02-52f3d5675a1d",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": "16.00000000325963",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o"
+        ],
+        "hold_to_actual": [
+          null,
+          "0.240400"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "0f1d5add-613f-48ae-888c-d21827cb3a23",
+        "original": "22d2ceff-2b11-449e-ba03-94f7f1ef82ce",
+        "delivered": "22d2ceff-2b11-449e-ba03-94f7f1ef82ce",
+        "decision": "40685b10-f511-429c-952e-b0896656e05a",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": "16.00000000325963",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o"
+        ],
+        "hold_to_actual": [
+          null,
+          "0.000548"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "42c49188-91af-4e64-8792-58f52b4b8ca6",
+        "original": "51b32d5a-1bd9-4eb0-8096-1684ae7cbaf9",
+        "delivered": "3b9ee405-b0db-46a6-ac7d-692151fb7fd3",
+        "decision": "f468e27c-5754-4cb0-9597-60b38e93daf4",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "operational_provider_failure",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "valid_decision_unfavorable_outcome",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "model_identity_incompatible",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "model_identity_incompatible",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o"
+        ],
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "5aae6661-c4fc-4437-8f1f-f27135644d4c",
+        "original": "7e76e692-97a9-4414-b8f2-74b90ba707ea",
+        "delivered": "be9f4c76-892e-4f56-9ff9-d30d7450ff44",
+        "decision": "7e531f73-488f-49bf-bd07-4f07291c396f",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "operational_provider_failure",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "valid_decision_unfavorable_outcome",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "model_identity_incompatible",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "model_identity_incompatible",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o"
+        ],
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "32ad3547-b285-44e8-b469-161416da456c",
+        "original": "f8bbff7d-48c7-4841-9b3a-769a262ac902",
+        "delivered": "237d333f-0668-415f-afae-4be3d45b4ede",
+        "decision": "185fbbf3-418f-4d51-a17b-f88b9a85443a",
+        "policy": "54f3932ef3e9ff0cf2cb2986b6a44b65286b6816b9ff125c0a2d6a3cf1fb38cd",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "incompatible_quality_evidence",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "verified_quality_shortfall",
+            "severity": "constraint",
+            "evidence": "recorded"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": "14.999999999417923",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "quality_method_incompatible",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          null,
+          "0.000088"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "aa175a5f-9ebf-4775-826f-e7956587f30d",
+        "original": "c13ed109-44c4-4497-9ba9-e52efd34fd3a",
+        "delivered": "711061ca-dc16-4f47-ad58-e2a6f7625328",
+        "decision": "0a87482b-3906-4919-be1c-d97e47537c54",
+        "policy": "54f3932ef3e9ff0cf2cb2986b6a44b65286b6816b9ff125c0a2d6a3cf1fb38cd",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "incompatible_quality_evidence",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "verified_quality_shortfall",
+            "severity": "constraint",
+            "evidence": "recorded"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": "15.999999988707714",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "quality_method_incompatible",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          null,
+          "0.000088"
+        ],
+        "version": "routing-diagnostics-v1"
+      }
+    ],
+    "guarded": [
+      {
+        "request": "54fbcf22-3431-44d5-99ac-1aa4182f0942",
+        "original": "c3595677-9939-43bd-b4cd-4ea6b80b4294",
+        "delivered": "c3595677-9939-43bd-b4cd-4ea6b80b4294",
+        "decision": "19056113-4c31-4a21-a434-6f1becc0e65c",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": "15.999999988707714",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o"
+        ],
+        "hold_to_actual": [
+          "0.004236",
+          "0.000548"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "334e2469-35ba-4904-a5d2-fdf91a96718e",
+        "original": null,
+        "delivered": null,
+        "decision": "ff4fcf45-8c6d-4cb8-8b85-8aa13dc429ab",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "63a93cfa-4b0b-45eb-9a9b-af3e8ee148fe",
+        "original": null,
+        "delivered": null,
+        "decision": "9db76827-a086-4f3f-90e4-24c6b2d04baf",
+        "policy": "96f58d1228c5a73c60556d644e3587da93e5ff49f51f78313ae656088c752914",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "predicted_quality_shortfall",
+            "severity": "information",
+            "evidence": "recorded"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "ad5cdfa1-e626-4afc-91a4-99321f3b843b",
+        "original": null,
+        "delivered": null,
+        "decision": "8f4a8f11-8005-435f-905a-d96789479a2f",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "91c2c49f-afa9-42d4-bb2e-c59b58740c2f",
+        "original": null,
+        "delivered": null,
+        "decision": "2a6611ac-efb1-4adc-91d5-a84c6e24da8b",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "5002ac95-15f0-4ebd-a83e-bbd933a4ba0e",
+        "original": null,
+        "delivered": null,
+        "decision": "7b0e8d65-4f70-47e8-8262-62b4d221e560",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "blocked",
+        "findings": [
+          {
+            "code": "unbound_original",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "2199d74a-e863-456f-b3bb-5b91dc2a6dd1",
+        "original": null,
+        "delivered": null,
+        "decision": "d9410d2e-3a03-4f85-ba5c-718699dafde9",
+        "policy": "bbd5c6e89452012f74529181468a127b3e11f54364bec9d8264420f5e15d3df5",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 2,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "7742b700-698d-4049-b947-7b419c1a45bf",
+        "original": null,
+        "delivered": null,
+        "decision": "712179e0-9d8a-4534-83c9-67580c6a0244",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "b4f78c25-8204-49e7-8a91-f761d75f1c64",
+        "original": null,
+        "delivered": null,
+        "decision": "84c25ba9-3163-4209-8dbf-de5cd3fca1e0",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "0c1be8ec-9859-4163-9782-7e24361b061f",
+        "original": null,
+        "delivered": null,
+        "decision": "89fbeb91-bdae-48ea-a8f6-fbae36e0add0",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "a3b6bf70-fc75-4c36-99aa-cbd35ba3b872",
+        "original": null,
+        "delivered": null,
+        "decision": "a101c849-c058-4e8d-86fb-307da949de0e",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "3b932617-4919-471c-8d9c-f3e3f350df02",
+        "original": null,
+        "delivered": null,
+        "decision": "05a385d3-8ccb-4d39-bbfc-cbb01889e8be",
+        "policy": "d479f59782f63daec0d340a55de528f035c7ba9e8ee07be84c40e19547852fb5",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "5ae6cebf-c051-40c8-81c4-8fd2b0b91ca0",
+        "original": null,
+        "delivered": null,
+        "decision": "6c5d32d5-77ef-46da-87c8-a06251ac0019",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "unbound_original",
+            "severity": "information",
+            "evidence": "unavailable"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "38680bd3-b4bb-45c3-aaf2-760ff1456152",
+        "original": null,
+        "delivered": null,
+        "decision": "16381d58-a1a5-4247-b63f-d96dcd1990b0",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "6122addf-7eb4-4b9d-9cda-d384604b280b",
+        "original": null,
+        "delivered": null,
+        "decision": "bf9845a5-f9ba-4668-88be-cd97fd77ba05",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "5ae885cc-8c4d-445a-9f62-ccb6578c500d",
+        "original": null,
+        "delivered": null,
+        "decision": "9286819d-0c95-406a-8960-111875ab2ca5",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "ba958b7a-c928-4bcc-92fb-9c0daf3df7e1",
+        "original": null,
+        "delivered": null,
+        "decision": "aa91851c-b6b1-4850-b4ff-6861ad7a9b43",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "66b98297-1db5-42ef-a7b2-3ed54c01f907",
+        "original": "160cc2e8-38ba-4071-bb72-9d712530c144",
+        "delivered": "737c47a1-6739-4ca0-89f6-9f9130b5bc96",
+        "decision": "a960d69d-1b70-4c63-b2c2-f02eedd08927",
+        "policy": "54f3932ef3e9ff0cf2cb2986b6a44b65286b6816b9ff125c0a2d6a3cf1fb38cd",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "incompatible_quality_evidence",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "verified_quality_shortfall",
+            "severity": "constraint",
+            "evidence": "recorded"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": "15.999999988707714",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "quality_method_incompatible",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          "0.000380",
+          "0.000088"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "2f12d516-da72-4c1b-93a3-bdb78d709d36",
+        "original": "86f3f21a-0690-4a4d-9d14-c02aa55f245d",
+        "delivered": null,
+        "decision": "b18efa3a-f2c0-4edb-a288-fd2dbd4339ac",
+        "policy": "54f3932ef3e9ff0cf2cb2986b6a44b65286b6816b9ff125c0a2d6a3cf1fb38cd",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "incompatible_quality_evidence",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "verified_quality_shortfall",
+            "severity": "constraint",
+            "evidence": "recorded"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": "16.00000000325963",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "quality_method_incompatible",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          "0.000380",
+          "0.000088"
+        ],
+        "version": "routing-diagnostics-v1"
+      }
+    ],
+    "budget-aware": [
+      {
+        "request": "28444226-6fac-497e-a399-2980e3da037e",
+        "original": "d1524fc4-e6ee-41f9-9a0b-d914dce3bf19",
+        "delivered": "d1524fc4-e6ee-41f9-9a0b-d914dce3bf19",
+        "decision": "5aca3ea2-b910-40e7-814e-aa0bfe1ef899",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "1200.0",
+            "actual": "14.999999999417923",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.87",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o"
+        ],
+        "hold_to_actual": [
+          "0.004236",
+          "0.000548"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "3fdfb134-339b-4e75-bfb2-7401c52c1ee2",
+        "original": "fdcc198e-4b60-4e8b-ab39-a09bad93647e",
+        "delivered": "fdcc198e-4b60-4e8b-ab39-a09bad93647e",
+        "decision": "5290d27d-4584-44c4-80b3-0c2257be170c",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": "0.0",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          "0.000316",
+          "0.000058"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "167e0b7e-9686-40e1-b092-35657b81a9f9",
+        "original": null,
+        "delivered": null,
+        "decision": "9ba01d90-03ec-47f5-8366-abaa534bfd84",
+        "policy": "96f58d1228c5a73c60556d644e3587da93e5ff49f51f78313ae656088c752914",
+        "disposition": "blocked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "predicted_quality_shortfall",
+            "severity": "information",
+            "evidence": "recorded"
+          }
+        ],
+        "predictions": [],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "b5d38fe5-4068-4acf-85b8-d013fe4c83a4",
+        "original": null,
+        "delivered": null,
+        "decision": "8d123b7a-3071-4770-970c-205223348860",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "blocked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          }
+        ],
+        "predictions": [],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "b1ab9e34-c636-4eea-82af-14534ee95640",
+        "original": "36f61db6-d437-42be-b410-ec2edadfd731",
+        "delivered": "36f61db6-d437-42be-b410-ec2edadfd731",
+        "decision": "6b45e866-aaa5-4e8a-8302-329e0612f7c3",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": "14.999999999417923",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          "0.000316",
+          "0.000058"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "c8e8140d-7d45-42ab-adc5-1f29d510a590",
+        "original": null,
+        "delivered": null,
+        "decision": "02411649-5e33-421d-b142-6aa6a73aad06",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "blocked",
+        "findings": [
+          {
+            "code": "unbound_original",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "d846eae1-62dc-41bf-aba8-b4cec3f9c76a",
+        "original": "5ac76baf-cc1a-4420-8228-82355b24e9ef",
+        "delivered": "5ac76baf-cc1a-4420-8228-82355b24e9ef",
+        "decision": "c8c94aa2-fd0b-495a-8591-7f814580a302",
+        "policy": "bbd5c6e89452012f74529181468a127b3e11f54364bec9d8264420f5e15d3df5",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": "16.00000000325963",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          "0.000316",
+          "0.000058"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "80dafbb4-dcd4-4881-8af9-924f25696a5c",
+        "original": null,
+        "delivered": null,
+        "decision": "5b6e00c5-8683-4f07-9bf8-7cf6400fead7",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "stale_budget_snapshot",
+            "severity": "review",
+            "evidence": "recorded"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "8209eb08-7821-45b9-8dd3-e5b420b8c7d5",
+        "original": "4f369b85-dfa2-47fc-b7ca-c72272b37821",
+        "delivered": "4f369b85-dfa2-47fc-b7ca-c72272b37821",
+        "decision": "3d4a959b-b2f9-458b-828d-55a25aefa241",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": null,
+            "matching": "latency_target_incompatible",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          "0.000316",
+          "0.000058"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "488c0731-dd7e-479e-907d-fd481daa82eb",
+        "original": null,
+        "delivered": null,
+        "decision": "e201939e-5b38-4eab-951f-9fb23c42ebdd",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "stale_budget_snapshot",
+            "severity": "review",
+            "evidence": "recorded"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "1514a4f1-968e-4ea0-b6e7-6d5f240f329a",
+        "original": "32a42716-6e88-4d87-8119-3fe394f4d735",
+        "delivered": "32a42716-6e88-4d87-8119-3fe394f4d735",
+        "decision": "5430f584-f37c-4639-b927-d33f6f42d36d",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": "46.999999991385266",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          "0.000316",
+          "0.000058"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "fb538a53-dc9a-42e1-b67c-a791a3781312",
+        "original": "3b2e9a82-6a70-48b6-a181-6dbf2255f2f8",
+        "delivered": "3b2e9a82-6a70-48b6-a181-6dbf2255f2f8",
+        "decision": "3ef396b8-5863-45f0-ae2f-44ddc9a7a73a",
+        "policy": "d479f59782f63daec0d340a55de528f035c7ba9e8ee07be84c40e19547852fb5",
+        "disposition": "ranked",
+        "findings": [],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": null,
+            "matching": "latency_target_incompatible",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          "0.000316",
+          "0.000058"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "54848266-1436-4edb-a73b-db0b65a6c0b4",
+        "original": "a3f78ab6-0a3c-4793-91cf-f588ceb2f580",
+        "delivered": "a3f78ab6-0a3c-4793-91cf-f588ceb2f580",
+        "decision": "ed3fca3c-e0e7-4a3f-8e55-7320be2bbffe",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": "14.999999999417923",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          "0.000316",
+          "0.000058"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "d277f56c-81de-424d-9780-04d032d29cb7",
+        "original": "b094e0ca-80a5-49a3-a516-d31fd122d3a2",
+        "delivered": "b094e0ca-80a5-49a3-a516-d31fd122d3a2",
+        "decision": "8371c003-1cc1-41c8-bc47-2748e4437832",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": "14.999999999417923",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          "0.000316",
+          "0.240008"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "4f24c1c5-96d0-42fb-aa66-a822c17b7e49",
+        "original": null,
+        "delivered": null,
+        "decision": "9f05de0e-21b4-4c77-986b-c3d1fddd5905",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "blocked",
+        "findings": [
+          {
+            "code": "financial_denial",
+            "severity": "information",
+            "evidence": "recorded"
+          }
+        ],
+        "predictions": [],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": null,
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "1f28537d-5f06-46ce-a81a-499f48ba753a",
+        "original": "edc4b061-36ea-4e75-bc09-43a21e3bd8b7",
+        "delivered": "b3b9c25b-a2c1-42cb-8a2b-45d6dff9b142",
+        "decision": "aabf4bcf-4a88-4b87-ab5f-96ee54d3f891",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "operational_provider_failure",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "valid_decision_unfavorable_outcome",
+            "severity": "information",
+            "evidence": "recorded"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": null,
+            "matching": "model_identity_incompatible",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "model_identity_incompatible",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          "0.000316",
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "beb000de-3d14-4823-8666-cf85f716f25b",
+        "original": "e9130372-3191-41bd-88c2-e964dc33f940",
+        "delivered": "415d877c-a916-440d-938e-b24162856340",
+        "decision": "7c90015a-eef5-4f95-bb51-12cde722a105",
+        "policy": "a491c1b5d2aae962a1a346bf16bebdbb46ab4e69c23d03d2e7f44741af5b5d04",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "operational_provider_failure",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "valid_decision_unfavorable_outcome",
+            "severity": "information",
+            "evidence": "recorded"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": null,
+            "matching": "model_identity_incompatible",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "model_identity_incompatible",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          "0.000316",
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "546f6b27-0cee-4e28-bdfe-3d570c7a6fc1",
+        "original": "3f7cae64-ffec-4331-9546-16c2382f2c97",
+        "delivered": "487cad18-d860-42d4-bab0-ff2019b88856",
+        "decision": "7b5e6997-c7e8-4dff-9534-c2d7260f4fda",
+        "policy": "54f3932ef3e9ff0cf2cb2986b6a44b65286b6816b9ff125c0a2d6a3cf1fb38cd",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "incompatible_quality_evidence",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "verified_quality_shortfall",
+            "severity": "constraint",
+            "evidence": "recorded"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": "14.999999999417923",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "quality_method_incompatible",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          "0.000380",
+          "0.000088"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "9601eee6-0ffc-47a5-b0e8-54178d5d5067",
+        "original": "aac4e9ae-deb1-4eb9-bafb-44bfed365b87",
+        "delivered": null,
+        "decision": "1b0f8711-4cd0-4a81-bfd3-e4e39b30b896",
+        "policy": "54f3932ef3e9ff0cf2cb2986b6a44b65286b6816b9ff125c0a2d6a3cf1fb38cd",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "incompatible_quality_evidence",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "verified_quality_shortfall",
+            "severity": "constraint",
+            "evidence": "recorded"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": "16.00000000325963",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "quality_method_incompatible",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 0,
+        "task": "unknown",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          "0.000380",
+          "0.000088"
+        ],
+        "version": "routing-diagnostics-v1"
+      }
+    ]
+  },
+  "controlled_ledger": {
+    "cases": [
+      {
+        "request": "abbc2d35-bef2-4b58-88c9-0caac1e382c7",
+        "original": "c1de3929-35f4-42c1-92b5-2d9676a2a825",
+        "delivered": "c1de3929-35f4-42c1-92b5-2d9676a2a825",
+        "decision": "0d94c5fc-db23-469a-9c06-d5de1d3be179",
+        "policy": "d7e44dedb4c70f7be32eee5adc0d89b7f50a2399a1a7d622b9498432ea63dc95",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "cost_underestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "latency_underestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "incompatible_quality_evidence",
+            "severity": "information",
+            "evidence": "recorded"
+          },
+          {
+            "code": "verified_quality_shortfall",
+            "severity": "constraint",
+            "evidence": "recorded"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "cost",
+            "predicted": "0.004",
+            "actual": "0.005",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": "900.0",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "quality_method_incompatible",
+            "corrected": false
+          }
+        ],
+        "alternatives": [
+          "064fb8db-2df5-46c1-bf44-48a946b71004"
+        ],
+        "unavailable_alternatives": 0,
+        "task": "question_answering",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          null,
+          "0.005"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "d44f571e-91f1-4cd5-b764-acf187aa1333",
+        "original": "831bd5da-c2f8-4bf7-9aba-ec5c945d4491",
+        "delivered": "831bd5da-c2f8-4bf7-9aba-ec5c945d4491",
+        "decision": "26ee61f9-ee71-4966-acd8-2eed2ebfa9ac",
+        "policy": "d7e44dedb4c70f7be32eee5adc0d89b7f50a2399a1a7d622b9498432ea63dc95",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "cost_overestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "latency_underestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "cost",
+            "predicted": "0.006",
+            "actual": "0.004",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": "900.0",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "question_answering",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          null,
+          "0.004"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "f5f112d0-849c-4071-beb3-71f9e3733cd4",
+        "original": "8a4a3473-d48e-45aa-89ee-e2ef2d0de286",
+        "delivered": "8a4a3473-d48e-45aa-89ee-e2ef2d0de286",
+        "decision": "e5fbef9b-3e71-44f4-bbfc-7e851ea4aae8",
+        "policy": "d7e44dedb4c70f7be32eee5adc0d89b7f50a2399a1a7d622b9498432ea63dc95",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "cost_underestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "latency_underestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "cost",
+            "predicted": "0.010",
+            "actual": "0.014",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": "900.0",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "question_answering",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          null,
+          "0.014"
+        ],
+        "version": "routing-diagnostics-v1"
+      },
+      {
+        "request": "a58969e3-70dd-4dfd-a00c-f7254f11e0e2",
+        "original": "880946f9-0224-4605-a4cb-336f3f9df8f5",
+        "delivered": "880946f9-0224-4605-a4cb-336f3f9df8f5",
+        "decision": "f06b3ca3-51a8-414f-9608-48e306eca293",
+        "policy": "d7e44dedb4c70f7be32eee5adc0d89b7f50a2399a1a7d622b9498432ea63dc95",
+        "disposition": "ranked",
+        "findings": [
+          {
+            "code": "latency_underestimate",
+            "severity": "review",
+            "evidence": "matched"
+          },
+          {
+            "code": "counterfactual_unsupported",
+            "severity": "information",
+            "evidence": "unavailable"
+          }
+        ],
+        "predictions": [
+          {
+            "objective": "cost",
+            "predicted": "0.012",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          },
+          {
+            "objective": "latency",
+            "predicted": "690.0",
+            "actual": "900.0",
+            "matching": "matched",
+            "corrected": false
+          },
+          {
+            "objective": "quality",
+            "predicted": "0.65",
+            "actual": null,
+            "matching": "observation_missing",
+            "corrected": false
+          }
+        ],
+        "alternatives": [],
+        "unavailable_alternatives": 1,
+        "task": "question_answering",
+        "provider_model": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "hold_to_actual": [
+          null,
+          null
+        ],
+        "version": "routing-diagnostics-v1"
+      }
+    ],
+    "metrics": {
+      "decisions": 4,
+      "requests": 4,
+      "findings": {
+        "cost_underestimate": 2,
+        "latency_underestimate": 4,
+        "incompatible_quality_evidence": 1,
+        "verified_quality_shortfall": 1,
+        "cost_overestimate": 1,
+        "counterfactual_unsupported": 3
+      },
+      "residuals": {
+        "cost": {
+          "matched": 3,
+          "missing": 1,
+          "signed": [
+            "0.001",
+            "-0.002",
+            "0.004"
+          ],
+          "absolute_sum": "0.007",
+          "signed_sum": "0.003",
+          "mae": "0.0023333333333333333333333333333333333333333333333333",
+          "bias": "0.001",
+          "rmse": "0.0026457513110645905905016157536392604257102591830825"
+        },
+        "latency": {
+          "matched": 4,
+          "missing": 0,
+          "signed": [
+            "210.0",
+            "210.0",
+            "210.0",
+            "210.0"
+          ],
+          "absolute_sum": "840.0",
+          "signed_sum": "840.0",
+          "mae": "210.0",
+          "bias": "210.0",
+          "rmse": "210.0"
+        },
+        "quality": {
+          "matched": 0,
+          "missing": 4,
+          "signed": [],
+          "absolute_sum": "0",
+          "signed_sum": "0",
+          "mae": null,
+          "bias": null,
+          "rmse": null
+        }
+      },
+      "known_alternatives": 1,
+      "unsupported_alternatives": 3,
+      "hold_to_actual": {
+        "matched": 0,
+        "missing": 4,
+        "signed": [],
+        "absolute_sum": "0",
+        "signed_sum": "0",
+        "mae": null,
+        "bias": null,
+        "rmse": null
+      }
+    }
+  },
+  "metrics": {
+    "arms": {
+      "existing": {
+        "decisions": 19,
+        "requests": 19,
+        "findings": {
+          "latency_overestimate": 13,
+          "counterfactual_unsupported": 15,
+          "predicted_quality_shortfall": 1,
+          "unbound_original": 2,
+          "operational_provider_failure": 2,
+          "valid_decision_unfavorable_outcome": 2,
+          "incompatible_quality_evidence": 2,
+          "verified_quality_shortfall": 2
+        },
+        "residuals": {
+          "cost": {
+            "matched": 0,
+            "missing": 0,
+            "signed": [],
+            "absolute_sum": "0",
+            "signed_sum": "0",
+            "mae": null,
+            "bias": null,
+            "rmse": null
+          },
+          "latency": {
+            "matched": 13,
+            "missing": 5,
+            "signed": [
+              "-1200.0",
+              "-1183.99999999674037",
+              "-1200.0",
+              "-1200.0",
+              "-1200.0",
+              "-1200.0",
+              "-1185.000000000582077",
+              "-1185.000000000582077",
+              "-1183.99999999674037",
+              "-1183.99999999674037",
+              "-1183.99999999674037",
+              "-675.000000000582077",
+              "-674.000000011292286"
+            ],
+            "absolute_sum": "14454.999999999999997",
+            "signed_sum": "-14454.999999999999997",
+            "mae": "1111.9230769230769228461538461538461538461538461538",
+            "bias": "-1111.9230769230769228461538461538461538461538461538",
+            "rmse": "1127.4810249124062867351181047786475601033556168067"
+          },
+          "quality": {
+            "matched": 0,
+            "missing": 18,
+            "signed": [],
+            "absolute_sum": "0",
+            "signed_sum": "0",
+            "mae": null,
+            "bias": null,
+            "rmse": null
+          }
+        },
+        "known_alternatives": 0,
+        "unsupported_alternatives": 16,
+        "hold_to_actual": {
+          "matched": 0,
+          "missing": 17,
+          "signed": [],
+          "absolute_sum": "0",
+          "signed_sum": "0",
+          "mae": null,
+          "bias": null,
+          "rmse": null
+        }
+      },
+      "guarded": {
+        "decisions": 19,
+        "requests": 19,
+        "findings": {
+          "latency_overestimate": 3,
+          "counterfactual_unsupported": 15,
+          "financial_denial": 14,
+          "predicted_quality_shortfall": 1,
+          "unbound_original": 2,
+          "incompatible_quality_evidence": 2,
+          "verified_quality_shortfall": 2
+        },
+        "residuals": {
+          "cost": {
+            "matched": 0,
+            "missing": 0,
+            "signed": [],
+            "absolute_sum": "0",
+            "signed_sum": "0",
+            "mae": null,
+            "bias": null,
+            "rmse": null
+          },
+          "latency": {
+            "matched": 3,
+            "missing": 15,
+            "signed": [
+              "-1184.000000011292286",
+              "-674.000000011292286",
+              "-673.99999999674037"
+            ],
+            "absolute_sum": "2532.000000019324942",
+            "signed_sum": "-2532.000000019324942",
+            "mae": "844.00000000644164733333333333333333333333333333333",
+            "bias": "-844.00000000644164733333333333333333333333333333333",
+            "rmse": "877.57392851686445132077409694053982948890176853595"
+          },
+          "quality": {
+            "matched": 0,
+            "missing": 18,
+            "signed": [],
+            "absolute_sum": "0",
+            "signed_sum": "0",
+            "mae": null,
+            "bias": null,
+            "rmse": null
+          }
+        },
+        "known_alternatives": 0,
+        "unsupported_alternatives": 16,
+        "hold_to_actual": {
+          "matched": 3,
+          "missing": 0,
+          "signed": [
+            "-0.003688",
+            "-0.000292",
+            "-0.000292"
+          ],
+          "absolute_sum": "0.004272",
+          "signed_sum": "-0.004272",
+          "mae": "0.001424",
+          "bias": "-0.001424",
+          "rmse": "0.0021425741527424435911538938219101855746257717797239"
+        }
+      },
+      "budget-aware": {
+        "decisions": 19,
+        "requests": 19,
+        "findings": {
+          "latency_overestimate": 9,
+          "counterfactual_unsupported": 1,
+          "financial_denial": 5,
+          "predicted_quality_shortfall": 1,
+          "unbound_original": 1,
+          "stale_budget_snapshot": 2,
+          "operational_provider_failure": 2,
+          "valid_decision_unfavorable_outcome": 2,
+          "incompatible_quality_evidence": 2,
+          "verified_quality_shortfall": 2
+        },
+        "residuals": {
+          "cost": {
+            "matched": 0,
+            "missing": 0,
+            "signed": [],
+            "absolute_sum": "0",
+            "signed_sum": "0",
+            "mae": null,
+            "bias": null,
+            "rmse": null
+          },
+          "latency": {
+            "matched": 9,
+            "missing": 6,
+            "signed": [
+              "-1185.000000000582077",
+              "-690.0",
+              "-675.000000000582077",
+              "-673.99999999674037",
+              "-643.000000008614734",
+              "-675.000000000582077",
+              "-675.000000000582077",
+              "-675.000000000582077",
+              "-673.99999999674037"
+            ],
+            "absolute_sum": "6566.000000005005859",
+            "signed_sum": "-6566.000000005005859",
+            "mae": "729.55555555611176211111111111111111111111111111111",
+            "bias": "-729.55555555611176211111111111111111111111111111111",
+            "rmse": "747.20412204481114999018113060131048604393449124953"
+          },
+          "quality": {
+            "matched": 0,
+            "missing": 15,
+            "signed": [],
+            "absolute_sum": "0",
+            "signed_sum": "0",
+            "mae": null,
+            "bias": null,
+            "rmse": null
+          }
+        },
+        "known_alternatives": 0,
+        "unsupported_alternatives": 1,
+        "hold_to_actual": {
+          "matched": 11,
+          "missing": 2,
+          "signed": [
+            "-0.003688",
+            "-0.000258",
+            "-0.000258",
+            "-0.000258",
+            "-0.000258",
+            "-0.000258",
+            "-0.000258",
+            "-0.000258",
+            "0.239692",
+            "-0.000292",
+            "-0.000292"
+          ],
+          "absolute_sum": "0.245770",
+          "signed_sum": "0.233614",
+          "mae": "0.022342727272727272727272727272727272727272727272727",
+          "bias": "0.021237636363636363636363636363636363636363636363636",
+          "rmse": "0.072278811609187125845600047762361599507307221471950"
+        }
+      }
+    },
+    "arithmetic": {
+      "matched": 3,
+      "missing": 1,
+      "signed": [
+        "0.001",
+        "-0.002",
+        "0.004"
+      ],
+      "absolute_sum": "0.007",
+      "signed_sum": "0.003",
+      "mae": "0.0023333333333333333333333333333333333333333333333333",
+      "bias": "0.001",
+      "rmse": "0.0026457513110645905905016157536392604257102591830825"
+    },
+    "local_ms": {
+      "reconstruction": {
+        "count": 57,
+        "mean": 41.00900701718944,
+        "p50": 30.14909999910742,
+        "p95": 83.07930000592023,
+        "min": 8.585299990954809,
+        "max": 273.8067000027513
+      },
+      "calculation": {
+        "count": 57,
+        "mean": 0.4507052638617001,
+        "p50": 0.3681999951368198,
+        "p95": 1.0485999955562875,
+        "min": 0.07670000195503235,
+        "max": 1.3021000049775466
+      }
+    }
+  }
+}

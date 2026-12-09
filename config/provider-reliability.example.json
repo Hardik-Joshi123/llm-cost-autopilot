@@ -1,0 +1,20 @@
+{
+  "id": "example-provider-reliability",
+  "foreground_seconds": 60,
+  "attempt_seconds": 30,
+  "first_content_seconds": 15,
+  "stream_idle_seconds": 15,
+  "stream_total_seconds": 60,
+  "verification_seconds": 45,
+  "recovery_seconds": 35,
+  "retry": {
+    "max_attempts": 2,
+    "allowed": ["rate_limited", "connection", "unavailable"],
+    "allow_ambiguous_dispatch": false,
+    "base_seconds": 0.25,
+    "max_wait_seconds": 5,
+    "multiplier": 2,
+    "jitter": "full"
+  },
+  "circuit": {"enabled": true, "backend": "local", "failure_threshold": 3, "cooldown_seconds": 30}
+}

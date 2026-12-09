@@ -1,0 +1,14 @@
+{
+  "id": "example-bounded-json",
+  "version": "1",
+  "candidates": ["gpt-4o"],
+  "allow_cross_provider": false,
+  "allow_indeterminate": false,
+  "required": false,
+  "failure": "retain",
+  "stream": "post_delivery",
+  "alternative_evaluation": "local_only",
+  "max_operations": 2,
+  "ceiling_usd": "0.02",
+  "unknown_cost": "deny"
+}

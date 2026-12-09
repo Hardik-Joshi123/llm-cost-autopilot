@@ -1,0 +1,117 @@
+# Activate with --profile monitoring and include this overlay explicitly.
+x-otel-client: &otel-client
+  AUTOPILOT_TELEMETRY_TRACING: otlp
+  AUTOPILOT_TELEMETRY_ENDPOINT: https://otel-collector:4318/v1/traces
+  AUTOPILOT_TELEMETRY_EXPORTER_CA_FILE: /run/secrets/collector_ca
+  AUTOPILOT_TELEMETRY_METRICS: "true"
+  AUTOPILOT_TELEMETRY_METRICS_TOKEN_FILE: /run/secrets/metrics_token
+
+services:
+  api:
+    environment: *otel-client
+    secrets:
+      - {source: gateway_metrics_token, target: metrics_token}
+      - collector_ca
+    networks: {telemetry: {}, scrape: {}}
+  worker:
+    environment:
+      <<: *otel-client
+      AUTOPILOT_TELEMETRY_WORKER_METRICS_HOST: 172.31.242.20
+      AUTOPILOT_TELEMETRY_WORKER_METRICS_PORT: "9464"
+    secrets:
+      - {source: worker_metrics_token, target: metrics_token}
+      - collector_ca
+    networks:
+      telemetry: {}
+      scrape: {ipv4_address: 172.31.242.20}
+
+  otel-collector:
+    profiles: [monitoring]
+    image: otel/opentelemetry-collector:0.166.0@sha256:5dfb40297a8da893e4e9b6b98d3ddbdd9082f73611170d6381e355e08b235334
+    command: ["--config=/etc/otelcol/autopilot.yaml"]
+    volumes:
+      - ./deploy/docker/monitoring/collector.yaml:/etc/otelcol/autopilot.yaml:ro
+    secrets: [collector_certificate, collector_key]
+    networks: [telemetry]
+    mem_limit: 192m
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    restart: unless-stopped
+    stop_grace_period: 20s
+    logging: &monitoring-logging
+      driver: local
+      options: {max-size: 10m, max-file: "3"}
+
+  prometheus:
+    profiles: [monitoring]
+    image: prom/prometheus:v3.13.6-distroless@sha256:87693aa00ec4c4460b9ee0d24ae687a456c6c05a3969a6ef094e5252789fd1e7
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=${AUTOPILOT_PROMETHEUS_RETENTION:-7d}
+      - --storage.tsdb.retention.size=${AUTOPILOT_PROMETHEUS_RETENTION_SIZE:-1GB}
+      - --query.max-concurrency=4
+      - --query.timeout=30s
+    volumes:
+      - prometheus_data:/prometheus
+      - ./deploy/docker/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+    secrets: [gateway_metrics_token, worker_metrics_token]
+    networks: [scrape, monitoring_ui]
+    mem_limit: 384m
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    restart: unless-stopped
+    stop_grace_period: 30s
+    logging: *monitoring-logging
+
+  grafana:
+    profiles: [monitoring]
+    image: grafana/grafana:12.4.16@sha256:982fa6bf18cc38280a30bf08c3b673486067d4805b25a9d4756688a689a993c7
+    entrypoint: [sh, /etc/grafana/autopilot-start.sh]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_admin_password
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_USERS_DEFAULT_THEME: dark
+    secrets: [grafana_admin_password]
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./deploy/docker/monitoring/grafana-start.sh:/etc/grafana/autopilot-start.sh:ro
+      - ./deploy/docker/monitoring/grafana-datasource.yaml:/etc/grafana/provisioning/datasources/autopilot.yaml:ro
+      - ./observability/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./observability/grafana/dashboards:/etc/grafana/autopilot-dashboards:ro
+    networks: [monitoring_ui, operator_access]
+    ports:
+      - "127.0.0.1:${AUTOPILOT_GRAFANA_PORT:-3000}:3000"
+    mem_limit: 384m
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    restart: unless-stopped
+    stop_grace_period: 30s
+    logging: *monitoring-logging
+
+networks:
+  telemetry: {internal: true}
+  scrape:
+    internal: true
+    ipam:
+      config: [{subnet: 172.31.242.0/24}]
+  monitoring_ui: {internal: true}
+  operator_access: {}
+
+volumes:
+  prometheus_data: {}
+  grafana_data: {}
+
+secrets:
+  gateway_metrics_token: {file: "${AUTOPILOT_MONITORING_DIR:?Set the operator monitoring directory}/gateway_metrics_token"}
+  worker_metrics_token: {file: "${AUTOPILOT_MONITORING_DIR:?Set the operator monitoring directory}/worker_metrics_token"}
+  grafana_admin_password: {file: "${AUTOPILOT_MONITORING_DIR:?Set the operator monitoring directory}/grafana_admin_password"}
+  collector_key: {file: "${AUTOPILOT_MONITORING_DIR:?Set the operator monitoring directory}/collector_key"}
+  collector_certificate: {file: "${AUTOPILOT_MONITORING_DIR:?Set the operator monitoring directory}/collector_certificate"}
+  collector_ca: {file: "${AUTOPILOT_MONITORING_DIR:?Set the operator monitoring directory}/collector_ca"}

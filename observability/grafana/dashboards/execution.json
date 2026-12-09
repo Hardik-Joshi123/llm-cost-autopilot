@@ -1,0 +1,299 @@
+{
+  "uid": "autopilot-execution",
+  "title": "LLM execution and reliability",
+  "description": "Attempt-level counters use provider and operation purpose with explicit dispatch evidence.",
+  "schemaVersion": 38,
+  "version": 1,
+  "editable": false,
+  "tags": [
+    "autopilot",
+    "operator"
+  ],
+  "timezone": "utc",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Invocations by purpose",
+      "description": "Reference, judge and escalation are counted independently. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (purpose) (rate(llm_autopilot_provider_dispatches_total[5m]))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Provider terminal outcomes",
+      "description": "Controlled adapter outcomes. Pre-dispatch denial has a separate metric. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (provider, result) (rate(llm_autopilot_provider_outcomes_total[5m]))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Possible dispatch markers",
+      "description": "Durable marker writes, including cases later established as no dispatch. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (provider, purpose) (rate(llm_autopilot_provider_dispatch_markers_total[5m]))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Adapter elapsed p95",
+      "description": "Histogram estimate by independent unary and stream modes. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (provider, mode, le) (rate(llm_autopilot_provider_duration_seconds_bucket[5m])))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "First SSE output p95",
+      "description": "Upstream content and downstream send completion are separate boundaries. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (boundary, le) (rate(llm_autopilot_stream_first_output_seconds_bucket[5m])))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "SSE lifecycle",
+      "description": "Each stream can contribute a start and a terminal observation. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (result) (rate(llm_autopilot_streams_total[5m]))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Retry, fallback and circuit",
+      "description": "Observed reliability decisions. No inferred circuit-health gauge. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (operation, result) (rate(llm_autopilot_operations_total{operation=~\"reliability\\\\..+\"}[5m]))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    }
+  ]
+}

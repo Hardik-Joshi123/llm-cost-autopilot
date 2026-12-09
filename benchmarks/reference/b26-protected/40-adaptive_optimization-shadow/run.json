@@ -1,0 +1,299 @@
+{
+  "manifest": {
+    "batch": "B21",
+    "mode": "shadow",
+    "provenance": "synthetic",
+    "backend": "disposable SQLite and mocked SDKs",
+    "sources": {
+      "scripts/evaluate_adaptive_optimization.py": "51aa32d8ab9c7ff9565dd90aaad78b4d7b95518630f15c2ccd9d0aa445e347be",
+      "src/llm_cost_router/learning/adaptation.py": "3daac113535332a405df20a9069e624627d04e111b6e4bae70b0eef83948edad",
+      "src/llm_cost_router/learning/diagnostics.py": "5da63b9587a14bb12234f05ca4a4f18015c30563f496e787d168873351512641",
+      "src/llm_cost_router/learning/experiments.py": "4be9befc779d19b1ee629c414c82bfa152254344901fc6f6029e364a77e2976c",
+      "src/llm_cost_router/learning/feedback.py": "699571b0daf36ab31bf92fd89120a92f355f2c3549c49899cfedad9b1f3a47ff",
+      "src/llm_cost_router/learning/history.py": "eea9aecbd532e72972a9935106d3bdffe3bfc01a6c1592adcbee56d44a64e2cf",
+      "src/llm_cost_router/learning/offline.py": "e56a9222e24862ba5a01cff7bdd5c96a2acd57b638b83c99f9e5f8737d3d7076",
+      "src/llm_cost_router/learning/registry.py": "0098b3a422443766306a722e4c7628d407bffaa7f5d172d3ac8a7ebf8724171e",
+      "src/llm_cost_router/learning/runtime.py": "7af3324d52a72c8466f6cc352cf8088c96e91078a3e663a97abec847374d8ede",
+      "src/llm_cost_router/learning/stats.py": "a171997318d6d6274a18aa7f1daffec6346bea802b475bc408d6b2e7322fb100",
+      "src/llm_cost_router/benchmarking/adaptive_optimization.py": "22b4e6040dc97c9bff3f3503c21458cd61bfc2d41b231d778ee9e0be20db282c",
+      "src/llm_cost_router/api/routes.py": "7996584ddfce5352aca63e53c2bcd501bff7783ebc8c3755fa48b50c03f2b9f6",
+      "src/llm_cost_router/api/app.py": "e17f29ae0c81ccd4cba0def085a0c900ce9a7a160d13697001c2e065588134f6",
+      "src/llm_cost_router/router/ranking.py": "3fe94b780de65ea6818ef5367a60cdef87b2d905c91a1a6a24d69c671dffb2ad",
+      "src/llm_cost_router/database/adaptive_models.py": "acb9865a864c5cab0db15c71de8b51eabf1870091f66fc969ecb9bc08302d0a5",
+      "src/llm_cost_router/database/migrations/versions/011_adaptive_policy_versions.py": "6a0df4f5e9d2f28141d00144fad42848fc3d49b2195e2c1881eeb71e90a2e7b7"
+    },
+    "reproduce": "python -B scripts/evaluate_adaptive_optimization.py shadow --output-dir <fresh-directory>",
+    "limitations": [
+      "Synthetic historical outcomes and held-out labels",
+      "No live or causal effectiveness claim"
+    ]
+  },
+  "arithmetic": {
+    "a": [
+      "0.052000000000",
+      "0.832000000000"
+    ],
+    "b": [
+      "-0.052000000000",
+      "0.798000000000"
+    ],
+    "c_no_support": "0.74"
+  },
+  "definition": {
+    "version": "contextual-experiment-v1",
+    "id": "0d458c9c-0ef6-4a6c-a222-efc1c38dc961",
+    "name": "b21-shadow",
+    "scope": {
+      "deployment": "b21-offline"
+    },
+    "control": "4d4826ef-9108-492d-be54-fbd2498e036c",
+    "candidate": "84e2b76d-4bad-4208-8113-91a3f5c361e4",
+    "mode": "shadow",
+    "tasks": [],
+    "aliases": [],
+    "epsilon_bps": 0,
+    "maximum_assignments": 100,
+    "duration_seconds": 600,
+    "maximum_hold_usd": null,
+    "require_adaptive_support": false
+  },
+  "candidate": {
+    "version": "routing-bundle-v1",
+    "scope": {
+      "deployment": "b21-offline"
+    },
+    "routing": {
+      "version": "routing-policy-v1",
+      "id": "quality-first",
+      "weights": {
+        "cost": "1",
+        "latency": "1",
+        "quality": "100"
+      },
+      "cost": {
+        "lower": "0",
+        "upper": "0.003"
+      },
+      "latency": {
+        "lower": "0",
+        "upper": "3000"
+      },
+      "quality": {
+        "lower": "0",
+        "upper": "1"
+      },
+      "currency": "USD",
+      "latency_target": "adapter_completion",
+      "quality_method": {
+        "method": "deterministic:exact/1",
+        "evaluator": "fixture-evaluator/1",
+        "reference": "b21-rubric/1:b21-evidence/1",
+        "scale_min": 0.0,
+        "scale_max": 1.0,
+        "selection": "documented_all"
+      },
+      "max_foreground_cost": null,
+      "max_latency_ms": null,
+      "min_quality": "0.60",
+      "allow": [
+        "gpt-4o-mini",
+        "gpt-4o"
+      ],
+      "deny": [],
+      "minimum_history_samples": 5,
+      "allow_scenario_cost": false,
+      "allow_unknown_context": true,
+      "allow_estimated_context_pressure": false,
+      "allow_unverified_availability": true,
+      "missing": "require_complete",
+      "cold_start": "legacy_compatible",
+      "tie_break": "canonical_identity"
+    },
+    "deployments": [
+      {
+        "alias": "gpt-4o",
+        "identity": {
+          "provider": "openai",
+          "native_model": "gpt-4o",
+          "revision": null
+        }
+      },
+      {
+        "alias": "gpt-4o-mini",
+        "identity": {
+          "provider": "openai",
+          "native_model": "gpt-4o-mini",
+          "revision": null
+        }
+      }
+    ],
+    "finance": null,
+    "adaptive": {
+      "version": "adaptive-ranking-v1",
+      "id": "b21-fixture-ranking",
+      "scope": "b21-offline",
+      "metric": {
+        "metric": "exact/1",
+        "evaluator": "fixture-evaluator/1",
+        "rubric": "b21-rubric/1",
+        "reference": "b21-evidence/1",
+        "population": "fixture_suite"
+      },
+      "enabled": true,
+      "minimum": 20,
+      "limit": 200,
+      "window_hours": 720,
+      "freshness_hours": 336,
+      "weight": "0.5",
+      "maximum_adjustment": "0.2",
+      "hierarchy": "task_complexity",
+      "missing": "baseline",
+      "provenance": "live",
+      "allow_unversioned_live": false
+    }
+  },
+  "cases": [
+    {
+      "request": "ef673f28-9d8d-4024-ba23-d2379b8c3d13",
+      "status": 200,
+      "model": "gpt-4o",
+      "stream_terminal": false,
+      "sdk_calls": 1,
+      "trace": {
+        "version": "adaptive-decision-v1",
+        "policy_fingerprint": "0b0805b00af696f7054a0d0c85d83b4f3deb11a32d1ab9021ef5d16a0dd22499",
+        "adaptive_fingerprint": null,
+        "pointer_revision": 1,
+        "context": {
+          "cutoff": "2026-12-08T06:20:39.869160Z",
+          "request": "ef673f28-9d8d-4024-ba23-d2379b8c3d13",
+          "task": "question_answering",
+          "complexity": "low",
+          "mode": "unary"
+        },
+        "origin": "synthetic",
+        "static": {
+          "alias": "gpt-4o",
+          "identity": {
+            "provider": "openai",
+            "native_model": "gpt-4o",
+            "revision": null
+          }
+        },
+        "adaptive": {
+          "alias": "gpt-4o",
+          "identity": {
+            "provider": "openai",
+            "native_model": "gpt-4o",
+            "revision": null
+          }
+        },
+        "selected": {
+          "alias": "gpt-4o",
+          "identity": {
+            "provider": "openai",
+            "native_model": "gpt-4o",
+            "revision": null
+          }
+        },
+        "adjustments": [],
+        "source": "scoped_b20_history",
+        "experiment_fingerprint": "aada91fcd8d9eb4faf74e081dd96a659b71dbef9883cf04c1f949e73f276e84d",
+        "experiment_candidate": "84e2b76d-4bad-4208-8113-91a3f5c361e4",
+        "assignment": null,
+        "shadow": {
+          "alias": "gpt-4o-mini",
+          "identity": {
+            "provider": "openai",
+            "native_model": "gpt-4o-mini",
+            "revision": null
+          }
+        },
+        "experiment_state": "shadow",
+        "financial": false,
+        "decided_at": "2026-12-08T06:20:40.414668Z"
+      },
+      "replay": false,
+      "error": null,
+      "ms": 683.55000000156
+    },
+    {
+      "request": "4102c23f-bb1a-4d8a-ba94-3baa683406d1",
+      "status": 200,
+      "model": "gpt-4o",
+      "stream_terminal": false,
+      "sdk_calls": 1,
+      "trace": {
+        "version": "adaptive-decision-v1",
+        "policy_fingerprint": "0b0805b00af696f7054a0d0c85d83b4f3deb11a32d1ab9021ef5d16a0dd22499",
+        "adaptive_fingerprint": null,
+        "pointer_revision": 1,
+        "context": {
+          "cutoff": "2026-12-08T06:20:40.543001Z",
+          "request": "4102c23f-bb1a-4d8a-ba94-3baa683406d1",
+          "task": "summarization",
+          "complexity": "low",
+          "mode": "unary"
+        },
+        "origin": "synthetic",
+        "static": {
+          "alias": "gpt-4o",
+          "identity": {
+            "provider": "openai",
+            "native_model": "gpt-4o",
+            "revision": null
+          }
+        },
+        "adaptive": {
+          "alias": "gpt-4o",
+          "identity": {
+            "provider": "openai",
+            "native_model": "gpt-4o",
+            "revision": null
+          }
+        },
+        "selected": {
+          "alias": "gpt-4o",
+          "identity": {
+            "provider": "openai",
+            "native_model": "gpt-4o",
+            "revision": null
+          }
+        },
+        "adjustments": [],
+        "source": "scoped_b20_history",
+        "experiment_fingerprint": "aada91fcd8d9eb4faf74e081dd96a659b71dbef9883cf04c1f949e73f276e84d",
+        "experiment_candidate": "84e2b76d-4bad-4208-8113-91a3f5c361e4",
+        "assignment": null,
+        "shadow": {
+          "alias": "gpt-4o",
+          "identity": {
+            "provider": "openai",
+            "native_model": "gpt-4o",
+            "revision": null
+          }
+        },
+        "experiment_state": "shadow",
+        "financial": false,
+        "decided_at": "2026-12-08T06:20:41.099998Z"
+      },
+      "replay": false,
+      "error": null,
+      "ms": 681.4461999892956
+    }
+  ],
+  "metrics": {
+    "sdk_calls": 2,
+    "shadow_counterfactual_observed": 0,
+    "timing": {
+      "gateway": {
+        "count": 2,
+        "mean": 682.4980999954278,
+        "p50": 682.4980999954278,
+        "p95": 683.55000000156,
+        "min": 681.4461999892956,
+        "max": 683.55000000156
+      }
+    }
+  }
+}

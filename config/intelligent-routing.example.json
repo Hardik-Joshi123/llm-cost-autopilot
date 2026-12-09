@@ -1,0 +1,26 @@
+{
+  "version": "routing-policy-document-v1",
+  "active_policy": "balanced",
+  "policies": [
+    {
+      "id": "balanced",
+      "weights": {"cost": 40, "latency": 30, "quality": 30},
+      "quality_method": {"method": "example-rubric-v1", "evaluator": "example-evaluator-v1", "reference": "example-references-v1", "scale_min": 0, "scale_max": 1, "selection": "documented_all"}
+    },
+    {
+      "id": "cost-first",
+      "weights": {"cost": 70, "latency": 10, "quality": 20},
+      "quality_method": {"method": "example-rubric-v1", "evaluator": "example-evaluator-v1", "reference": "example-references-v1", "scale_min": 0, "scale_max": 1, "selection": "documented_all"}
+    },
+    {
+      "id": "quality-first",
+      "weights": {"cost": 15, "latency": 5, "quality": 80},
+      "quality_method": {"method": "example-rubric-v1", "evaluator": "example-evaluator-v1", "reference": "example-references-v1", "scale_min": 0, "scale_max": 1, "selection": "documented_all"}
+    },
+    {
+      "id": "latency-first",
+      "weights": {"cost": 15, "latency": 75, "quality": 10},
+      "quality_method": {"method": "example-rubric-v1", "evaluator": "example-evaluator-v1", "reference": "example-references-v1", "scale_min": 0, "scale_max": 1, "selection": "documented_all"}
+    }
+  ]
+}

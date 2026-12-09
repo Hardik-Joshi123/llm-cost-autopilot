@@ -1,0 +1,104 @@
+name: Deployment verification
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      release_bundle:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_ROOT: ${{ github.workspace }}
+  PYTHONDONTWRITEBYTECODE: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+
+jobs:
+  quality:
+    uses: ./.github/workflows/ci.yml
+  containers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11.18'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.23.2'
+          package-manager-cache: false
+      - name: Install the locked integration driver environment
+        run: bash scripts/ci/bootstrap.sh runtime
+      - name: Build, scan and exercise the production images
+        env:
+          B27_RELEASE_BUNDLE: ${{ inputs.release_bundle || false }}
+        run: bash scripts/ci/containers.sh
+      - name: Audit the frontend production dependency lock
+        if: ${{ !cancelled() }}
+        run: python -m scripts.ci.npm_audit frontend ci-evidence/containers/npm-audit.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: container-verification-${{ github.run_attempt }}
+          path: ci-evidence/containers/
+          retention-days: 10
+          if-no-files-found: ignore
+      - name: Transfer verified release images
+        if: ${{ success() && inputs.release_bundle }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-images-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/autopilot-release/
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
+  protected:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11.18'
+      - name: Install verification dependencies
+        run: bash scripts/ci/bootstrap.sh test
+      - name: Compare B07–B26 evidence
+        run: python -m scripts.ci.protected ci-evidence/protected
+      - name: Broad MyPy diagnostic
+        if: ${{ !cancelled() }}
+        env:
+          MYPYPATH: src
+        run: |
+          python -m scripts.ci.check mypy-broad ci-evidence/protected --diagnostic --optional --timeout 180 -- \
+            python -m mypy --explicit-package-bases --package llm_cost_router
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: protected-${{ github.run_attempt }}
+          path: ci-evidence/protected/
+          retention-days: 10
+          if-no-files-found: ignore
+  acceptance:
+    name: Required deployment verification
+    needs: [quality, containers, protected]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Require every mandatory outcome
+        env:
+          CI_JOB_RESULTS: ${{ toJSON(needs) }}
+        run: python3 -m scripts.ci.gate integration

@@ -1,0 +1,20 @@
+# LLM Cost Autopilot — Database Migrations
+
+This directory contains version-controlled database schema migrations managed via Alembic.
+
+## Directory Structure
+- `env.py`: Environment script that configures migration context from project Settings and `Base.metadata`.
+- `script.py.mako`: Migration template for generating new revisions.
+- `versions/`: Sequential revision scripts.
+
+## Migration Commands
+- Apply all pending migrations:
+  `alembic upgrade head`
+- Check current database revision:
+  `alembic current`
+- View migration history:
+  `alembic history --verbose`
+- Revert the most recent migration:
+  `alembic downgrade -1`
+- Generate new revision from model changes:
+  `alembic revision --autogenerate -m "description_of_change"`

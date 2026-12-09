@@ -1,0 +1,11 @@
+{
+  "id": "example-shared-reliability",
+  "circuit": {
+    "enabled": true,
+    "backend": "redis",
+    "namespace": "development-replace-for-each-deployment",
+    "failure_threshold": 3,
+    "cooldown_seconds": 30,
+    "trial_seconds": 660
+  }
+}

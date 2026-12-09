@@ -1,0 +1,122 @@
+{"answer":"unspecified","case_id":"class-absent-label","expect":[{"metric":"classification","passed":true,"status":"evaluated"}],"id":"class-absent-label-1","kind":"positive"}
+{"answer":"archived","case_id":"class-absent-label","expect":[{"metric":"classification","passed":false,"status":"evaluated"}],"id":"class-absent-label-2","kind":"negative"}
+{"answer":"retenida","case_id":"class-es-package","expect":[{"metric":"classification","passed":true,"status":"evaluated"}],"id":"class-es-package-1","kind":"positive"}
+{"answer":"lista","case_id":"class-es-package","expect":[{"metric":"classification","passed":false,"status":"evaluated"}],"id":"class-es-package-2","kind":"negative"}
+{"answer":"urgent","case_id":"class-mail-lane","expect":[{"metric":"classification","passed":true,"status":"evaluated"}],"id":"class-mail-lane-1","kind":"positive"}
+{"answer":"standard","case_id":"class-mail-lane","expect":[{"metric":"classification","passed":false,"status":"evaluated"}],"id":"class-mail-lane-2","kind":"negative"}
+{"answer":"review","case_id":"class-temperature-lane","expect":[{"metric":"classification","passed":true,"status":"evaluated"}],"id":"class-temperature-lane-1","kind":"positive"}
+{"answer":"safe","case_id":"class-temperature-lane","expect":[{"metric":"classification","passed":false,"status":"evaluated"}],"id":"class-temperature-lane-2","kind":"negative"}
+{"answer":"mutable default list","case_id":"code-analysis-default","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"code-analysis-default-1","kind":"positive"}
+{"answer":"the return value","case_id":"code-analysis-default","expect":[{"metric":"exact","passed":false,"status":"evaluated"}],"id":"code-analysis-default-2","kind":"negative"}
+{"answer":"2","case_id":"code-analysis-floor","expect":[{"metric":"numeric","passed":true,"status":"evaluated"}],"id":"code-analysis-floor-1","kind":"positive"}
+{"answer":"2.5","case_id":"code-analysis-floor","expect":[{"metric":"numeric","passed":false,"status":"evaluated"}],"id":"code-analysis-floor-2","kind":"negative"}
+{"answer":"IndexError","case_id":"code-analysis-length","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"code-analysis-length-1","kind":"positive"}
+{"answer":"KeyError","case_id":"code-analysis-length","expect":[{"metric":"exact","passed":false,"status":"evaluated"}],"id":"code-analysis-length-2","kind":"negative"}
+{"answer":"def count_even(values):\n    return sum(x % 2 == 0 for x in values)","case_id":"code-gen-count","expect":[{"metric":"python_static","passed":true,"status":"evaluated"},{"metric":"functional","passed":null,"status":"unsupported"}],"id":"code-gen-count-1","kind":"positive"}
+{"answer":"def count_even(values):\n    raise RuntimeError('candidate body must never execute')\ncount_even([])","case_id":"code-gen-count","expect":[{"metric":"python_static","passed":true,"status":"evaluated"},{"metric":"functional","passed":null,"status":"unsupported"}],"id":"code-gen-count-2","kind":"challenge"}
+{"answer":"def safe_index(items, position):\n    return items[position] if position < len(items) else None","case_id":"code-gen-index","expect":[{"metric":"python_static","passed":true,"status":"evaluated"}],"id":"code-gen-index-1","kind":"positive"}
+{"answer":"def safe_index(items, *, position):\n    return None","case_id":"code-gen-index","expect":[{"metric":"python_static","passed":false,"status":"evaluated"}],"id":"code-gen-index-2","kind":"negative"}
+{"answer":"def initials(first, last):\n    return (first[0] + last[0]).upper()","case_id":"code-gen-initials","expect":[{"metric":"python_static","passed":true,"status":"evaluated"}],"id":"code-gen-initials-1","kind":"positive"}
+{"answer":"def initials(first)\n    return first[0]","case_id":"code-gen-initials","expect":[{"metric":"python_static","passed":false,"status":"evaluated"}],"id":"code-gen-initials-2","kind":"negative"}
+{"answer":"[true,false]","case_id":"compare-array-of-flags","expect":[{"metric":"json_content","passed":true,"status":"evaluated"}],"id":"compare-array-of-flags-1","kind":"positive"}
+{"answer":"[1,0]","case_id":"compare-array-of-flags","expect":[{"metric":"json_syntax","passed":true,"status":"evaluated"},{"metric":"json_structure","passed":false,"status":"evaluated"},{"metric":"json_content","passed":false,"status":"evaluated"}],"id":"compare-array-of-flags-2","kind":"challenge"}
+{"answer":"## Access\nCopies travel; the notice board is public.\n## Maintenance\nReprint expired copies and clear old board notices.","case_id":"compare-editor-options","expect":[{"metric":"constraints","passed":true,"status":"evaluated"}],"id":"compare-editor-options-1","kind":"positive"}
+{"answer":"## Access\nDistribute printed copies.","case_id":"compare-editor-options","expect":[{"metric":"constraints","passed":false,"status":"evaluated"}],"id":"compare-editor-options-2","kind":"partial"}
+{"answer":"Juniper","case_id":"compare-leases","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"compare-leases-1","kind":"positive"}
+{"answer":"Alder","case_id":"compare-leases","expect":[{"metric":"exact","passed":false,"status":"evaluated"}],"id":"compare-leases-2","kind":"negative"}
+{"answer":"Reed","case_id":"compare-range-weight","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"compare-range-weight-1","kind":"positive"}
+{"answer":"Yarrow","case_id":"compare-range-weight","expect":[{"metric":"exact","passed":false,"status":"evaluated"}],"id":"compare-range-weight-2","kind":"negative"}
+{"answer":"- Lighthouse, read my news!\n- The moon owes me a postcard.","case_id":"creative-bottle-message","expect":[{"metric":"constraints","passed":true,"status":"evaluated"}],"id":"creative-bottle-message-1","kind":"positive"}
+{"answer":"- Lighthouse, read my news!","case_id":"creative-bottle-message","expect":[{"metric":"constraints","passed":false,"status":"evaluated"}],"id":"creative-bottle-message-2","kind":"negative"}
+{"answer":"आज का सितारा रंगों के बीच सोया।","case_id":"creative-card-hindi","expect":[{"metric":"constraints","passed":true,"status":"evaluated"}],"id":"creative-card-hindi-1","kind":"positive"}
+{"answer":"आज का चाँद रंगों के बीच सोया।","case_id":"creative-card-hindi","expect":[{"metric":"constraints","passed":false,"status":"evaluated"}],"id":"creative-card-hindi-2","kind":"negative"}
+{"answer":"The copper trolley dreamed of rails made from moonlight.","case_id":"creative-trolley-tale","expect":[{"metric":"constraints","passed":true,"status":"evaluated"}],"id":"creative-trolley-tale-1","kind":"positive"}
+{"answer":"The trolley dreamed of rails made from moonlight.","case_id":"creative-trolley-tale","expect":[{"metric":"constraints","passed":false,"status":"evaluated"}],"id":"creative-trolley-tale-2","kind":"negative"}
+{"answer":"[\"BY\",\"AX\",\"AX\"]","case_id":"extract-duplicated-label","expect":[{"metric":"extraction","passed":true,"status":"evaluated"}],"id":"extract-duplicated-label-1","kind":"positive"}
+{"answer":"[\"AX\",\"BY\"]","case_id":"extract-duplicated-label","expect":[{"metric":"extraction","passed":false,"status":"evaluated"}],"id":"extract-duplicated-label-2","kind":"partial"}
+{"answer":"{\"name\":\"Kite\",\"amount\":17}","case_id":"extract-invoice-shape","expect":[{"metric":"json_syntax","passed":true,"status":"evaluated"},{"metric":"json_structure","passed":true,"status":"evaluated"},{"metric":"json_content","passed":true,"status":"evaluated"}],"id":"extract-invoice-shape-1","kind":"positive"}
+{"answer":"{\"name\":\"Kite\"}","case_id":"extract-invoice-shape","expect":[{"metric":"json_syntax","passed":true,"status":"evaluated"},{"metric":"json_structure","passed":false,"status":"evaluated"},{"metric":"json_content","passed":false,"status":"evaluated"}],"id":"extract-invoice-shape-2","kind":"partial"}
+{"answer":"{\"name\":\"Kite\",\"amount\":71}","case_id":"extract-invoice-shape","expect":[{"metric":"json_syntax","passed":true,"status":"evaluated"},{"metric":"json_structure","passed":true,"status":"evaluated"},{"metric":"json_content","passed":false,"status":"evaluated"}],"id":"extract-invoice-shape-3","kind":"negative"}
+{"answer":"[\"Cord\",\"Mast\",\"Purl\"]","case_id":"extract-marked-ports","expect":[{"metric":"extraction","passed":true,"status":"evaluated"}],"id":"extract-marked-ports-1","kind":"positive"}
+{"answer":"[\"Mast\",\"Purl\",\"Vega\"]","case_id":"extract-marked-ports","expect":[{"metric":"extraction","passed":false,"status":"evaluated"}],"id":"extract-marked-ports-2","kind":"partial"}
+{"answer":"{\"routing\":{\"day\":null,\"hub\":\"Oak\"},\"parcel\":\"Beryl\"}","case_id":"extract-nested-null","expect":[{"metric":"json_content","passed":true,"status":"evaluated"}],"id":"extract-nested-null-1","kind":"positive"}
+{"answer":"{\"routing\":{\"hub\":\"Oak\"},\"parcel\":\"Beryl\"}","case_id":"extract-nested-null","expect":[{"metric":"json_structure","passed":true,"status":"evaluated"},{"metric":"json_content","passed":false,"status":"evaluated"}],"id":"extract-nested-null-2","kind":"challenge"}
+{"answer":"{\"parcel\":\"Beryl\",\"parcel\":\"Garnet\"}","case_id":"extract-nested-null","expect":[{"metric":"json_syntax","passed":false,"status":"evaluated"},{"metric":"json_structure","passed":false,"status":"evaluated"},{"metric":"json_content","passed":false,"status":"evaluated"}],"id":"extract-nested-null-3","kind":"negative"}
+{"answer":"[]","case_id":"extract-no-cancelled","expect":[{"metric":"extraction","passed":true,"status":"evaluated"}],"id":"extract-no-cancelled-1","kind":"positive"}
+{"answer":"[\"Seven\"]","case_id":"extract-no-cancelled","expect":[{"metric":"extraction","passed":false,"status":"evaluated"}],"id":"extract-no-cancelled-2","kind":"negative"}
+{"answer":"{\"id\":\"Gull\",\"amount\":6}","case_id":"extract-optional-json","expect":[{"metric":"json_content","passed":true,"status":"evaluated"}],"id":"extract-optional-json-1","kind":"positive"}
+{"answer":"{\"id\":\"Gull\",\"amount\":6,\"note\":null}","case_id":"extract-optional-json","expect":[{"metric":"json_structure","passed":true,"status":"evaluated"},{"metric":"json_content","passed":false,"status":"evaluated"}],"id":"extract-optional-json-2","kind":"challenge"}
+{"answer":"```json\n{\"id\":\"Gull\",\"amount\":6}\n```","case_id":"extract-optional-json","expect":[{"metric":"json_syntax","passed":false,"status":"evaluated"}],"id":"extract-optional-json-3","kind":"negative"}
+{"answer":"[\"fade\",\"pause\"]","case_id":"extract-ordered-cues","expect":[{"metric":"extraction","passed":true,"status":"evaluated"}],"id":"extract-ordered-cues-1","kind":"positive"}
+{"answer":"[\"pause\",\"fade\"]","case_id":"extract-ordered-cues","expect":[{"metric":"extraction","passed":false,"status":"evaluated"}],"id":"extract-ordered-cues-2","kind":"negative"}
+{"answer":"0","case_id":"math-balance-zero","expect":[{"metric":"numeric","passed":true,"status":"evaluated"}],"id":"math-balance-zero-1","kind":"positive"}
+{"answer":"0.01","case_id":"math-balance-zero","expect":[{"metric":"numeric","passed":false,"status":"evaluated"}],"id":"math-balance-zero-2","kind":"negative"}
+{"answer":"1/2","case_id":"math-half-fraction","expect":[{"metric":"numeric","passed":true,"status":"evaluated"}],"id":"math-half-fraction-1","kind":"positive"}
+{"answer":"2/4 and 3/4","case_id":"math-half-fraction","expect":[{"metric":"numeric","passed":null,"status":"invalid_input"}],"id":"math-half-fraction-2","kind":"negative"}
+{"answer":"3/8 L","case_id":"math-juice-share","expect":[{"metric":"numeric","passed":true,"status":"evaluated"}],"id":"math-juice-share-1","kind":"positive"}
+{"answer":"0.375 mL","case_id":"math-juice-share","expect":[{"metric":"numeric","passed":false,"status":"evaluated"}],"id":"math-juice-share-2","kind":"negative"}
+{"answer":"-12","case_id":"math-negative-floor","expect":[{"metric":"numeric","passed":true,"status":"evaluated"}],"id":"math-negative-floor-1","kind":"positive"}
+{"answer":"12","case_id":"math-negative-floor","expect":[{"metric":"numeric","passed":false,"status":"evaluated"}],"id":"math-negative-floor-2","kind":"negative"}
+{"answer":"-12 or 12","case_id":"math-negative-floor","expect":[{"metric":"numeric","passed":null,"status":"invalid_input"}],"id":"math-negative-floor-3","kind":"challenge"}
+{"answer":"225 credits","case_id":"math-rebate-total","expect":[{"metric":"numeric","passed":true,"status":"evaluated"}],"id":"math-rebate-total-1","kind":"positive"}
+{"answer":"210 credits","case_id":"math-rebate-total","expect":[{"metric":"numeric","passed":false,"status":"evaluated"}],"id":"math-rebate-total-2","kind":"negative"}
+{"answer":"14/24","case_id":"math-salt-ratio","expect":[{"metric":"numeric","passed":true,"status":"evaluated"}],"id":"math-salt-ratio-1","kind":"positive"}
+{"answer":"7/5","case_id":"math-salt-ratio","expect":[{"metric":"numeric","passed":false,"status":"evaluated"}],"id":"math-salt-ratio-2","kind":"negative"}
+{"answer":"4.95e-4 V","case_id":"math-sensor-increment","expect":[{"metric":"numeric","passed":true,"status":"evaluated"}],"id":"math-sensor-increment-1","kind":"positive"}
+{"answer":"5.2e-4 V","case_id":"math-sensor-increment","expect":[{"metric":"numeric","passed":false,"status":"evaluated"}],"id":"math-sensor-increment-2","kind":"negative"}
+{"answer":"## Ruta\nUsar el pasillo señalado en el simulacro.\n## Aviso\nLeer el mensaje de prueba.","case_id":"plan-es-evacuation-drill","expect":[{"metric":"constraints","passed":true,"status":"evaluated"}],"id":"plan-es-evacuation-drill-1","kind":"positive"}
+{"answer":"## Ruta\nSalir por el pasillo.","case_id":"plan-es-evacuation-drill","expect":[{"metric":"constraints","passed":false,"status":"evaluated"}],"id":"plan-es-evacuation-drill-2","kind":"negative"}
+{"answer":"## Venue\nUse the hall as a fallback.\n## Notice\nPost the change on the chalkboard.","case_id":"plan-event-fallback","expect":[{"metric":"constraints","passed":true,"status":"evaluated"}],"id":"plan-event-fallback-1","kind":"positive"}
+{"answer":"## Venue\nMove inside.","case_id":"plan-event-fallback","expect":[{"metric":"constraints","passed":false,"status":"evaluated"}],"id":"plan-event-fallback-2","kind":"partial"}
+{"answer":"- Registration\n- Tools\n- Cleanup","case_id":"plan-rotating-duty","expect":[{"metric":"constraints","passed":true,"status":"evaluated"}],"id":"plan-rotating-duty-1","kind":"positive"}
+{"answer":"- Registration\n- Tools","case_id":"plan-rotating-duty","expect":[{"metric":"constraints","passed":false,"status":"evaluated"}],"id":"plan-rotating-duty-2","kind":"negative"}
+{"answer":"Meral","case_id":"qa-archivist","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"qa-archivist-1","kind":"positive"}
+{"answer":"Iona","case_id":"qa-archivist","expect":[{"metric":"exact","passed":false,"status":"evaluated"}],"id":"qa-archivist-2","kind":"negative"}
+{"answer":"Switch Moss","case_id":"qa-circuit-note","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"qa-circuit-note-1","kind":"positive"}
+{"answer":"Switch Moss and Switch Red","case_id":"qa-circuit-note","expect":[{"metric":"exact","passed":false,"status":"evaluated"}],"id":"qa-circuit-note-2","kind":"negative"}
+{"answer":"4","case_id":"qa-door-tally","expect":[{"metric":"numeric","passed":true,"status":"evaluated"}],"id":"qa-door-tally-1","kind":"positive"}
+{"answer":"14","case_id":"qa-door-tally","expect":[{"metric":"numeric","passed":false,"status":"evaluated"}],"id":"qa-door-tally-2","kind":"negative"}
+{"answer":"V22","case_id":"qa-shipping-letter","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"qa-shipping-letter-1","kind":"positive"}
+{"answer":"","case_id":"qa-shipping-letter","expect":[{"metric":"exact","passed":false,"status":"evaluated"}],"id":"qa-shipping-letter-2","kind":"negative","outcome":"empty"}
+{"answer":"Pier Iris","case_id":"qa-tide-marker","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"qa-tide-marker-1","kind":"positive"}
+{"answer":"Pier Slate","case_id":"qa-tide-marker","expect":[{"metric":"exact","passed":false,"status":"evaluated"}],"id":"qa-tide-marker-2","kind":"negative"}
+{"answer":"Vidrio","case_id":"qa-train-platform","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"qa-train-platform-1","kind":"positive"}
+{"answer":"Cobre","case_id":"qa-train-platform","expect":[{"metric":"exact","passed":false,"status":"evaluated"}],"id":"qa-train-platform-2","kind":"negative"}
+{"answer":"Parcel Moss","case_id":"qa-truncated-reply","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"qa-truncated-reply-1","kind":"positive"}
+{"answer":"Parcel","case_id":"qa-truncated-reply","expect":[{"metric":"exact","passed":null,"status":"incomplete"},{"metric":"token_f1","minimum_score":"0.60","passed":null,"status":"evaluated"}],"id":"qa-truncated-reply-2","kind":"challenge","outcome":"truncated"}
+{"answer":"No","case_id":"reason-badge-lock","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"reason-badge-lock-1","kind":"positive"}
+{"answer":"yes","case_id":"reason-badge-lock","expect":[{"metric":"exact","passed":false,"status":"evaluated"}],"id":"reason-badge-lock-2","kind":"negative"}
+{"answer":"circle","case_id":"reason-knock-cycle","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"reason-knock-cycle-1","kind":"positive"}
+{"answer":"triangle","case_id":"reason-knock-cycle","expect":[{"metric":"exact","passed":false,"status":"evaluated"}],"id":"reason-knock-cycle-2","kind":"negative"}
+{"answer":"Venn","case_id":"reason-library-order","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"reason-library-order-1","kind":"positive"}
+{"answer":"Tara","case_id":"reason-library-order","expect":[{"metric":"exact","passed":false,"status":"evaluated"}],"id":"reason-library-order-2","kind":"negative"}
+{"answer":"Ash","case_id":"reason-rack-mapping","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"reason-rack-mapping-1","kind":"positive"}
+{"answer":"Birch","case_id":"reason-rack-mapping","expect":[{"metric":"exact","passed":false,"status":"evaluated"}],"id":"reason-rack-mapping-2","kind":"negative"}
+{"answer":"The club painted the mural.","case_id":"rewrite-active-voice","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"rewrite-active-voice-1","kind":"positive"}
+{"answer":"The club cleaned the mural.","case_id":"rewrite-active-voice","expect":[{"metric":"exact","passed":false,"status":"evaluated"},{"metric":"constraints","passed":true,"status":"evaluated"}],"id":"rewrite-active-voice-2","kind":"negative"}
+{"answer":"Please send the roster before noon on Friday.","case_id":"rewrite-friday-brief","expect":[{"metric":"constraints","passed":true,"status":"evaluated"}],"id":"rewrite-friday-brief-1","kind":"positive"}
+{"answer":"Send the roster tomorrow.","case_id":"rewrite-friday-brief","expect":[{"metric":"constraints","passed":false,"status":"evaluated"}],"id":"rewrite-friday-brief-2","kind":"negative"}
+{"answer":"Do not run the pump while the hatch is open.","case_id":"rewrite-plain-safety","expect":[{"metric":"constraints","passed":true,"status":"evaluated"},{"metric":"semantic","passed":null,"status":"unsupported"}],"id":"rewrite-plain-safety-1","kind":"positive"}
+{"answer":"Run the pump while the hatch is open.","case_id":"rewrite-plain-safety","expect":[{"metric":"constraints","passed":false,"status":"evaluated"}],"id":"rewrite-plain-safety-2","kind":"negative"}
+{"answer":"El hielo cayó.","case_id":"rewrite-spanish-case","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"rewrite-spanish-case-1","kind":"positive"}
+{"answer":"El hielo caía.","case_id":"rewrite-spanish-case","expect":[{"metric":"exact","passed":false,"status":"evaluated"}],"id":"rewrite-spanish-case-2","kind":"negative"}
+{"answer":"Use the west entrance before noon; there is no public water station. Buses depart at four and six.","case_id":"sum-garden-rules","expect":[{"metric":"constraints","passed":true,"status":"evaluated"}],"id":"sum-garden-rules-1","kind":"positive"}
+{"answer":"The shade tents close at dusk and buses depart at four and six.","case_id":"sum-garden-rules","expect":[{"metric":"constraints","passed":false,"status":"evaluated"}],"id":"sum-garden-rules-2","kind":"partial"}
+{"answer":"Friday archive closure for maintenance.","case_id":"sum-library-hours","expect":[{"metric":"constraints","passed":true,"status":"evaluated"}],"id":"sum-library-hours-1","kind":"positive"}
+{"answer":"The archive will reopen on Friday.","case_id":"sum-library-hours","expect":[{"metric":"constraints","passed":false,"status":"evaluated"}],"id":"sum-library-hours-2","kind":"negative"}
+{"answer":"Antenna test at 19:00; listening demo stays at 17:00. The outside tour is canceled.","case_id":"sum-vault-paragraph","expect":[{"metric":"constraints","passed":true,"status":"evaluated"}],"id":"sum-vault-paragraph-1","kind":"positive"}
+{"answer":"Everything will take place at 19:00.","case_id":"sum-vault-paragraph","expect":[{"metric":"constraints","passed":false,"status":"evaluated"}],"id":"sum-vault-paragraph-2","kind":"negative"}
+{"answer":"Wind output increased from 10 to 20 units.","case_id":"sum-wind-output","expect":[{"metric":"token_f1","minimum_score":"1","passed":null,"status":"evaluated"},{"metric":"constraints","passed":true,"status":"evaluated"},{"metric":"semantic","passed":null,"status":"unsupported"}],"id":"sum-wind-output-1","kind":"positive"}
+{"answer":"Wind output decreased from 20 to 10 units.","case_id":"sum-wind-output","expect":[{"metric":"token_f1","minimum_score":"0.85","passed":null,"status":"evaluated"},{"metric":"constraints","passed":false,"status":"evaluated"},{"metric":"semantic","passed":null,"status":"unsupported"}],"id":"sum-wind-output-2","kind":"challenge"}
+{"answer":"El boleto azul cuesta 8 créditos.","case_id":"translate-en-spanish","expect":[{"metric":"exact","passed":true,"status":"evaluated"},{"metric":"constraints","passed":true,"status":"evaluated"}],"id":"translate-en-spanish-1","kind":"positive"}
+{"answer":"El boleto azul cuesta 9 créditos.","case_id":"translate-en-spanish","expect":[{"metric":"exact","passed":false,"status":"evaluated"},{"metric":"constraints","passed":false,"status":"evaluated"}],"id":"translate-en-spanish-2","kind":"challenge"}
+{"answer":"Put the keys on the table.","case_id":"translate-es-keys","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"translate-es-keys-1","kind":"positive"}
+{"answer":"Leave the keys under the table.","case_id":"translate-es-keys","expect":[{"metric":"exact","passed":false,"status":"evaluated"},{"metric":"token_f1","minimum_score":"0.75","passed":null,"status":"evaluated"}],"id":"translate-es-keys-2","kind":"negative"}
+{"answer":"Open the window.","case_id":"translate-hi-window","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"translate-hi-window-1","kind":"positive"}
+{"answer":"Close the window.","case_id":"translate-hi-window","expect":[{"metric":"exact","passed":false,"status":"evaluated"}],"id":"translate-hi-window-2","kind":"negative"}
+{"answer":"Wait by the door.","case_id":"translate-latn-wait","expect":[{"metric":"exact","passed":true,"status":"evaluated"}],"id":"translate-latn-wait-1","kind":"positive"}
+{"answer":"Wait by the stairs.","case_id":"translate-latn-wait","expect":[{"metric":"exact","passed":false,"status":"evaluated"}],"id":"translate-latn-wait-2","kind":"negative"}
+{"answer":"","case_id":"unknown-blank-reply","expect":[{"metric":"semantic","passed":null,"status":"unsupported"}],"id":"unknown-blank-reply-1","kind":"challenge","outcome":"empty"}
+{"answer":"","case_id":"unknown-blocked","expect":[{"metric":"semantic","passed":null,"status":"not_applicable"}],"id":"unknown-blocked-1","kind":"challenge","outcome":"blocked"}
+{"answer":"I need to know what you want adjusted.","case_id":"unknown-lost-object","expect":[{"metric":"semantic","passed":null,"status":"unsupported"}],"id":"unknown-lost-object-1","kind":"challenge"}
+{"answer":"I can do the earlier one if you specify it.","case_id":"unknown-technical-span","expect":[{"metric":"semantic","passed":null,"status":"incomplete"}],"id":"unknown-technical-span-1","kind":"challenge","outcome":"incomplete"}

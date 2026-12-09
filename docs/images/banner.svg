@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 250" role="img" aria-labelledby="title description">
+  <title id="title">LLM Cost Autopilot</title>
+  <desc id="description">An inference gateway routes an incoming request to one of four provider nodes.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#0b1530"/>
+      <stop offset="1" stop-color="#101d3e"/>
+    </linearGradient>
+    <linearGradient id="route" x2="1" y2="0">
+      <stop stop-color="#8580fb"/>
+      <stop offset="1" stop-color="#51dcf1"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 H 0 V 24" fill="none" stroke="#5571b1" stroke-opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect width="1060" height="250" rx="22" fill="url(#background)"/>
+  <path d="M625 1h412a22 22 0 0 1 22 22v204a22 22 0 0 1-22 22H625z" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1058" height="248" rx="22" fill="none" stroke="#556da6" stroke-opacity=".55"/>
+  <rect x="50" y="55" width="33" height="3" rx="1.5" fill="#72d8ef"/>
+  <text x="50" y="87" fill="#9fb3dc" font-family="system-ui, sans-serif" font-size="14" font-weight="650" letter-spacing="3">AI INFRASTRUCTURE</text>
+  <text x="49" y="138" fill="#f2f6ff" font-family="system-ui, sans-serif" font-size="45" font-weight="720" letter-spacing="-1.6">LLM Cost Autopilot</text>
+  <text x="51" y="176" fill="#b4c6eb" font-family="system-ui, sans-serif" font-size="18">Policy-driven routing and accountable inference</text>
+  <g fill="none" stroke="#6578b5" stroke-width="2">
+    <path d="M655 125h86"/>
+    <path d="M837 125h33q14 0 14-14V55q0-10 10-10h73"/>
+    <path d="M837 125h43q9 0 9-9v-5q0-8 8-8h70"/>
+    <path d="M837 125h38q12 0 12 12v11q0 10 10 10h70"/>
+    <path d="M837 125h26q17 0 17 17v50q0 16 16 16h71"/>
+  </g>
+  <path d="M655 125h86m96 0h43q9 0 9-9v-5q0-8 8-8h70" fill="none" stroke="url(#route)" stroke-width="3"/>
+  <rect x="741" y="78" width="96" height="94" rx="22" fill="#19294e" stroke="#8895f6" stroke-width="2"/>
+  <path d="M782 100h18v16h-14l-5 9 5 9h14v16h-18v-10l-7-10h-10v-10h10l7-10z" fill="none" stroke="#8ceaff" stroke-width="2.3" stroke-linejoin="round"/>
+  <rect x="646" y="116" width="18" height="18" rx="5" fill="#aaa0ff"/>
+  <circle cx="970" cy="45" r="6" fill="#6578b5"/>
+  <circle cx="970" cy="103" r="7" fill="#6eeafa"/>
+  <circle cx="970" cy="158" r="6" fill="#6578b5"/>
+  <circle cx="970" cy="208" r="6" fill="#6578b5"/>
+</svg>

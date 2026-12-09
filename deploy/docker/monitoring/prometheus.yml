@@ -1,0 +1,25 @@
+global:
+  scrape_interval: 15s
+  scrape_timeout: 5s
+  evaluation_interval: 30s
+rule_files:
+  - alerts.yml
+scrape_configs:
+  - job_name: autopilot-gateway
+    metrics_path: /metrics
+    follow_redirects: false
+    authorization:
+      type: Bearer
+      credentials_file: /run/secrets/gateway_metrics_token
+    static_configs:
+      - targets: ['api:8000']
+        labels: {autopilot_role: gateway}
+  - job_name: autopilot-worker
+    metrics_path: /metrics
+    follow_redirects: false
+    authorization:
+      type: Bearer
+      credentials_file: /run/secrets/worker_metrics_token
+    static_configs:
+      - targets: ['172.31.242.20:9464']
+        labels: {autopilot_role: worker}

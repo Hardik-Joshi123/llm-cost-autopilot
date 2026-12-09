@@ -1,0 +1,557 @@
+{
+  "manifest": {
+    "batch": "B20",
+    "mode": "feedback",
+    "provenance": "synthetic",
+    "source": "B18 actual ASGI offline workload",
+    "backend": "disposable SQLite or in-memory ranking",
+    "sources": {
+      "src/llm_cost_router/benchmarking/adaptive_foundation.py": "c0bfd7dd9ca2a79e11a8dbe2efaf01b9461a3b7a264cdb1e327328a90a8c7f73",
+      "scripts/evaluate_adaptive_foundation.py": "8175bf3cf864ba34d71a492f1577ae2c879d0691be8d5c2085a785334075280c"
+    },
+    "limitations": [
+      "SDK calls are scripted",
+      "Local timings are descriptive",
+      "No production or causal estimates"
+    ],
+    "reproduce": "python -B scripts/evaluate_adaptive_foundation.py feedback --output-dir <fresh-directory>"
+  },
+  "source": "B18 actual ASGI offline workload",
+  "cases": [
+    {
+      "case": "original",
+      "attempt": "4494a005-e7c0-49ec-ad27-4fe3e9595e8c",
+      "purpose": "original",
+      "request": "b693e67e-e9f7-412b-a92e-b3899d9f3780",
+      "authoritative_quality_points": 0,
+      "persisted": [
+        {
+          "id": "7b9c0b80-9628-4fda-9623-1eecf7224bc7",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-user",
+            "source": "user"
+          },
+          "feedback": {
+            "request": "b693e67e-e9f7-412b-a92e-b3899d9f3780",
+            "answer": "4494a005-e7c0-49ec-ad27-4fe3e9595e8c",
+            "metric": "satisfaction",
+            "value": "positive",
+            "reason": "other",
+            "supersedes": null
+          },
+          "revision": 1,
+          "available_at": "2026-12-08T06:18:46.460111Z",
+          "version": "feedback-v1"
+        },
+        {
+          "id": "b01c0999-03bd-407d-a89a-3d590e28d1a1",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-user",
+            "source": "user"
+          },
+          "feedback": {
+            "request": "b693e67e-e9f7-412b-a92e-b3899d9f3780",
+            "answer": "4494a005-e7c0-49ec-ad27-4fe3e9595e8c",
+            "metric": "correctness",
+            "value": "negative",
+            "reason": "other",
+            "supersedes": null
+          },
+          "revision": 1,
+          "available_at": "2026-12-08T06:18:46.465855Z",
+          "version": "feedback-v1"
+        },
+        {
+          "id": "4489d5ea-b68f-460f-bc4b-9ef78f397fc4",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-operator",
+            "source": "operator"
+          },
+          "feedback": {
+            "request": "b693e67e-e9f7-412b-a92e-b3899d9f3780",
+            "answer": "4494a005-e7c0-49ec-ad27-4fe3e9595e8c",
+            "metric": "correctness",
+            "value": "positive",
+            "reason": "other",
+            "supersedes": null
+          },
+          "revision": 1,
+          "available_at": "2026-12-08T06:18:46.483202Z",
+          "version": "feedback-v1"
+        },
+        {
+          "id": "ae784dc0-d709-4d77-a28c-78aaa4c307b4",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-user",
+            "source": "user"
+          },
+          "feedback": {
+            "request": "b693e67e-e9f7-412b-a92e-b3899d9f3780",
+            "answer": "4494a005-e7c0-49ec-ad27-4fe3e9595e8c",
+            "metric": "satisfaction",
+            "value": "negative",
+            "reason": "unhelpful",
+            "supersedes": "7b9c0b80-9628-4fda-9623-1eecf7224bc7"
+          },
+          "revision": 2,
+          "available_at": "2026-12-08T06:18:46.489563Z",
+          "version": "feedback-v1"
+        }
+      ],
+      "effective": [
+        "b01c0999-03bd-407d-a89a-3d590e28d1a1",
+        "4489d5ea-b68f-460f-bc4b-9ef78f397fc4",
+        "ae784dc0-d709-4d77-a28c-78aaa4c307b4"
+      ],
+      "sdk_invocations_before_and_after": 1
+    },
+    {
+      "case": "retry",
+      "attempt": "eb668c42-e31c-41f7-af51-caacffcd1834",
+      "purpose": "retry",
+      "request": "d7bfdf65-898b-476e-9554-12fd85362b2f",
+      "authoritative_quality_points": 0,
+      "persisted": [
+        {
+          "id": "651761bd-6d43-4cae-9bc9-a29ea98f7b39",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-user",
+            "source": "user"
+          },
+          "feedback": {
+            "request": "d7bfdf65-898b-476e-9554-12fd85362b2f",
+            "answer": "eb668c42-e31c-41f7-af51-caacffcd1834",
+            "metric": "satisfaction",
+            "value": "positive",
+            "reason": "other",
+            "supersedes": null
+          },
+          "revision": 1,
+          "available_at": "2026-12-08T06:18:46.791848Z",
+          "version": "feedback-v1"
+        },
+        {
+          "id": "9f894f1d-095b-497c-ab89-5e38a4a67946",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-user",
+            "source": "user"
+          },
+          "feedback": {
+            "request": "d7bfdf65-898b-476e-9554-12fd85362b2f",
+            "answer": "eb668c42-e31c-41f7-af51-caacffcd1834",
+            "metric": "correctness",
+            "value": "negative",
+            "reason": "other",
+            "supersedes": null
+          },
+          "revision": 1,
+          "available_at": "2026-12-08T06:18:46.804382Z",
+          "version": "feedback-v1"
+        },
+        {
+          "id": "5239da07-4edf-4b2c-b576-f6174ef8d861",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-operator",
+            "source": "operator"
+          },
+          "feedback": {
+            "request": "d7bfdf65-898b-476e-9554-12fd85362b2f",
+            "answer": "eb668c42-e31c-41f7-af51-caacffcd1834",
+            "metric": "correctness",
+            "value": "positive",
+            "reason": "other",
+            "supersedes": null
+          },
+          "revision": 1,
+          "available_at": "2026-12-08T06:18:46.812322Z",
+          "version": "feedback-v1"
+        },
+        {
+          "id": "698b418d-15e8-48e3-b1b4-8436ba204fc1",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-user",
+            "source": "user"
+          },
+          "feedback": {
+            "request": "d7bfdf65-898b-476e-9554-12fd85362b2f",
+            "answer": "eb668c42-e31c-41f7-af51-caacffcd1834",
+            "metric": "satisfaction",
+            "value": "negative",
+            "reason": "unhelpful",
+            "supersedes": "651761bd-6d43-4cae-9bc9-a29ea98f7b39"
+          },
+          "revision": 2,
+          "available_at": "2026-12-08T06:18:46.820509Z",
+          "version": "feedback-v1"
+        }
+      ],
+      "effective": [
+        "9f894f1d-095b-497c-ab89-5e38a4a67946",
+        "5239da07-4edf-4b2c-b576-f6174ef8d861",
+        "698b418d-15e8-48e3-b1b4-8436ba204fc1"
+      ],
+      "sdk_invocations_before_and_after": 2
+    },
+    {
+      "case": "fallback",
+      "attempt": "f8587766-3a11-48d5-8fd1-7022952cbdd1",
+      "purpose": "fallback",
+      "request": "73100abc-22c5-42c6-bdb1-a05bd8f9ee4c",
+      "authoritative_quality_points": 0,
+      "persisted": [
+        {
+          "id": "135c79e9-2bea-4ad3-8027-aba037a7d476",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-user",
+            "source": "user"
+          },
+          "feedback": {
+            "request": "73100abc-22c5-42c6-bdb1-a05bd8f9ee4c",
+            "answer": "f8587766-3a11-48d5-8fd1-7022952cbdd1",
+            "metric": "satisfaction",
+            "value": "positive",
+            "reason": "other",
+            "supersedes": null
+          },
+          "revision": 1,
+          "available_at": "2026-12-08T06:18:47.179943Z",
+          "version": "feedback-v1"
+        },
+        {
+          "id": "7007fabb-55ae-4b2c-a0c7-4c099e476d10",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-user",
+            "source": "user"
+          },
+          "feedback": {
+            "request": "73100abc-22c5-42c6-bdb1-a05bd8f9ee4c",
+            "answer": "f8587766-3a11-48d5-8fd1-7022952cbdd1",
+            "metric": "correctness",
+            "value": "negative",
+            "reason": "other",
+            "supersedes": null
+          },
+          "revision": 1,
+          "available_at": "2026-12-08T06:18:47.190591Z",
+          "version": "feedback-v1"
+        },
+        {
+          "id": "fefd4201-93ab-42b0-927b-c957899429c2",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-operator",
+            "source": "operator"
+          },
+          "feedback": {
+            "request": "73100abc-22c5-42c6-bdb1-a05bd8f9ee4c",
+            "answer": "f8587766-3a11-48d5-8fd1-7022952cbdd1",
+            "metric": "correctness",
+            "value": "positive",
+            "reason": "other",
+            "supersedes": null
+          },
+          "revision": 1,
+          "available_at": "2026-12-08T06:18:47.196139Z",
+          "version": "feedback-v1"
+        },
+        {
+          "id": "a91ad5a4-c67a-40cb-b41e-08e63477c792",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-user",
+            "source": "user"
+          },
+          "feedback": {
+            "request": "73100abc-22c5-42c6-bdb1-a05bd8f9ee4c",
+            "answer": "f8587766-3a11-48d5-8fd1-7022952cbdd1",
+            "metric": "satisfaction",
+            "value": "negative",
+            "reason": "unhelpful",
+            "supersedes": "135c79e9-2bea-4ad3-8027-aba037a7d476"
+          },
+          "revision": 2,
+          "available_at": "2026-12-08T06:18:47.201516Z",
+          "version": "feedback-v1"
+        }
+      ],
+      "effective": [
+        "7007fabb-55ae-4b2c-a0c7-4c099e476d10",
+        "fefd4201-93ab-42b0-927b-c957899429c2",
+        "a91ad5a4-c67a-40cb-b41e-08e63477c792"
+      ],
+      "sdk_invocations_before_and_after": 3
+    },
+    {
+      "case": "escalation",
+      "attempt": "7968465d-4863-45a8-9fd4-d1041cdc5407",
+      "purpose": "escalation",
+      "request": "9528e377-9b31-4814-a17b-391be0e2b403",
+      "authoritative_quality_points": 2,
+      "persisted": [
+        {
+          "id": "51d56592-df37-48ac-b831-b9275187fdd5",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-user",
+            "source": "user"
+          },
+          "feedback": {
+            "request": "9528e377-9b31-4814-a17b-391be0e2b403",
+            "answer": "7968465d-4863-45a8-9fd4-d1041cdc5407",
+            "metric": "satisfaction",
+            "value": "positive",
+            "reason": "other",
+            "supersedes": null
+          },
+          "revision": 1,
+          "available_at": "2026-12-08T06:18:47.690702Z",
+          "version": "feedback-v1"
+        },
+        {
+          "id": "35cded48-3926-43f0-9a36-3e83da4b01cc",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-user",
+            "source": "user"
+          },
+          "feedback": {
+            "request": "9528e377-9b31-4814-a17b-391be0e2b403",
+            "answer": "7968465d-4863-45a8-9fd4-d1041cdc5407",
+            "metric": "correctness",
+            "value": "negative",
+            "reason": "other",
+            "supersedes": null
+          },
+          "revision": 1,
+          "available_at": "2026-12-08T06:18:47.698902Z",
+          "version": "feedback-v1"
+        },
+        {
+          "id": "52854a05-1974-4ad0-b6e5-7e10fc7dc2c0",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-operator",
+            "source": "operator"
+          },
+          "feedback": {
+            "request": "9528e377-9b31-4814-a17b-391be0e2b403",
+            "answer": "7968465d-4863-45a8-9fd4-d1041cdc5407",
+            "metric": "correctness",
+            "value": "positive",
+            "reason": "other",
+            "supersedes": null
+          },
+          "revision": 1,
+          "available_at": "2026-12-08T06:18:47.704762Z",
+          "version": "feedback-v1"
+        },
+        {
+          "id": "2b0abb89-366e-45c9-8e5b-b6b213cec724",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-user",
+            "source": "user"
+          },
+          "feedback": {
+            "request": "9528e377-9b31-4814-a17b-391be0e2b403",
+            "answer": "7968465d-4863-45a8-9fd4-d1041cdc5407",
+            "metric": "satisfaction",
+            "value": "negative",
+            "reason": "unhelpful",
+            "supersedes": "51d56592-df37-48ac-b831-b9275187fdd5"
+          },
+          "revision": 2,
+          "available_at": "2026-12-08T06:18:47.707302Z",
+          "version": "feedback-v1"
+        }
+      ],
+      "effective": [
+        "35cded48-3926-43f0-9a36-3e83da4b01cc",
+        "52854a05-1974-4ad0-b6e5-7e10fc7dc2c0",
+        "2b0abb89-366e-45c9-8e5b-b6b213cec724"
+      ],
+      "sdk_invocations_before_and_after": 2
+    },
+    {
+      "case": "replay-after-lost-send",
+      "attempt": "3ab5ce8d-ccb8-4a08-815b-2716209b5ee8",
+      "purpose": "original",
+      "request": "a26889b8-3bea-4162-b465-e48e5e97a4d6",
+      "authoritative_quality_points": 0,
+      "persisted": [
+        {
+          "id": "fdb79cc8-79d1-45cd-8fca-40664815442c",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-user",
+            "source": "user"
+          },
+          "feedback": {
+            "request": "a26889b8-3bea-4162-b465-e48e5e97a4d6",
+            "answer": "3ab5ce8d-ccb8-4a08-815b-2716209b5ee8",
+            "metric": "satisfaction",
+            "value": "positive",
+            "reason": "other",
+            "supersedes": null
+          },
+          "revision": 1,
+          "available_at": "2026-12-08T06:18:48.162224Z",
+          "version": "feedback-v1"
+        },
+        {
+          "id": "d1e23846-2097-425f-acef-a31cbde65b58",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-user",
+            "source": "user"
+          },
+          "feedback": {
+            "request": "a26889b8-3bea-4162-b465-e48e5e97a4d6",
+            "answer": "3ab5ce8d-ccb8-4a08-815b-2716209b5ee8",
+            "metric": "correctness",
+            "value": "negative",
+            "reason": "other",
+            "supersedes": null
+          },
+          "revision": 1,
+          "available_at": "2026-12-08T06:18:48.168272Z",
+          "version": "feedback-v1"
+        },
+        {
+          "id": "cc6c0e12-54d9-4157-9294-4a87b569018e",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-operator",
+            "source": "operator"
+          },
+          "feedback": {
+            "request": "a26889b8-3bea-4162-b465-e48e5e97a4d6",
+            "answer": "3ab5ce8d-ccb8-4a08-815b-2716209b5ee8",
+            "metric": "correctness",
+            "value": "positive",
+            "reason": "other",
+            "supersedes": null
+          },
+          "revision": 1,
+          "available_at": "2026-12-08T06:18:48.168272Z",
+          "version": "feedback-v1"
+        },
+        {
+          "id": "d0952cc1-e3f7-428f-98a4-bbe509a5cf12",
+          "reviewer": {
+            "scope": {
+              "deployment": "b20-off"
+            },
+            "pseudonym": "fixture-user",
+            "source": "user"
+          },
+          "feedback": {
+            "request": "a26889b8-3bea-4162-b465-e48e5e97a4d6",
+            "answer": "3ab5ce8d-ccb8-4a08-815b-2716209b5ee8",
+            "metric": "satisfaction",
+            "value": "negative",
+            "reason": "unhelpful",
+            "supersedes": "fdb79cc8-79d1-45cd-8fca-40664815442c"
+          },
+          "revision": 2,
+          "available_at": "2026-12-08T06:18:48.178044Z",
+          "version": "feedback-v1"
+        }
+      ],
+      "effective": [
+        "cc6c0e12-54d9-4157-9294-4a87b569018e",
+        "d1e23846-2097-425f-acef-a31cbde65b58",
+        "d0952cc1-e3f7-428f-98a4-bbe509a5cf12"
+      ],
+      "sdk_invocations_before_and_after": 1
+    }
+  ],
+  "metrics": {
+    "submissions": 30,
+    "duplicates": 5,
+    "rejected": 5,
+    "accepted_persisted": 20,
+    "corrections": 5,
+    "effective": 15,
+    "additional_provider_calls": 0,
+    "ratings": {
+      "user:correctness:negative": 5,
+      "operator:correctness:positive": 5,
+      "user:satisfaction:negative": 5
+    },
+    "local_ms": {
+      "validation": {
+        "count": 5,
+        "mean": 0.0075600051786750555,
+        "p50": 0.007399998139590025,
+        "p95": 0.009499999578110874,
+        "min": 0.005400012014433742,
+        "max": 0.009499999578110874
+      },
+      "persistence": {
+        "count": 30,
+        "mean": 4.680253334421043,
+        "p50": 4.898999999568332,
+        "p95": 8.32000000809785,
+        "min": 0.017300000763498247,
+        "max": 10.846600009244867
+      },
+      "deduplication": {
+        "count": 5,
+        "mean": 1.4076999999815598,
+        "p50": 1.2937999999849126,
+        "p95": 1.8856999959098175,
+        "min": 1.1894000053871423,
+        "max": 1.8856999959098175
+      }
+    }
+  }
+}

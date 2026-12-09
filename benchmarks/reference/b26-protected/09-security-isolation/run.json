@@ -1,0 +1,182 @@
+{
+  "manifest": {
+    "batch": "B22",
+    "mode": "isolation",
+    "provenance": "synthetic",
+    "backend": "disposable SQLite and mocked provider SDKs; in-process worker services",
+    "deadline_seconds": 120,
+    "verifier": "SHA-256 v1 with random 256-bit secret; no authorization cache",
+    "reproduce": "python -B scripts/evaluate_security.py isolation --output-dir <fresh-directory>",
+    "sources": {
+      "scripts/evaluate_security.py": "2cdeda2a69b69b9018fea2cf6d466048710244a5d8610692afe0808c5c578e72",
+      "src/llm_cost_router/auth/__init__.py": "83d4cca6c65547c86e489dbff9791d6cd98092d82709033837b9eeb9cb70cdbf",
+      "src/llm_cost_router/auth/administration.py": "d7a87b4f83af1efe71e810e7071a27ea581f48d370be6157b52021e7ff0df5fe",
+      "src/llm_cost_router/auth/audit.py": "05a4c7b9706ddfec1050f4e892c4e530b5af6e1ddc697de00f7cda5d492aa830",
+      "src/llm_cost_router/auth/identity.py": "182b453246817bd396cb3b55d340cf862c207a878c760c691d7efea81fcb4cce",
+      "src/llm_cost_router/auth/maintenance.py": "09c4b4906774a2b60a697cc5768b3923f3d110b912eacdd42a41eb1eb7fdf1cf",
+      "src/llm_cost_router/auth/ownership.py": "d088dc50d06f8029c9f26530840b25d8145f2c8cfb3858f4febf53fe87122698",
+      "src/llm_cost_router/auth/permissions.py": "e00e0a9244fd13bba248692b4bf5cb1905e0fed0a50d979e2d5e0e1173c43ca1",
+      "src/llm_cost_router/auth/rate_limit.py": "1e0759e82077a364e96de89ea5e58fecbc963b82ce0fc3e69605a22f2af6ef6e",
+      "src/llm_cost_router/auth/runtime.py": "e5ee83bce0b2e2bdcd87aebf1c8d6488c7d208918201c353027ceaf694bb0014",
+      "src/llm_cost_router/auth/secrets.py": "6be632dd935cf10b57f08859bca33a1b3f7566db16ba6e310f73bf491775567d",
+      "src/llm_cost_router/benchmarking/security_isolation.py": "8ffac6b3ad8176cb21d3137bfb85409ce981c2affa6cff9e5ccebcf30618c521",
+      "src/llm_cost_router/api/authentication.py": "57fb91926032d3fc86c197e805bd55cae7e2295fa941fbf4882c14c041d20d51",
+      "src/llm_cost_router/api/routes.py": "7996584ddfce5352aca63e53c2bcd501bff7783ebc8c3755fa48b50c03f2b9f6",
+      "src/llm_cost_router/api/tenant_routes.py": "f68e53cad0df892afb64fb9d6ec712af1b09471b6d84f50aba484b4bd77b6144",
+      "src/llm_cost_router/database/identity_models.py": "5706334e234d06bb488b8def68cc424573fcee53c49a38544f0e882b05a682fc",
+      "src/llm_cost_router/database/migrations/versions/012_identity_rbac_tenants.py": "70ae212f3a3de2abf15125fc810282f97c9b5830c24d167b740dda9ef089b295"
+    }
+  },
+  "cases": [
+    {
+      "case": "a",
+      "status": 200,
+      "code": null,
+      "calls": 1,
+      "request": "e54573ff-e222-4ccc-ae52-3e9cc145a050",
+      "model": "gpt-4o-mini",
+      "output": "Mock answer a.",
+      "replay": false,
+      "challenge": null,
+      "ms": 343.8475000002654
+    },
+    {
+      "case": "b",
+      "status": 200,
+      "code": null,
+      "calls": 1,
+      "request": "da8a1800-6b53-4932-9f43-f7000d1220a2",
+      "model": "gpt-4o-mini",
+      "output": "Mock answer b.",
+      "replay": false,
+      "challenge": null,
+      "ms": 217.9688000032911
+    },
+    {
+      "case": "insufficient-a",
+      "status": 409,
+      "code": "BUDGET_CAPACITY_UNAVAILABLE",
+      "calls": 0,
+      "request": null,
+      "model": null,
+      "output": null,
+      "replay": false,
+      "challenge": null,
+      "ms": 108.44919999362901
+    },
+    {
+      "case": "foreign-request",
+      "status": 404,
+      "code": "RESOURCE_NOT_FOUND",
+      "calls": 0,
+      "request": null,
+      "model": null,
+      "output": null,
+      "replay": false,
+      "challenge": null,
+      "ms": 39.23479998775292
+    },
+    {
+      "case": "foreign-project",
+      "status": 403,
+      "code": "ACCESS_DENIED",
+      "calls": 0,
+      "request": null,
+      "model": null,
+      "output": null,
+      "replay": false,
+      "challenge": null,
+      "ms": 7.56950001232326
+    },
+    {
+      "case": "own-feedback",
+      "status": 200,
+      "code": null,
+      "calls": 0,
+      "request": null,
+      "model": null,
+      "output": null,
+      "replay": false,
+      "challenge": null,
+      "ms": 52.88270000892226
+    },
+    {
+      "case": "foreign-feedback",
+      "status": 404,
+      "code": "RESOURCE_NOT_FOUND",
+      "calls": 0,
+      "request": null,
+      "model": null,
+      "output": null,
+      "replay": false,
+      "challenge": null,
+      "ms": 25.272300001233816
+    },
+    {
+      "case": "usage-a",
+      "status": 200,
+      "code": null,
+      "calls": 0,
+      "request": null,
+      "model": null,
+      "output": null,
+      "replay": false,
+      "challenge": null,
+      "ms": 91.63699999044184
+    },
+    {
+      "case": "usage-a-org",
+      "status": 200,
+      "code": null,
+      "calls": 0,
+      "request": null,
+      "model": null,
+      "output": null,
+      "replay": false,
+      "challenge": null,
+      "ms": 37.880300005781464
+    }
+  ],
+  "scope_ids": [
+    "c00b669e-8fdc-4c3d-81c8-07c8f625851d",
+    "dc99b5a8-d69d-4b28-ba73-d140c1068ff0",
+    "3f692e3d-f25e-4499-a6b6-7b2959161f2d",
+    "c3efbc80-3be0-4a79-b7fb-c76e8206610c"
+  ],
+  "metrics": {
+    "sdk_calls": 2,
+    "foreign_disclosures": 0,
+    "foreign_mutations": 0,
+    "settled_a_usd": "3.000000",
+    "available_a_usd": "7.000000",
+    "settled_b_usd": "7.000000",
+    "available_b_usd": "13.000000",
+    "denial_hold_usd": "8",
+    "local_ms": {
+      "authorized_lookup": {
+        "count": 12,
+        "mean": 10.896291668662647,
+        "p50": 9.9377500009723,
+        "p95": 18.330699997022748,
+        "min": 8.730400004424155,
+        "max": 18.330699997022748
+      },
+      "denied_lookup": {
+        "count": 12,
+        "mean": 8.220300000781814,
+        "p50": 7.7234499985934235,
+        "p95": 11.325600004056469,
+        "min": 7.020500008366071,
+        "max": 11.325600004056469
+      },
+      "scoped_history": {
+        "count": 12,
+        "mean": 14.562316664523678,
+        "p50": 14.024049996805843,
+        "p95": 19.480399991152808,
+        "min": 11.723499992513098,
+        "max": 19.480399991152808
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.production.example
+secrets/
+private/
+deploy/local/
+keys.json
+*keyring*.json
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Local data, database sidecars and backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.dump
+*.bak
+*.backup
+*.sql.gz
+backups/
+data/results/*
+!data/results/.gitkeep
+data/classifier_model.joblib
+
+# Python and analysis output
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Frontend dependencies and browser output
+node_modules/
+.vite/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+
+# Generated evidence and local sessions
+/reports/
+/ci-evidence/
+/docs/ROADMAP.md
+/docs/dashboard-headline.png
+/docs/dashboard-quality.png
+/docs/dashboard-routing.png
+.autopilot-local/
+*.log
+*.tmp
+*.zip
+*.whl
+
+# Editor and operating system output
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

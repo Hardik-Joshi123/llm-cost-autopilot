@@ -1,0 +1,24 @@
+# Run only on a trusted operator network. Supply the secret file outside the repository.
+global:
+  scrape_interval: 15s
+  scrape_timeout: 5s
+  evaluation_interval: 30s
+rule_files:
+  - alerts.yml
+scrape_configs:
+  - job_name: autopilot-gateway
+    metrics_path: /metrics
+    authorization:
+      type: Bearer
+      credentials_file: /run/secrets/autopilot-gateway-metrics-token
+    static_configs:
+      - targets: ['127.0.0.1:8000']
+        labels: {autopilot_role: gateway}
+  - job_name: autopilot-worker
+    metrics_path: /metrics
+    authorization:
+      type: Bearer
+      credentials_file: /run/secrets/autopilot-worker-metrics-token
+    static_configs:
+      - targets: ['127.0.0.1:9464']
+        labels: {autopilot_role: worker}

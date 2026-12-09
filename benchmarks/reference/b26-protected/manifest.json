@@ -1,0 +1,427 @@
+[
+  {
+    "command": "python -B scripts/evaluate_security_hardening.py rate-limit --output-dir reports/deployment/b26-protected/01-security_hardening-rate-limit",
+    "exit": 0,
+    "seconds": 18.455,
+    "baseline": "reports/observability/b25-protected/01-security_hardening-rate-limit",
+    "files": {
+      "reports/deployment/b26-protected/01-security_hardening-rate-limit/run.json": "d0f94177318324cfcf9c5462f55efe08808d43d6af8f742452baba88f2bbbe4b",
+      "reports/deployment/b26-protected/01-security_hardening-rate-limit/SHA256SUMS": "0028fe511d1fa285d729efd51e027c7619c11b69c81c3fadd8a2a5277f77a5f0",
+      "reports/deployment/b26-protected/01-security_hardening-rate-limit/summary.md": "01e34233fb92ba862aed518ae75eb400b982f4b94aa9c4f225b54e09c6088b27"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_security_hardening.py concurrency --output-dir reports/deployment/b26-protected/02-security_hardening-concurrency",
+    "exit": 0,
+    "seconds": 15.807,
+    "baseline": "reports/observability/b25-protected/02-security_hardening-concurrency",
+    "files": {
+      "reports/deployment/b26-protected/02-security_hardening-concurrency/run.json": "393612758c9a4f72a4c9dc353ec74551f966cc8d260acfd69233db5b71018da9",
+      "reports/deployment/b26-protected/02-security_hardening-concurrency/SHA256SUMS": "bf957d5a549ccadba74c5210f483f38680fbd849cc00d4e662af9a623476a8b2",
+      "reports/deployment/b26-protected/02-security_hardening-concurrency/summary.md": "b4afdd3ddb3f62d0f14af96d52690f294c2f3b58f6ec26a58c15c73009196602"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_security_hardening.py secrets --output-dir reports/deployment/b26-protected/03-security_hardening-secrets",
+    "exit": 0,
+    "seconds": 12.247,
+    "baseline": "reports/observability/b25-protected/03-security_hardening-secrets",
+    "files": {
+      "reports/deployment/b26-protected/03-security_hardening-secrets/run.json": "fac6fa998afd96d2a63736919cac362d345bb35823e40595df23d1f9a69146d1",
+      "reports/deployment/b26-protected/03-security_hardening-secrets/SHA256SUMS": "bee2b40defa5dce8db80d987a1cad1c9f2455b501fd1a287bf4a78e4c284eca4",
+      "reports/deployment/b26-protected/03-security_hardening-secrets/summary.md": "feeb52fee30ffdc5a8fbc2b89751b023e6a9a3d10992c2acdccfcdc76912667f"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_security_hardening.py credentials --output-dir reports/deployment/b26-protected/04-security_hardening-credentials",
+    "exit": 0,
+    "seconds": 12.923,
+    "baseline": "reports/observability/b25-protected/04-security_hardening-credentials",
+    "files": {
+      "reports/deployment/b26-protected/04-security_hardening-credentials/run.json": "7ea6a5e95cc94d21e3df9118a487c741e7318adb4ee0066ae2d2ce4042db6414",
+      "reports/deployment/b26-protected/04-security_hardening-credentials/SHA256SUMS": "12f02ac74c79be9ab73dbb0ff8f09275e68ae9e75b0c2e194d588562a38a54df",
+      "reports/deployment/b26-protected/04-security_hardening-credentials/summary.md": "01f4bcbeae428d017edead044cd8dff657d87a300eb1c7f225f9e444555c1278"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_security_hardening.py audit --output-dir reports/deployment/b26-protected/05-security_hardening-audit",
+    "exit": 0,
+    "seconds": 13.607,
+    "baseline": "reports/observability/b25-protected/05-security_hardening-audit",
+    "files": {
+      "reports/deployment/b26-protected/05-security_hardening-audit/run.json": "fced0739ddb4e802c562f4d87e2f09906de9bb98ca28ce4557a072b3fd459869",
+      "reports/deployment/b26-protected/05-security_hardening-audit/SHA256SUMS": "1da860bec4a02c17cf442347f471e58f95f0172de763534e337170b2618fdf14",
+      "reports/deployment/b26-protected/05-security_hardening-audit/summary.md": "4e656dd876320fab8781f7c1b30c58cfb926977c5f6ce2554e01f9757150af11"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_security_hardening.py retention --output-dir reports/deployment/b26-protected/06-security_hardening-retention",
+    "exit": 0,
+    "seconds": 11.788,
+    "baseline": "reports/observability/b25-protected/06-security_hardening-retention",
+    "files": {
+      "reports/deployment/b26-protected/06-security_hardening-retention/run.json": "4ff068eba0f25e28011f616555622f3ad4193ba6dee6b575fe0394ba3cb42dbd",
+      "reports/deployment/b26-protected/06-security_hardening-retention/SHA256SUMS": "5663daa19a5888fb0e2b72d17a8cd6868c12b937b5c7876a364bea3d3481c663",
+      "reports/deployment/b26-protected/06-security_hardening-retention/summary.md": "3aa7d52bb5f84a2f108e60ad1d02a9fcb47bfa13aef48e8b2dcc1d939fc42f7a"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_security.py authentication --output-dir reports/deployment/b26-protected/07-security-authentication",
+    "exit": 0,
+    "seconds": 16.03,
+    "baseline": "reports/observability/b25-protected/07-security-authentication",
+    "files": {
+      "reports/deployment/b26-protected/07-security-authentication/run.json": "f52f349459e87eafe80e9d4f26527a14c7ab333e6868ffe75f785793b1295f6d",
+      "reports/deployment/b26-protected/07-security-authentication/SHA256SUMS": "003a7c43b00fac346faf26ab2d28d6b75d777da98a72af9164d637fc8a702906",
+      "reports/deployment/b26-protected/07-security-authentication/summary.md": "6b60dbdf87d02e26bea4d5c010d148d9ab45fb6ed401221ce808322e60b93cef"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_security.py rbac --output-dir reports/deployment/b26-protected/08-security-rbac",
+    "exit": 0,
+    "seconds": 17.536,
+    "baseline": "reports/observability/b25-protected/08-security-rbac",
+    "files": {
+      "reports/deployment/b26-protected/08-security-rbac/run.json": "e5dcb9edd71a9df10cbd1926d289862da5b5069577a656e46dd774418a1546ef",
+      "reports/deployment/b26-protected/08-security-rbac/SHA256SUMS": "b947fa16262f223dd771c28b2100afd8a3bee2b85bdb700b65d11370d35ffd15",
+      "reports/deployment/b26-protected/08-security-rbac/summary.md": "e12e5656ecdcd7e2377956c95bfb417b8af18d360d4e468c6d7c6831312fe6a7"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_security.py isolation --output-dir reports/deployment/b26-protected/09-security-isolation",
+    "exit": 0,
+    "seconds": 25.794,
+    "baseline": "reports/observability/b25-protected/09-security-isolation",
+    "files": {
+      "reports/deployment/b26-protected/09-security-isolation/run.json": "ad1852573d0ab0ebbf827fabe0391a6bd055df855b95958e858ed806a394a5ef",
+      "reports/deployment/b26-protected/09-security-isolation/SHA256SUMS": "131b38d4d074772dd7c3426115d9eed32f60de4fbfacc7117cafaece0f73954e",
+      "reports/deployment/b26-protected/09-security-isolation/summary.md": "596e8e2567b4178bc9a536af898a79d849f896c82edbdc17be7a69fa04dbcc5d"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_security.py concurrency --output-dir reports/deployment/b26-protected/10-security-concurrency",
+    "exit": 0,
+    "seconds": 28.195,
+    "baseline": "reports/observability/b25-protected/10-security-concurrency",
+    "files": {
+      "reports/deployment/b26-protected/10-security-concurrency/run.json": "539e4f797d42765c74c29f4728b4ef133a1badb2edc5481bf509143cd45e8351",
+      "reports/deployment/b26-protected/10-security-concurrency/SHA256SUMS": "c15922eeb95baf9d12094809ae03a9823643c25c2371d11bdf5c984c1da4c7aa",
+      "reports/deployment/b26-protected/10-security-concurrency/summary.md": "02118a2384931170e30f6adc91e7821074596d4ae7873b661f29afe3b52a25e5"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_security.py idempotency --output-dir reports/deployment/b26-protected/11-security-idempotency",
+    "exit": 0,
+    "seconds": 24.257,
+    "baseline": "reports/observability/b25-protected/11-security-idempotency",
+    "files": {
+      "reports/deployment/b26-protected/11-security-idempotency/run.json": "1724a3f8bab145f1b1614955b4eed6207c84316276bfd3d42db642befec3076b",
+      "reports/deployment/b26-protected/11-security-idempotency/SHA256SUMS": "d58299be5c2db45a3f905082034204017f0f89648ab065d9401eaeea1a6a011e",
+      "reports/deployment/b26-protected/11-security-idempotency/summary.md": "ea8fd9fb0ff156f2bd8b9610065952fdb652988dc6aeca73467cb87ea3f534ef"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_security.py policy-ownership --output-dir reports/deployment/b26-protected/12-security-policy-ownership",
+    "exit": 0,
+    "seconds": 44.849,
+    "baseline": "reports/observability/b25-protected/12-security-policy-ownership",
+    "files": {
+      "reports/deployment/b26-protected/12-security-policy-ownership/run.json": "1ba0845c8930f9ef46ececf851253e48df799e00f0be2db534452f2d1f8712ce",
+      "reports/deployment/b26-protected/12-security-policy-ownership/SHA256SUMS": "733c569d50180b237a8ade0dffb7d50d58f4973494db2d4baa8c4f49135b1af8",
+      "reports/deployment/b26-protected/12-security-policy-ownership/summary.md": "34b6d0c420ad781e805ff1a5ce77bdd051130ff547e65da2a97a987529712801"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_security.py worker-isolation --output-dir reports/deployment/b26-protected/13-security-worker-isolation",
+    "exit": 0,
+    "seconds": 26.157,
+    "baseline": "reports/observability/b25-protected/13-security-worker-isolation",
+    "files": {
+      "reports/deployment/b26-protected/13-security-worker-isolation/run.json": "dcda0617f97291bd3f4f04f0f3022633ee9a914dac013256660ee80e3a5737a2",
+      "reports/deployment/b26-protected/13-security-worker-isolation/SHA256SUMS": "26beba926c122f93207a3bf7f449760b7f1a26a3463e262e696898ebc5099cfe",
+      "reports/deployment/b26-protected/13-security-worker-isolation/summary.md": "3b799cf3857d6e3c269b1a30480eff42a0d578c30b411b54b0fb30bde9aac050"
+    }
+  },
+  {
+    "command": "python -B scripts/baseline_test.py --mode offline --reference-model gpt-4o --concurrency 1 --repetitions 1 --timeout-seconds 5 --output-dir reports/deployment/b26-protected/14-baseline_test",
+    "exit": 0,
+    "seconds": 30.571,
+    "baseline": "reports/observability/b25-protected/14-baseline_test",
+    "files": {
+      "reports/deployment/b26-protected/14-baseline_test/b07-b520f51b85794ccba193939159bd1262/run.json": "cf8f911dc3a4465ee5cc06fa75665998c4ea0c6564530e36bac9980b5b0abfc7",
+      "reports/deployment/b26-protected/14-baseline_test/b07-b520f51b85794ccba193939159bd1262/summary.md": "792d22da44b0d0eb687e228af83028ed140906263316bcafc974d6e41a6381b1"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_intelligent_routing.py --reference-run reports/deployment/b26-protected/14-baseline_test/b07-b520f51b85794ccba193939159bd1262/run.json --output-dir reports/deployment/b26-protected/15-intelligent_routing --timeout-seconds 5",
+    "exit": 0,
+    "seconds": 35.081,
+    "baseline": "reports/observability/b25-protected/15-intelligent_routing",
+    "files": {
+      "reports/deployment/b26-protected/15-intelligent_routing/b11-b143ce7649af470289d1040592531a77/run.json": "7b5a8aa83b2368b1753d16b50ca55eb687ceb13e69f8d3fa57f24bbf2f6385ec",
+      "reports/deployment/b26-protected/15-intelligent_routing/b11-b143ce7649af470289d1040592531a77/summary.md": "4dd1dd6361d3ed69a8fb5c8b711ff85f904a725db6c09a3f97ac37dc35408d74"
+    }
+  },
+  {
+    "command": "python -B scripts/validate_evaluation_dataset.py",
+    "exit": 0,
+    "seconds": 20.99,
+    "baseline": null,
+    "files": {}
+  },
+  {
+    "command": "python -B scripts/evaluate_quality.py --output-dir reports/deployment/b26-protected/17-quality --repetitions 20",
+    "exit": 0,
+    "seconds": 24.335,
+    "baseline": "reports/observability/b25-protected/17-quality",
+    "files": {
+      "reports/deployment/b26-protected/17-quality/metrics.jsonl": "17713923d08c38b8c8ed13068eb88bcb21e8d0ad0da6b2365a85d5856f9cc994",
+      "reports/deployment/b26-protected/17-quality/summary.json": "d161dd87db40626d7a4a5716db16de6e397b2c87f4505c29c561aee051420302",
+      "reports/deployment/b26-protected/17-quality/summary.md": "2301a968d4498b7ddbeae40b3884317fe39db7381a942ed2f1c4916b353e85ed"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_verification.py --output-dir reports/deployment/b26-protected/18-verification",
+    "exit": 0,
+    "seconds": 45.423,
+    "baseline": "reports/observability/b25-protected/18-verification",
+    "files": {
+      "reports/deployment/b26-protected/18-verification/run.json": "6a301335a772e170df8ff97f13bd017e82d0bcebf8f7cf741eee331071adf1e9",
+      "reports/deployment/b26-protected/18-verification/summary.md": "02ec9aca8aa11610cc8cde08a42a378ad21667215ffbc5877a2820d0aa008ed2"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_quality_recovery.py --output-dir reports/deployment/b26-protected/19-quality_recovery",
+    "exit": 0,
+    "seconds": 74.827,
+    "baseline": "reports/observability/b25-protected/19-quality_recovery",
+    "files": {
+      "reports/deployment/b26-protected/19-quality_recovery/run.json": "657bf98b3106d19a54291acbb0cc2c8a838419602380ddaa6e14f6805416126d",
+      "reports/deployment/b26-protected/19-quality_recovery/summary.md": "7513386fc105a52ccad668581560402419254db9fbf242726e0680b65189733d"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_reliability.py --output-dir reports/deployment/b26-protected/20-reliability",
+    "exit": 0,
+    "seconds": 84.726,
+    "baseline": "reports/observability/b25-protected/20-reliability",
+    "files": {
+      "reports/deployment/b26-protected/20-reliability/run.json": "04c8ff6d4748a5da5d95729337c216354274294ec69920e3bd75a58c4d5fd5d7",
+      "reports/deployment/b26-protected/20-reliability/summary.md": "2c414c1c09b532476a71fd523230e899c7428fdd14510bc352e00f2f86398e47"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_fallback.py --output-dir reports/deployment/b26-protected/21-fallback",
+    "exit": 0,
+    "seconds": 49.608,
+    "baseline": "reports/observability/b25-protected/21-fallback",
+    "files": {
+      "reports/deployment/b26-protected/21-fallback/run.json": "c545b459b6db1201a8b5cbaedde92d0e0d08a2194e48db87df5fb33afc0f7472",
+      "reports/deployment/b26-protected/21-fallback/summary.md": "c1b4096729eb6b9605a74d2b0e9af3f3ab7b65af64c6fc9f0bec4fcf36bf66f3"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_background_jobs.py --output-dir reports/deployment/b26-protected/22-background_jobs",
+    "exit": 0,
+    "seconds": 34.292,
+    "baseline": "reports/observability/b25-protected/22-background_jobs",
+    "files": {
+      "reports/deployment/b26-protected/22-background_jobs/run.json": "26b3bd42f33debff9a6df809d8e5082511684f51a3131d4a24651ae8cc9ec874",
+      "reports/deployment/b26-protected/22-background_jobs/summary.md": "e79d643c2a7d4b1d209c55c367080213015ef84cc1fd3ade79d9c7f920df8076"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_request_idempotency.py --output-dir reports/deployment/b26-protected/23-request_idempotency",
+    "exit": 0,
+    "seconds": 24.903,
+    "baseline": "reports/observability/b25-protected/23-request_idempotency",
+    "files": {
+      "reports/deployment/b26-protected/23-request_idempotency/run.json": "13eefe012524695449541be111128a20bbdbc42dc64133800f7c5bc0bc9b28ce",
+      "reports/deployment/b26-protected/23-request_idempotency/summary.md": "780e4b0c645f33f997a366910eb08435062ade779e03cdb9de314c5995ecfd56"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_job_idempotency.py --output-dir reports/deployment/b26-protected/24-job_idempotency",
+    "exit": 0,
+    "seconds": 24.793,
+    "baseline": "reports/observability/b25-protected/24-job_idempotency",
+    "files": {
+      "reports/deployment/b26-protected/24-job_idempotency/run.json": "f96a3e368c9f034ebfcd4597681fc3ada81f752892d4a63f0177b3dbb0bd5faf",
+      "reports/deployment/b26-protected/24-job_idempotency/summary.md": "e022e7feeb72f048e99b4412aa35cabef141941cb7fc716ca98ff1aa391b77af"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_degradation.py --output-dir reports/deployment/b26-protected/25-degradation",
+    "exit": 0,
+    "seconds": 19.999,
+    "baseline": "reports/observability/b25-protected/25-degradation",
+    "files": {
+      "reports/deployment/b26-protected/25-degradation/run.json": "291f5073f424f940564edf30e48fb931f82601d2967d9e58c02c77d805ff35e0",
+      "reports/deployment/b26-protected/25-degradation/summary.md": "ae28539e7e60136297f39701e3fe9b80ff5d7f618edc10a98c2069300670e577"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_shared_circuit.py --output-dir reports/deployment/b26-protected/26-shared_circuit",
+    "exit": 0,
+    "seconds": 17.331,
+    "baseline": "reports/observability/b25-protected/26-shared_circuit",
+    "files": {
+      "reports/deployment/b26-protected/26-shared_circuit/run.json": "149182fd32aae6702d884c931d10266782e2eb13d9933de5557eb45d93bbd993",
+      "reports/deployment/b26-protected/26-shared_circuit/summary.md": "dfaa01db715bcdfa7c0816164bfbb63284fe4cb286570cc2e3e3c192fdb35c9c"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_budgets.py reservations --output-dir reports/deployment/b26-protected/27-budgets-reservations",
+    "exit": 0,
+    "seconds": 13.494,
+    "baseline": "reports/observability/b25-protected/27-budgets-reservations",
+    "files": {
+      "reports/deployment/b26-protected/27-budgets-reservations/run.json": "f7f6b0e11600f9f98a3d740eaf0db32b518463e1fd0430848ef1f5e3dca9c5b9",
+      "reports/deployment/b26-protected/27-budgets-reservations/summary.md": "ca996bf5a5dd2508bca7276821373f8bf8266b1341c7e849628a0bcd0f309166"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_budgets.py reconciliation --output-dir reports/deployment/b26-protected/28-budgets-reconciliation",
+    "exit": 0,
+    "seconds": 13.475,
+    "baseline": "reports/observability/b25-protected/28-budgets-reconciliation",
+    "files": {
+      "reports/deployment/b26-protected/28-budgets-reconciliation/run.json": "65ec4f27a63a9908392e7063106a3bbb5c622a74bdd83e2518cf4ea4a2e4ed1c",
+      "reports/deployment/b26-protected/28-budgets-reconciliation/summary.md": "6e2d33e189e0b08cdb59d36867b6024081a1622ad21a30a11d92cb260935cf24"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_budgets.py gateway --output-dir reports/deployment/b26-protected/29-budgets-gateway",
+    "exit": 0,
+    "seconds": 16.718,
+    "baseline": "reports/observability/b25-protected/29-budgets-gateway",
+    "files": {
+      "reports/deployment/b26-protected/29-budgets-gateway/run.json": "93891cac1275360ce0e704232c60499564a1f80f2d31cc8d98c8f539cf353448",
+      "reports/deployment/b26-protected/29-budgets-gateway/summary.md": "a49cf3129d675f25b3e45546e9ea5539ec7b5d399bae66d73ffdb938c3918bd8"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_budget_management.py enforcement --output-dir reports/deployment/b26-protected/30-budget_management-enforcement",
+    "exit": 0,
+    "seconds": 19.492,
+    "baseline": "reports/observability/b25-protected/30-budget_management-enforcement",
+    "files": {
+      "reports/deployment/b26-protected/30-budget_management-enforcement/run.json": "faa8fef92fd99726dc923e0ebcc095544d71558f9534bda66165fdec1e977acf",
+      "reports/deployment/b26-protected/30-budget_management-enforcement/summary.md": "4c4e8cd2641d092742fd62d7d7898b6c53f336e99183c0d2068fefc4edba3713"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_budget_management.py warnings --output-dir reports/deployment/b26-protected/31-budget_management-warnings",
+    "exit": 0,
+    "seconds": 12.12,
+    "baseline": "reports/observability/b25-protected/31-budget_management-warnings",
+    "files": {
+      "reports/deployment/b26-protected/31-budget_management-warnings/run.json": "d0f44fb469aaaa4d61c9354d720dac3dd5475dd1f57639b55d6247fbd3a450e2",
+      "reports/deployment/b26-protected/31-budget_management-warnings/summary.md": "46a19ec01d53e7f5221e4e07748d321f2622e4cab10ba4eadbd3d063b8a1a70e"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_budget_management.py routing --output-dir reports/deployment/b26-protected/32-budget_management-routing",
+    "exit": 0,
+    "seconds": 20.81,
+    "baseline": "reports/observability/b25-protected/32-budget_management-routing",
+    "files": {
+      "reports/deployment/b26-protected/32-budget_management-routing/run.json": "fd305083468a59a3a5b244863613e76ec2cabd9754968f8ae5fe434d02fee3bb",
+      "reports/deployment/b26-protected/32-budget_management-routing/summary.md": "fcfca32b70914f359034816651c1f67baf05631e689f1bf72741686b930f7f99"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_budget_management.py allocation --output-dir reports/deployment/b26-protected/33-budget_management-allocation",
+    "exit": 0,
+    "seconds": 18.149,
+    "baseline": "reports/observability/b25-protected/33-budget_management-allocation",
+    "files": {
+      "reports/deployment/b26-protected/33-budget_management-allocation/run.json": "46ef90c56564740703600a0491b974a980bc0c1cb302a9dc7eb321c2b9ada675",
+      "reports/deployment/b26-protected/33-budget_management-allocation/summary.md": "4c3cb077a6f22265ef7d6ff631faa30dafceded4b0de9c280b1fc3c51ad38e80"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_adaptive_foundation.py feedback --output-dir reports/deployment/b26-protected/34-adaptive_foundation-feedback",
+    "exit": 0,
+    "seconds": 17.576,
+    "baseline": "reports/observability/b25-protected/34-adaptive_foundation-feedback",
+    "files": {
+      "reports/deployment/b26-protected/34-adaptive_foundation-feedback/run.json": "d5a2d9f45e8638b54c79a0f016075f4ab401fa7ecc71bc3e1023c38a262928f3",
+      "reports/deployment/b26-protected/34-adaptive_foundation-feedback/SHA256SUMS": "934fdd99a8d286fb55a06d2ba063ee06ac8bf40559cc83ef2e9f77242067bea1"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_adaptive_foundation.py history --output-dir reports/deployment/b26-protected/35-adaptive_foundation-history",
+    "exit": 0,
+    "seconds": 17.966,
+    "baseline": "reports/observability/b25-protected/35-adaptive_foundation-history",
+    "files": {
+      "reports/deployment/b26-protected/35-adaptive_foundation-history/run.json": "eda1fc7ba951802ec345a80639dd9c1bb01cb6a7a8c9bc2bcf409d154af9fdb0",
+      "reports/deployment/b26-protected/35-adaptive_foundation-history/SHA256SUMS": "7a4a1dce5707286f9214bdb6811837614e0b3c325109efcc5a6939f394b3b73a"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_adaptive_foundation.py diagnostics --output-dir reports/deployment/b26-protected/36-adaptive_foundation-diagnostics",
+    "exit": 0,
+    "seconds": 24.923,
+    "baseline": "reports/observability/b25-protected/36-adaptive_foundation-diagnostics",
+    "files": {
+      "reports/deployment/b26-protected/36-adaptive_foundation-diagnostics/run.json": "0d9ba3a01410a179615d9f275a22b8d3453b26ac82108af3c9f8be906ea7fa9e",
+      "reports/deployment/b26-protected/36-adaptive_foundation-diagnostics/SHA256SUMS": "bd78987ca34547821b2fb32f02d0266f389d240ecdfb1486ffebc85bbb193d69"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_adaptive_foundation.py offline-policy --output-dir reports/deployment/b26-protected/37-adaptive_foundation-offline-policy",
+    "exit": 0,
+    "seconds": 12.605,
+    "baseline": "reports/observability/b25-protected/37-adaptive_foundation-offline-policy",
+    "files": {
+      "reports/deployment/b26-protected/37-adaptive_foundation-offline-policy/run.json": "2370d58189f8e999f8b3ddd5e5a9427c3bcec71c1d055bf5361fdd9f68366ab0",
+      "reports/deployment/b26-protected/37-adaptive_foundation-offline-policy/SHA256SUMS": "63216921a968288ee38c9fdbf2aa641a6ad4ded7700e2ec51bcf0f91d8e98ca0"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_adaptive_optimization.py ranking --output-dir reports/deployment/b26-protected/38-adaptive_optimization-ranking",
+    "exit": 0,
+    "seconds": 20.458,
+    "baseline": "reports/observability/b25-protected/38-adaptive_optimization-ranking",
+    "files": {
+      "reports/deployment/b26-protected/38-adaptive_optimization-ranking/run.json": "b7f00eb6530d54c26bf047374f05e206f578d0478b931434997868a96ea6f50c",
+      "reports/deployment/b26-protected/38-adaptive_optimization-ranking/SHA256SUMS": "d63a6fa99534d87576da98aca3bccfc78978873d607da0cf2d3529b8ac3e764b",
+      "reports/deployment/b26-protected/38-adaptive_optimization-ranking/summary.md": "5813b36987403c2952f8e27a556e8cba44f5cd0c4f4b65a2f5292c28c2381fda"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_adaptive_optimization.py contextual --output-dir reports/deployment/b26-protected/39-adaptive_optimization-contextual",
+    "exit": 0,
+    "seconds": 11.913,
+    "baseline": "reports/observability/b25-protected/39-adaptive_optimization-contextual",
+    "files": {
+      "reports/deployment/b26-protected/39-adaptive_optimization-contextual/run.json": "c1a44294f00de9d2fff50ae2b6e9e446235194d3809ff8fca02e611070381412",
+      "reports/deployment/b26-protected/39-adaptive_optimization-contextual/SHA256SUMS": "4071aac37c3ae6b58db8c39eb72ed7fb9513be5cbebe9edac6f1d04246d359c1",
+      "reports/deployment/b26-protected/39-adaptive_optimization-contextual/summary.md": "5f9096fd60405e59b7d1377e67b1686ddd4f94ce2b4245607053f6ddb9941754"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_adaptive_optimization.py shadow --output-dir reports/deployment/b26-protected/40-adaptive_optimization-shadow",
+    "exit": 0,
+    "seconds": 20.47,
+    "baseline": "reports/observability/b25-protected/40-adaptive_optimization-shadow",
+    "files": {
+      "reports/deployment/b26-protected/40-adaptive_optimization-shadow/run.json": "4f05daaf76b994616e3f58c2f304fe53eaea00804f7573c0f8c0a6b254373ec0",
+      "reports/deployment/b26-protected/40-adaptive_optimization-shadow/SHA256SUMS": "1616aa4dd7aecc006e7722e0c91d82e90ecb27116cd3c45fe43fcaad05e915ec",
+      "reports/deployment/b26-protected/40-adaptive_optimization-shadow/summary.md": "3880f042514c7c7a8e6960dc89c325951c0d35e8cbd9ff22d73ecaee36b5e619"
+    }
+  },
+  {
+    "command": "python -B scripts/evaluate_adaptive_optimization.py lifecycle --output-dir reports/deployment/b26-protected/41-adaptive_optimization-lifecycle",
+    "exit": 0,
+    "seconds": 21.462,
+    "baseline": "reports/observability/b25-protected/41-adaptive_optimization-lifecycle",
+    "files": {
+      "reports/deployment/b26-protected/41-adaptive_optimization-lifecycle/run.json": "a43dfa9c5f806868fed0ef09266c1c6e6e07a32a0e39ff984f17d5afcb7ec5c6",
+      "reports/deployment/b26-protected/41-adaptive_optimization-lifecycle/SHA256SUMS": "42d40bc5b928f83dc5e7277414dd080682cd5a230c656d224709e6c03201061b",
+      "reports/deployment/b26-protected/41-adaptive_optimization-lifecycle/summary.md": "0950d187dd92b9eeabc2ad7c8975ddfe05e6564c766e84c3aa1f1f597fac2fde"
+    }
+  }
+]

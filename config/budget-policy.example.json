@@ -1,0 +1,14 @@
+{
+  "scope": "single-deployment",
+  "hard": {
+    "id": "deployment-reservations",
+    "guarantee": "reservation",
+    "unknown_exposure": "protect_hold"
+  },
+  "warnings": {
+    "id": "deployment-warning-thresholds",
+    "spent_bps": [5000, 7500, 9000, 10000],
+    "commitment_bps": [7500, 9000, 10000]
+  },
+  "financial_routing": false
+}

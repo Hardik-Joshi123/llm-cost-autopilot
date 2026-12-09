@@ -1,0 +1,78 @@
+{
+  "cases": 61,
+  "category": {
+    "classification": 4,
+    "code_analysis": 3,
+    "code_generation": 3,
+    "comparison": 4,
+    "creative_generation": 3,
+    "extraction": 7,
+    "mathematics": 7,
+    "planning_design": 3,
+    "question_answering": 7,
+    "reasoning": 4,
+    "rewriting": 4,
+    "summarization": 4,
+    "translation": 4,
+    "unknown": 4
+  },
+  "conflicting_reference_rows": 0,
+  "dataset": {
+    "id": "b12-quality",
+    "version": "1"
+  },
+  "difficulty": {
+    "basic": 38,
+    "challenge": 20,
+    "intermediate": 3
+  },
+  "duplicate_cases_or_families": 0,
+  "families": 61,
+  "fully_deterministic": 35,
+  "language": {
+    "en": 52,
+    "es": 5,
+    "hi": 2,
+    "hi-Latn": 1,
+    "mixed": 1
+  },
+  "metric": {
+    "classification": 4,
+    "constraints": 15,
+    "exact": 20,
+    "extraction": 4,
+    "functional": 3,
+    "json_content": 4,
+    "json_structure": 4,
+    "json_syntax": 4,
+    "numeric": 9,
+    "python_static": 3,
+    "rouge_l": 3,
+    "semantic": 23,
+    "token_f1": 5
+  },
+  "partially_deterministic": 22,
+  "protected_overlap": 0,
+  "protected_requests_checked": 370,
+  "provenance": {
+    "codex-synthetic-author-v1": 61
+  },
+  "references": {
+    "items": 4,
+    "json": 4,
+    "number": 9,
+    "python": 3,
+    "rubric_only_or_missing": 13,
+    "text": 28
+  },
+  "rejected_rows": 0,
+  "reproduce": "python -B scripts/validate_evaluation_dataset.py",
+  "semantic_or_functional_open": 26,
+  "sha256": "bd5ebf0a234e63a578582bd324e2ba072b841332858a82913cdc9fbf22820be5",
+  "splits": {
+    "challenge": 20,
+    "development": 8,
+    "validation": 33
+  },
+  "unmeasured": 4
+}

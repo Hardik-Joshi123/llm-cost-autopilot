@@ -1,0 +1,939 @@
+{
+  "version": "b18-reconciliation-v1",
+  "manifest": {
+    "cases": [
+      "below",
+      "equal",
+      "above_commitment",
+      "above_actual",
+      "missing_usage",
+      "missing_returned_price",
+      "partial",
+      "release",
+      "interrupted",
+      "late_correction"
+    ],
+    "reservation": "4",
+    "capacity": "10"
+  },
+  "manifest_sha256": "45004c15f0bdb6869cc48a3ac55cdd978f1a71bf5aa8b7e8db3dfe1cbb0c8bbf",
+  "environment": "Disposable file-backed SQLite (foreign keys on), Windows; synthetic usage and USD prices",
+  "cases": [
+    {
+      "case": "below",
+      "budget": "d74e0d3f-854d-4f05-818b-fe7c378e1af9",
+      "period": "739397de-e86c-4ee6-942b-6405fd320855",
+      "attempt": "ebf18230-0a0e-42dd-bcfa-9e6e3d843886",
+      "before_correction": {
+        "capacity": "10",
+        "spent": "3",
+        "held": "0",
+        "exposed": "0",
+        "blocked": false,
+        "available": "7",
+        "raw_available": "7",
+        "actual_overrun": "0",
+        "commitment_overrun": "0",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "b329f1c3-c234-4e1b-ab00-ce8c93df842f",
+            "attempt": "ebf18230-0a0e-42dd-bcfa-9e6e3d843886",
+            "amount": "4",
+            "usd": "3",
+            "remaining": "0",
+            "state": "settled",
+            "reason": "ledger_charge_calculated",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "after": {
+        "capacity": "10",
+        "spent": "3",
+        "held": "0",
+        "exposed": "0",
+        "blocked": false,
+        "available": "7",
+        "raw_available": "7",
+        "actual_overrun": "0",
+        "commitment_overrun": "0",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "b329f1c3-c234-4e1b-ab00-ce8c93df842f",
+            "attempt": "ebf18230-0a0e-42dd-bcfa-9e6e3d843886",
+            "amount": "4",
+            "usd": "3",
+            "remaining": "0",
+            "state": "settled",
+            "reason": "ledger_charge_calculated",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "correction": null,
+      "sdk_invocations": 0
+    },
+    {
+      "case": "equal",
+      "budget": "0730e4da-f304-48c9-aa48-e281edf1b317",
+      "period": "548fe4ca-cfaf-4ad8-b291-d48a55ee3286",
+      "attempt": "bfdb69d9-0ecd-4aac-b89c-4fd9d886b54e",
+      "before_correction": {
+        "capacity": "10",
+        "spent": "4",
+        "held": "0",
+        "exposed": "0",
+        "blocked": false,
+        "available": "6",
+        "raw_available": "6",
+        "actual_overrun": "0",
+        "commitment_overrun": "0",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "56ce9a09-b6de-4c39-9441-1ff85aad6bdf",
+            "attempt": "bfdb69d9-0ecd-4aac-b89c-4fd9d886b54e",
+            "amount": "4",
+            "usd": "4",
+            "remaining": "0",
+            "state": "settled",
+            "reason": "ledger_charge_calculated",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "after": {
+        "capacity": "10",
+        "spent": "4",
+        "held": "0",
+        "exposed": "0",
+        "blocked": false,
+        "available": "6",
+        "raw_available": "6",
+        "actual_overrun": "0",
+        "commitment_overrun": "0",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "56ce9a09-b6de-4c39-9441-1ff85aad6bdf",
+            "attempt": "bfdb69d9-0ecd-4aac-b89c-4fd9d886b54e",
+            "amount": "4",
+            "usd": "4",
+            "remaining": "0",
+            "state": "settled",
+            "reason": "ledger_charge_calculated",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "correction": null,
+      "sdk_invocations": 0
+    },
+    {
+      "case": "above_commitment",
+      "budget": "d764f593-1e47-4ba6-a9b9-d6cfc5f63473",
+      "period": "89c1862c-d39e-48ed-b509-24622cf22232",
+      "attempt": "502d8252-3839-4657-a749-6a2b3117de2c",
+      "before_correction": {
+        "capacity": "10",
+        "spent": "7",
+        "held": "4",
+        "exposed": "0",
+        "blocked": false,
+        "available": "0",
+        "raw_available": "-1",
+        "actual_overrun": "0",
+        "commitment_overrun": "1",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "71bf2f5a-bac2-4ed7-a351-87a4fc3bf140",
+            "attempt": "502d8252-3839-4657-a749-6a2b3117de2c",
+            "amount": "4",
+            "usd": "7",
+            "remaining": "0",
+            "state": "settled",
+            "reason": "ledger_charge_calculated",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          },
+          {
+            "id": "ce27eb85-e3fb-4796-af5e-dea613d37223",
+            "attempt": "c7e14c3e-598c-48d6-bd42-529273d83057",
+            "amount": "4",
+            "usd": "0",
+            "remaining": "4",
+            "state": "reserved",
+            "reason": "capacity_authorized",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "after": {
+        "capacity": "10",
+        "spent": "7",
+        "held": "4",
+        "exposed": "0",
+        "blocked": false,
+        "available": "0",
+        "raw_available": "-1",
+        "actual_overrun": "0",
+        "commitment_overrun": "1",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "71bf2f5a-bac2-4ed7-a351-87a4fc3bf140",
+            "attempt": "502d8252-3839-4657-a749-6a2b3117de2c",
+            "amount": "4",
+            "usd": "7",
+            "remaining": "0",
+            "state": "settled",
+            "reason": "ledger_charge_calculated",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          },
+          {
+            "id": "ce27eb85-e3fb-4796-af5e-dea613d37223",
+            "attempt": "c7e14c3e-598c-48d6-bd42-529273d83057",
+            "amount": "4",
+            "usd": "0",
+            "remaining": "4",
+            "state": "reserved",
+            "reason": "capacity_authorized",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "correction": null,
+      "sdk_invocations": 0
+    },
+    {
+      "case": "above_actual",
+      "budget": "5542e9b6-6f34-4d4b-b0e9-bedb55057b14",
+      "period": "f08e6098-7d7c-4ad9-9cd5-690b7d6eea47",
+      "attempt": "c848f834-86db-46a3-9fe0-49381beae86e",
+      "before_correction": {
+        "capacity": "10",
+        "spent": "12",
+        "held": "4",
+        "exposed": "0",
+        "blocked": false,
+        "available": "0",
+        "raw_available": "-6",
+        "actual_overrun": "2",
+        "commitment_overrun": "6",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "4aff3c35-e79e-4c28-bfe6-8b4f18cea747",
+            "attempt": "c848f834-86db-46a3-9fe0-49381beae86e",
+            "amount": "4",
+            "usd": "12",
+            "remaining": "0",
+            "state": "settled",
+            "reason": "ledger_charge_calculated",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          },
+          {
+            "id": "d493084a-9486-4223-9fcf-26b6855d8980",
+            "attempt": "20351d1d-05d8-4fb9-90dd-65c6843a4283",
+            "amount": "4",
+            "usd": "0",
+            "remaining": "4",
+            "state": "reserved",
+            "reason": "capacity_authorized",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "after": {
+        "capacity": "10",
+        "spent": "12",
+        "held": "4",
+        "exposed": "0",
+        "blocked": false,
+        "available": "0",
+        "raw_available": "-6",
+        "actual_overrun": "2",
+        "commitment_overrun": "6",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "4aff3c35-e79e-4c28-bfe6-8b4f18cea747",
+            "attempt": "c848f834-86db-46a3-9fe0-49381beae86e",
+            "amount": "4",
+            "usd": "12",
+            "remaining": "0",
+            "state": "settled",
+            "reason": "ledger_charge_calculated",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          },
+          {
+            "id": "d493084a-9486-4223-9fcf-26b6855d8980",
+            "attempt": "20351d1d-05d8-4fb9-90dd-65c6843a4283",
+            "amount": "4",
+            "usd": "0",
+            "remaining": "4",
+            "state": "reserved",
+            "reason": "capacity_authorized",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "correction": null,
+      "sdk_invocations": 0
+    },
+    {
+      "case": "missing_usage",
+      "budget": "ffb977f2-8e86-4db4-85a4-8a6cd17e9608",
+      "period": "8bb7f844-d8e6-48a3-beaa-15d1a18506f7",
+      "attempt": "34c23748-d62b-4d19-a982-7b2f8467721c",
+      "before_correction": {
+        "capacity": "10",
+        "spent": "0",
+        "held": "4",
+        "exposed": "4",
+        "blocked": false,
+        "available": "6",
+        "raw_available": "6",
+        "actual_overrun": "0",
+        "commitment_overrun": "0",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "2b7ce3c3-5927-4dce-84e3-d5dbc3addf1e",
+            "attempt": "34c23748-d62b-4d19-a982-7b2f8467721c",
+            "amount": "4",
+            "usd": "0",
+            "remaining": "4",
+            "state": "unresolved",
+            "reason": "charge_unconfirmed",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "after": {
+        "capacity": "10",
+        "spent": "0",
+        "held": "4",
+        "exposed": "4",
+        "blocked": false,
+        "available": "6",
+        "raw_available": "6",
+        "actual_overrun": "0",
+        "commitment_overrun": "0",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "2b7ce3c3-5927-4dce-84e3-d5dbc3addf1e",
+            "attempt": "34c23748-d62b-4d19-a982-7b2f8467721c",
+            "amount": "4",
+            "usd": "0",
+            "remaining": "4",
+            "state": "unresolved",
+            "reason": "charge_unconfirmed",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "correction": null,
+      "sdk_invocations": 0
+    },
+    {
+      "case": "missing_returned_price",
+      "budget": "b47d81fe-3e86-4b8c-b8fc-8eaef6690150",
+      "period": "f7cfdc12-d9ce-4b69-9f2b-4ddba765d58c",
+      "attempt": "2c92441f-2d1a-49e0-a896-0990b0013266",
+      "before_correction": {
+        "capacity": "10",
+        "spent": "0",
+        "held": "4",
+        "exposed": "4",
+        "blocked": false,
+        "available": "6",
+        "raw_available": "6",
+        "actual_overrun": "0",
+        "commitment_overrun": "0",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "8008e4b1-59db-4c75-9887-fd8d5402c749",
+            "attempt": "2c92441f-2d1a-49e0-a896-0990b0013266",
+            "amount": "4",
+            "usd": "0",
+            "remaining": "4",
+            "state": "unresolved",
+            "reason": "charge_unconfirmed",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "after": {
+        "capacity": "10",
+        "spent": "0",
+        "held": "4",
+        "exposed": "4",
+        "blocked": false,
+        "available": "6",
+        "raw_available": "6",
+        "actual_overrun": "0",
+        "commitment_overrun": "0",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "8008e4b1-59db-4c75-9887-fd8d5402c749",
+            "attempt": "2c92441f-2d1a-49e0-a896-0990b0013266",
+            "amount": "4",
+            "usd": "0",
+            "remaining": "4",
+            "state": "unresolved",
+            "reason": "charge_unconfirmed",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "correction": null,
+      "sdk_invocations": 0
+    },
+    {
+      "case": "partial",
+      "budget": "0eba6789-1280-4386-a928-adfecdd58bc6",
+      "period": "24d23e9b-cff3-4617-a256-2f5028c5d1f4",
+      "attempt": "64e7bb1a-7677-4b96-ae5f-66d8595cc6e2",
+      "before_correction": {
+        "capacity": "10",
+        "spent": "3",
+        "held": "1",
+        "exposed": "1",
+        "blocked": false,
+        "available": "6",
+        "raw_available": "6",
+        "actual_overrun": "0",
+        "commitment_overrun": "0",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "e375871e-8a38-4909-ae73-2dd830040890",
+            "attempt": "64e7bb1a-7677-4b96-ae5f-66d8595cc6e2",
+            "amount": "4",
+            "usd": "3",
+            "remaining": "1",
+            "state": "unresolved",
+            "reason": "charge_unconfirmed",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "after": {
+        "capacity": "10",
+        "spent": "3",
+        "held": "1",
+        "exposed": "1",
+        "blocked": false,
+        "available": "6",
+        "raw_available": "6",
+        "actual_overrun": "0",
+        "commitment_overrun": "0",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "e375871e-8a38-4909-ae73-2dd830040890",
+            "attempt": "64e7bb1a-7677-4b96-ae5f-66d8595cc6e2",
+            "amount": "4",
+            "usd": "3",
+            "remaining": "1",
+            "state": "unresolved",
+            "reason": "charge_unconfirmed",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "correction": null,
+      "sdk_invocations": 0
+    },
+    {
+      "case": "release",
+      "budget": "ae637f36-34c3-41cb-959f-2990e2a1d55b",
+      "period": "03080cd2-fd87-41db-b76c-b21f4056937b",
+      "attempt": "44a3e4d4-1452-44cb-b651-c93b9f4c65f1",
+      "before_correction": {
+        "capacity": "10",
+        "spent": "0",
+        "held": "0",
+        "exposed": "0",
+        "blocked": false,
+        "available": "10",
+        "raw_available": "10",
+        "actual_overrun": "0",
+        "commitment_overrun": "0",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "fcff202c-4a61-4e9d-9761-249b51dc8178",
+            "attempt": "44a3e4d4-1452-44cb-b651-c93b9f4c65f1",
+            "amount": "4",
+            "usd": "0",
+            "remaining": "0",
+            "state": "released",
+            "reason": "no_dispatch_evidence",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "after": {
+        "capacity": "10",
+        "spent": "0",
+        "held": "0",
+        "exposed": "0",
+        "blocked": false,
+        "available": "10",
+        "raw_available": "10",
+        "actual_overrun": "0",
+        "commitment_overrun": "0",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "fcff202c-4a61-4e9d-9761-249b51dc8178",
+            "attempt": "44a3e4d4-1452-44cb-b651-c93b9f4c65f1",
+            "amount": "4",
+            "usd": "0",
+            "remaining": "0",
+            "state": "released",
+            "reason": "no_dispatch_evidence",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "correction": null,
+      "sdk_invocations": 0
+    },
+    {
+      "case": "interrupted",
+      "budget": "2b88781b-d482-4561-aeee-7369d3d61bc4",
+      "period": "2461b84b-bc86-4b81-b018-31f85e27c7b8",
+      "attempt": "ddbe34cc-f9f3-4bed-bd5a-0126eb715158",
+      "before_correction": {
+        "capacity": "10",
+        "spent": "0",
+        "held": "4",
+        "exposed": "4",
+        "blocked": false,
+        "available": "6",
+        "raw_available": "6",
+        "actual_overrun": "0",
+        "commitment_overrun": "0",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "52677d55-3a7d-4a16-b99c-6b5f12d8beeb",
+            "attempt": "ddbe34cc-f9f3-4bed-bd5a-0126eb715158",
+            "amount": "4",
+            "usd": "0",
+            "remaining": "4",
+            "state": "dispatched",
+            "reason": "dispatch_authorized",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "after": {
+        "capacity": "10",
+        "spent": "0",
+        "held": "4",
+        "exposed": "4",
+        "blocked": false,
+        "available": "6",
+        "raw_available": "6",
+        "actual_overrun": "0",
+        "commitment_overrun": "0",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "52677d55-3a7d-4a16-b99c-6b5f12d8beeb",
+            "attempt": "ddbe34cc-f9f3-4bed-bd5a-0126eb715158",
+            "amount": "4",
+            "usd": "0",
+            "remaining": "4",
+            "state": "dispatched",
+            "reason": "dispatch_authorized",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "correction": null,
+      "sdk_invocations": 0
+    },
+    {
+      "case": "late_correction",
+      "budget": "09ddf852-fe57-41cc-b752-ce5235f12691",
+      "period": "4ab3082c-1874-4c08-808f-0b022a94cee0",
+      "attempt": "4082f77f-9ce1-4c34-96ea-4d227ad69981",
+      "before_correction": {
+        "capacity": "10",
+        "spent": "0",
+        "held": "4",
+        "exposed": "4",
+        "blocked": false,
+        "available": "6",
+        "raw_available": "6",
+        "actual_overrun": "0",
+        "commitment_overrun": "0",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "f957560b-0aa3-45ed-8712-b9c79f226a31",
+            "attempt": "4082f77f-9ce1-4c34-96ea-4d227ad69981",
+            "amount": "4",
+            "usd": "0",
+            "remaining": "4",
+            "state": "unresolved",
+            "reason": "charge_unconfirmed",
+            "correction": null,
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "after": {
+        "capacity": "10",
+        "spent": "0.000460",
+        "held": "0",
+        "exposed": "0",
+        "blocked": false,
+        "available": "9.999540",
+        "raw_available": "9.999540",
+        "actual_overrun": "0",
+        "commitment_overrun": "0",
+        "reconstructed": true,
+        "reservations": [
+          {
+            "id": "f957560b-0aa3-45ed-8712-b9c79f226a31",
+            "attempt": "4082f77f-9ce1-4c34-96ea-4d227ad69981",
+            "amount": "4",
+            "usd": "0.000460",
+            "remaining": "0",
+            "state": "settled",
+            "reason": "ledger_charge_calculated",
+            "correction": "3673af0c-5f92-427f-ac01-9842e482dc89",
+            "proposal": {
+              "currency": "USD",
+              "method": "buffered_text_v1",
+              "expected": "4",
+              "amount": "4",
+              "input_tokens": 100,
+              "output_cap": 100,
+              "price_id": "synthetic-v1",
+              "provider": "openai",
+              "model": "gpt-4o-mini"
+            }
+          }
+        ]
+      },
+      "correction": "3673af0c-5f92-427f-ac01-9842e482dc89",
+      "sdk_invocations": 0
+    }
+  ],
+  "metrics": {
+    "cases": 10,
+    "sdk_invocations": 0,
+    "states": {
+      "settled": 5,
+      "unresolved": 3,
+      "released": 1,
+      "dispatched": 1
+    },
+    "local_ms": {
+      "settle": {
+        "count": 8,
+        "mean": 13.755137499174452,
+        "p50": 13.94609999988461,
+        "p95": 16.39999999315478,
+        "min": 10.887800002819858,
+        "max": 16.39999999315478
+      },
+      "duplicate_terminal": {
+        "count": 9,
+        "mean": 10.608311110344301,
+        "p50": 10.024299990618601,
+        "p95": 13.865100001567043,
+        "min": 9.246300003724173,
+        "max": 13.865100001567043
+      },
+      "reconstruct": {
+        "count": 10,
+        "mean": 4.908959999738727,
+        "p50": 4.854749997321051,
+        "p95": 5.8579000033205375,
+        "min": 4.30249999044463,
+        "max": 5.8579000033205375
+      },
+      "release": {
+        "count": 1,
+        "mean": 18.833200010703877,
+        "p50": 18.833200010703877,
+        "p95": 18.833200010703877,
+        "min": 18.833200010703877,
+        "max": 18.833200010703877
+      },
+      "correct": {
+        "count": 1,
+        "mean": 21.559200002229773,
+        "p50": 21.559200002229773,
+        "p95": 21.559200002229773,
+        "min": 21.559200002229773,
+        "max": 21.559200002229773
+      }
+    }
+  }
+}

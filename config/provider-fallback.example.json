@@ -1,0 +1,11 @@
+{
+  "id": "example-same-provider-fallback",
+  "candidates": ["gpt-4o"],
+  "allowed": ["circuit_open", "rate_limited"],
+  "transitions": [],
+  "max_attempts": 3,
+  "allow_ambiguous_dispatch": false,
+  "allow_unknown_context": false,
+  "unknown_cost": "deny",
+  "ceiling_usd": "0.02"
+}

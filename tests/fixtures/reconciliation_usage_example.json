@@ -1,0 +1,15 @@
+{
+  "kind": "external_usage",
+  "source": "synthetic-export",
+  "evidence_id": "usage-example-001",
+  "observed_at": "2026-05-02T00:00:00Z",
+  "accounting_id": "11111111-1111-4111-8111-111111111111",
+  "provider": "anthropic",
+  "receipt": "synthetic-receipt",
+  "native_model": "sonnet",
+  "dispatched_at": "2026-05-01T00:00:00Z",
+  "input_tokens": 1000,
+  "output_tokens": 125,
+  "cached_read": 0,
+  "cache_creation": 0
+}

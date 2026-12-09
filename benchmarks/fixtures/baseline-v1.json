@@ -1,0 +1,170 @@
+{
+  "version": "b07-baseline-v1",
+  "cases": [
+    {
+      "id": "fact",
+      "task": "Factual extraction from a synthetic premise",
+      "request": {
+        "prompt": "Lum has two moons. How many moons does Lum have?"
+      },
+      "answer": "two",
+      "expected": "two"
+    },
+    {
+      "id": "arithmetic",
+      "task": "Short arithmetic",
+      "request": {
+        "prompt": "What is 7 + 5?"
+      },
+      "answer": "12",
+      "expected": "12"
+    },
+    {
+      "id": "code",
+      "task": "Small code fragment",
+      "request": {
+        "prompt": "Write Python to assign 3 to x."
+      },
+      "answer": "x = 3",
+      "expected": "x = 3"
+    },
+    {
+      "id": "summary",
+      "task": "Summarize a synthetic document",
+      "request": {
+        "prompt": "Summarize this document. Extract the two changes. Keep the result short. The imaginary library moved its reading room upstairs and now closes on Tuesdays."
+      },
+      "answer": "Reading room upstairs; closed Tuesdays.",
+      "expected": "Reading room upstairs; closed Tuesdays."
+    },
+    {
+      "id": "conversation",
+      "task": "Structured multi-turn extraction",
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "Reply with the fixture name only."
+          },
+          {
+            "role": "user",
+            "content": "Name the lantern."
+          },
+          {
+            "role": "assistant",
+            "content": "North."
+          },
+          {
+            "role": "user",
+            "content": "Rename it to South and repeat the new name."
+          }
+        ]
+      },
+      "answer": "South",
+      "expected": "South"
+    },
+    {
+      "id": "system",
+      "task": "System instruction and constrained generation",
+      "request": {
+        "prompt": "Name the fixture color.",
+        "system_instruction": "Use one lowercase word. The color is violet.",
+        "temperature": 0,
+        "max_tokens": 12
+      },
+      "answer": "violet",
+      "expected": "violet"
+    },
+    {
+      "id": "unicode",
+      "task": "Multilingual text",
+      "request": {
+        "prompt": "¿Cuántos? Responde con este carácter: 三."
+      },
+      "answer": "三",
+      "expected": "三"
+    },
+    {
+      "id": "long",
+      "task": "Longer synthetic reasoning request",
+      "request": {
+        "prompt": "Analyze why the imaginary village stores its summer seeds in two separate weatherproof rooms, then explain the trade-off between separate storage and a single cabinet when one room unexpectedly floods on the first day of the fictional harvest festival."
+      },
+      "answer": "Separate storage reduces the impact of one flood.",
+      "expected": "Separate storage reduces the impact of one flood."
+    },
+    {
+      "id": "stream",
+      "task": "Incremental streaming",
+      "request": {
+        "prompt": "Return green.",
+        "stream": true
+      },
+      "answer": "green",
+      "expected": "green"
+    },
+    {
+      "id": "unsupported",
+      "task": "Ineligible tool capability",
+      "request": {
+        "prompt": "Use the fixture tool."
+      },
+      "answer": "",
+      "required": [
+        "tools"
+      ]
+    },
+    {
+      "id": "unknown",
+      "task": "Missing provider usage",
+      "request": {
+        "prompt": "Return unknown."
+      },
+      "answer": "unknown",
+      "expected": "unknown",
+      "scenario": "unknown"
+    },
+    {
+      "id": "partial",
+      "task": "Provider usage without cache detail",
+      "request": {
+        "prompt": "Return partial."
+      },
+      "answer": "partial",
+      "expected": "partial",
+      "scenario": "partial"
+    },
+    {
+      "id": "timeout",
+      "task": "Synthetic SDK timeout",
+      "request": {
+        "prompt": "Return timeout."
+      },
+      "answer": "",
+      "scenario": "timeout"
+    },
+    {
+      "id": "provider-error",
+      "task": "Synthetic SDK connection failure",
+      "request": {"prompt": "Return failed."},
+      "scenario": "provider_error"
+    },
+    {
+      "id": "incomplete-stream",
+      "task": "Streaming delta without a provider finish reason",
+      "request": {"prompt": "Return cut-off.", "stream": true},
+      "answer": "cut-off",
+      "scenario": "incomplete_stream"
+    },
+    {
+      "id": "zero",
+      "task": "Explicit zero provider token counts",
+      "request": {
+        "prompt": "Return zero."
+      },
+      "answer": "zero",
+      "expected": "zero",
+      "scenario": "zero"
+    }
+  ]
+}

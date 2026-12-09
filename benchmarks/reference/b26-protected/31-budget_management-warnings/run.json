@@ -1,0 +1,301 @@
+{
+  "version": "b18-warnings-v1",
+  "manifest": {
+    "capacity": "100",
+    "contenders": [
+      "40",
+      "40"
+    ],
+    "actual": "60",
+    "reduced_capacity": "50",
+    "new_capacity": "0",
+    "policy": {
+      "id": "b19-thresholds",
+      "version": "budget-warnings-v1",
+      "spent_bps": [
+        5000,
+        7500,
+        9000,
+        10000
+      ],
+      "commitment_bps": [
+        5000,
+        7500,
+        9000,
+        10000
+      ],
+      "severity": "warning"
+    }
+  },
+  "manifest_sha256": "4cb727e8aac6cef1c135b6e6b0c9c2317bca1f98e68c09329d3c2b032158bc5c",
+  "environment": "Disposable file-backed SQLite (foreign keys on), Windows; synthetic usage and USD prices",
+  "cases": [
+    {
+      "event": "1df1296b-69de-4d9a-83df-97b024b556d0",
+      "period": "772bd2ae-8cc8-42f8-b1be-f0fb6da0a6dc",
+      "metric": "spent",
+      "bps": 9000,
+      "cause": "capacity_changed",
+      "observation": {
+        "known_usd": "60",
+        "held_usd": "10",
+        "commitment_usd": "70",
+        "exposed_hold_usd": "10",
+        "capacity_usd": "50",
+        "ratios_available": true,
+        "unresolved": true,
+        "blocked": false,
+        "revision": 2
+      },
+      "severity": "warning",
+      "fingerprint": "28f36b8aa1005ae2ff371aedb59ffaa95017c448fe22097c3844956aa83b2236"
+    },
+    {
+      "event": "22c36af1-ff7c-4bd2-a9a4-5c45d08ea021",
+      "period": "772bd2ae-8cc8-42f8-b1be-f0fb6da0a6dc",
+      "metric": "commitment",
+      "bps": 7500,
+      "cause": "reserved",
+      "observation": {
+        "known_usd": "0",
+        "held_usd": "80",
+        "commitment_usd": "80",
+        "exposed_hold_usd": "0",
+        "capacity_usd": "100",
+        "ratios_available": true,
+        "unresolved": false,
+        "blocked": false,
+        "revision": 1
+      },
+      "severity": "warning",
+      "fingerprint": "28f36b8aa1005ae2ff371aedb59ffaa95017c448fe22097c3844956aa83b2236"
+    },
+    {
+      "event": "3b57ea6e-0732-4bde-860b-b925dd53b567",
+      "period": "772bd2ae-8cc8-42f8-b1be-f0fb6da0a6dc",
+      "metric": "actual_overrun",
+      "bps": 0,
+      "cause": "capacity_changed",
+      "observation": {
+        "known_usd": "60",
+        "held_usd": "10",
+        "commitment_usd": "70",
+        "exposed_hold_usd": "10",
+        "capacity_usd": "50",
+        "ratios_available": true,
+        "unresolved": true,
+        "blocked": false,
+        "revision": 2
+      },
+      "severity": "warning",
+      "fingerprint": "28f36b8aa1005ae2ff371aedb59ffaa95017c448fe22097c3844956aa83b2236"
+    },
+    {
+      "event": "41ec534a-3104-47f4-b96a-6964a2676c94",
+      "period": "772bd2ae-8cc8-42f8-b1be-f0fb6da0a6dc",
+      "metric": "commitment_overrun",
+      "bps": 0,
+      "cause": "capacity_changed",
+      "observation": {
+        "known_usd": "60",
+        "held_usd": "10",
+        "commitment_usd": "70",
+        "exposed_hold_usd": "10",
+        "capacity_usd": "50",
+        "ratios_available": true,
+        "unresolved": true,
+        "blocked": false,
+        "revision": 2
+      },
+      "severity": "warning",
+      "fingerprint": "28f36b8aa1005ae2ff371aedb59ffaa95017c448fe22097c3844956aa83b2236"
+    },
+    {
+      "event": "a1aeea75-05b3-4ffc-810a-f03cbe52d1b5",
+      "period": "772bd2ae-8cc8-42f8-b1be-f0fb6da0a6dc",
+      "metric": "commitment",
+      "bps": 5000,
+      "cause": "reserved",
+      "observation": {
+        "known_usd": "0",
+        "held_usd": "80",
+        "commitment_usd": "80",
+        "exposed_hold_usd": "0",
+        "capacity_usd": "100",
+        "ratios_available": true,
+        "unresolved": false,
+        "blocked": false,
+        "revision": 1
+      },
+      "severity": "warning",
+      "fingerprint": "28f36b8aa1005ae2ff371aedb59ffaa95017c448fe22097c3844956aa83b2236"
+    },
+    {
+      "event": "fc6c58ab-a044-4fd4-97a2-3c00aee71b15",
+      "period": "772bd2ae-8cc8-42f8-b1be-f0fb6da0a6dc",
+      "metric": "spent",
+      "bps": 10000,
+      "cause": "capacity_changed",
+      "observation": {
+        "known_usd": "60",
+        "held_usd": "10",
+        "commitment_usd": "70",
+        "exposed_hold_usd": "10",
+        "capacity_usd": "50",
+        "ratios_available": true,
+        "unresolved": true,
+        "blocked": false,
+        "revision": 2
+      },
+      "severity": "warning",
+      "fingerprint": "28f36b8aa1005ae2ff371aedb59ffaa95017c448fe22097c3844956aa83b2236"
+    },
+    {
+      "event": "fcd42572-8083-4ceb-96b0-9f7910ba4e17",
+      "period": "772bd2ae-8cc8-42f8-b1be-f0fb6da0a6dc",
+      "metric": "spent",
+      "bps": 7500,
+      "cause": "capacity_changed",
+      "observation": {
+        "known_usd": "60",
+        "held_usd": "10",
+        "commitment_usd": "70",
+        "exposed_hold_usd": "10",
+        "capacity_usd": "50",
+        "ratios_available": true,
+        "unresolved": true,
+        "blocked": false,
+        "revision": 2
+      },
+      "severity": "warning",
+      "fingerprint": "28f36b8aa1005ae2ff371aedb59ffaa95017c448fe22097c3844956aa83b2236"
+    },
+    {
+      "event": "6a2c135c-7c43-4191-8bc6-03c017b8ed42",
+      "period": "772bd2ae-8cc8-42f8-b1be-f0fb6da0a6dc",
+      "metric": "commitment",
+      "bps": 10000,
+      "cause": "settled",
+      "observation": {
+        "known_usd": "60",
+        "held_usd": "40",
+        "commitment_usd": "100",
+        "exposed_hold_usd": "0",
+        "capacity_usd": "100",
+        "ratios_available": true,
+        "unresolved": false,
+        "blocked": false,
+        "revision": 1
+      },
+      "severity": "warning",
+      "fingerprint": "28f36b8aa1005ae2ff371aedb59ffaa95017c448fe22097c3844956aa83b2236"
+    },
+    {
+      "event": "87d1ad1e-3ae4-4d79-9a28-d0ed3d064667",
+      "period": "772bd2ae-8cc8-42f8-b1be-f0fb6da0a6dc",
+      "metric": "commitment",
+      "bps": 9000,
+      "cause": "settled",
+      "observation": {
+        "known_usd": "60",
+        "held_usd": "40",
+        "commitment_usd": "100",
+        "exposed_hold_usd": "0",
+        "capacity_usd": "100",
+        "ratios_available": true,
+        "unresolved": false,
+        "blocked": false,
+        "revision": 1
+      },
+      "severity": "warning",
+      "fingerprint": "28f36b8aa1005ae2ff371aedb59ffaa95017c448fe22097c3844956aa83b2236"
+    },
+    {
+      "event": "b0499365-e10a-498d-a7d5-54fdbe8571cb",
+      "period": "772bd2ae-8cc8-42f8-b1be-f0fb6da0a6dc",
+      "metric": "spent",
+      "bps": 5000,
+      "cause": "settled",
+      "observation": {
+        "known_usd": "60",
+        "held_usd": "40",
+        "commitment_usd": "100",
+        "exposed_hold_usd": "0",
+        "capacity_usd": "100",
+        "ratios_available": true,
+        "unresolved": false,
+        "blocked": false,
+        "revision": 1
+      },
+      "severity": "warning",
+      "fingerprint": "28f36b8aa1005ae2ff371aedb59ffaa95017c448fe22097c3844956aa83b2236"
+    },
+    {
+      "event": "45cbf2eb-9ede-45a3-9d4d-1f8df66bebbc",
+      "period": "772bd2ae-8cc8-42f8-b1be-f0fb6da0a6dc",
+      "metric": "unresolved",
+      "bps": 0,
+      "cause": "settled",
+      "observation": {
+        "known_usd": "60",
+        "held_usd": "10",
+        "commitment_usd": "70",
+        "exposed_hold_usd": "10",
+        "capacity_usd": "100",
+        "ratios_available": true,
+        "unresolved": true,
+        "blocked": false,
+        "revision": 1
+      },
+      "severity": "warning",
+      "fingerprint": "28f36b8aa1005ae2ff371aedb59ffaa95017c448fe22097c3844956aa83b2236"
+    }
+  ],
+  "metrics": {
+    "durable_events": 11,
+    "pending_repaired": 3,
+    "externally_delivered": 0,
+    "sdk_invocations": 0,
+    "by_metric": {
+      "spent": 4,
+      "commitment": 4,
+      "actual_overrun": 1,
+      "commitment_overrun": 1,
+      "unresolved": 1
+    },
+    "local_ms": {
+      "competing_reservation_and_warning": {
+        "count": 2,
+        "mean": 43.392300001869444,
+        "p50": 43.392300001869444,
+        "p95": 56.70370000007097,
+        "min": 30.08090000366792,
+        "max": 56.70370000007097
+      },
+      "settlement_while_event_write_fails": {
+        "count": 1,
+        "mean": 25.8761000004597,
+        "p50": 25.8761000004597,
+        "p95": 25.8761000004597,
+        "min": 25.8761000004597,
+        "max": 25.8761000004597
+      },
+      "warning_repair": {
+        "count": 1,
+        "mean": 15.769200006616302,
+        "p50": 15.769200006616302,
+        "p95": 15.769200006616302,
+        "min": 15.769200006616302,
+        "max": 15.769200006616302
+      },
+      "duplicate_settlement_and_warning": {
+        "count": 1,
+        "mean": 17.056699987733737,
+        "p50": 17.056699987733737,
+        "p95": 17.056699987733737,
+        "min": 17.056699987733737,
+        "max": 17.056699987733737
+      }
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "uid": "autopilot-routing",
+  "title": "Routing and adaptive performance",
+  "description": "Local evidence processing latency and support are distinct from provider execution and measured quality.",
+  "schemaVersion": 38,
+  "version": 1,
+  "editable": false,
+  "tags": [
+    "autopilot",
+    "operator"
+  ],
+  "timezone": "utc",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Routing p95",
+      "description": "Bounded routing stage latencies. Scope and prompt-derived features are omitted. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (operation, le) (rate(llm_autopilot_operation_duration_seconds_bucket{operation=~\"routing[.].+\"}[5m])))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "History read and query p95",
+      "description": "Read includes SQL and projection. Query and cohort stages are shown independently. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (operation, le) (rate(llm_autopilot_operation_duration_seconds_bucket{operation=~\"history[.].+\"}[5m])))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "History rows and queries p95",
+      "description": "Observed statement counts and rows, without SQL or private records. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (kind, le) (rate(llm_autopilot_observations_bucket{operation=\"history.read\"}[5m])))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Adaptive decisions",
+      "description": "Retained baseline versus changed scores. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (result) (rate(llm_autopilot_operations_total{operation=\"routing.adaptive\"}[5m]))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Ranking availability",
+      "description": "Selected, denied or unavailable ranking outcomes. This is not a quality score. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (result) (rate(llm_autopilot_operations_total{operation=\"routing.rank\"}[5m]))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "uid": "autopilot-infrastructure",
+  "title": "Infrastructure overview",
+  "description": "Gateway ingress latency and availability from operator scrape targets. An empty panel means a signal is absent.",
+  "schemaVersion": 38,
+  "version": 1,
+  "editable": false,
+  "tags": [
+    "autopilot",
+    "operator"
+  ],
+  "timezone": "utc",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Inbound requests",
+      "description": "Request rate by bounded route class. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (route) (rate(llm_autopilot_http_requests_total[5m]))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "HTTP responses",
+      "description": "Response status classes. Local denials are distinct from provider outcomes. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (status) (rate(llm_autopilot_http_requests_total[5m]))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Active requests",
+      "description": "Current ASGI requests active in scraped gateway processes. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(llm_autopilot_http_active_requests)",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Ingress p95",
+      "description": "Estimated from cumulative histogram buckets, including streamed response lifetime. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (route, le) (rate(llm_autopilot_http_request_duration_seconds_bucket[5m])))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Confirmed invocation rate",
+      "description": "Adapter invocations observed at the application boundary. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (provider) (rate(llm_autopilot_provider_dispatches_total[5m]))",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Scrape target availability",
+      "description": "Scrape health only. Does not establish provider availability. An empty series indicates unavailable observations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autopilot-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "Unavailable"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "up{job=~\"autopilot-(gateway|worker)\"}",
+          "legendFormat": "",
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    }
+  ]
+}

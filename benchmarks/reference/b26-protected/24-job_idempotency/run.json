@@ -1,0 +1,2423 @@
+{
+  "version": "b17-guarded-jobs-v1",
+  "mode": "ASGI, SQLite, mocked broker and actual worker service",
+  "manifest": [
+    "normal",
+    "publication_gap",
+    "duplicate_delivery",
+    "claim_only",
+    "prepared",
+    "dispatched",
+    "settled",
+    "missing_payload",
+    "changed_policy",
+    "expired",
+    "invalid_judge",
+    "unknown_usage",
+    "fenced_recovery",
+    "checkpoint_repair",
+    "publication_status_lost"
+  ],
+  "sha256": "49a1e7ff024beb9d44577c33ab16fc30cefcc1fb97a6cf9679a8456f227628ea",
+  "policy_fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+  "cases": [
+    {
+      "case": "normal",
+      "initial_state": "published",
+      "job": {
+        "id": "50143449-42bc-4bdd-ab82-b5d7f414e0b8",
+        "request_id": "6f3ff3cd-6dc1-44c9-9074-0a7e6b17dffe",
+        "answer_attempt_id": "27fc0435-14c8-4bec-88d3-2db18857ed15",
+        "state": "completed",
+        "reason": "judge_assessed",
+        "policy_id": "all-applicable",
+        "policy_fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+        "created_at": "2026-12-08 06:16:00.218229",
+        "published_at": "2026-12-08 06:16:00.218229",
+        "claimed_at": "2026-12-08 06:16:00.218229",
+        "expires_at": "2026-12-08 06:17:30.218229",
+        "completed_at": "2026-12-08 06:16:00.218229",
+        "publication_attempts": 1,
+        "result": {
+          "id": "aa7a1044-8831-4b6b-bb7f-94d1b44edb27",
+          "mode": "selective",
+          "at": "2026-12-08T06:16:00.448457Z",
+          "policy": {
+            "id": "all-applicable",
+            "version": "1"
+          },
+          "fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+          "population": "fixture-eligible-all",
+          "request_id": "6df107992b404812aadb6b1932912317",
+          "trace_id": "3d4d5a111bd44946a3298944543dcecf",
+          "accounting_id": "6f3ff3cd-6dc1-44c9-9074-0a7e6b17dffe",
+          "foreground_attempt": "27fc0435-14c8-4bec-88d3-2db18857ed15",
+          "evaluated_model": {
+            "provider": "openai",
+            "native_model": "gpt-4o-mini",
+            "revision": null
+          },
+          "analysis_version": "request-features-v1",
+          "task": "unknown",
+          "complexity": "unknown",
+          "outcome": "completed",
+          "required": true,
+          "strategy": "reference_judge",
+          "hypothetical_strategy": null,
+          "status": "completed",
+          "reason": "judge_assessed",
+          "planned_operations": 2,
+          "considered_operations": 2,
+          "estimate_usd": "0.013556",
+          "reference_estimate_usd": "0.001534",
+          "judge_estimate_usd": "0.012022",
+          "quality": {
+            "status": "passed",
+            "policy": {
+              "id": "fixture-minimum-relevance",
+              "version": "1"
+            },
+            "fingerprint": "7571dcd1234ff5a05654c12c39f109e8d559c97186308570efa6b3ff538f77a6",
+            "requirements": [
+              {
+                "id": "minimum-relevance",
+                "method": {
+                  "id": "rubric-judge",
+                  "version": "1"
+                },
+                "rubric": {
+                  "id": "b13-fixture-rubric",
+                  "version": "1"
+                },
+                "metric": {
+                  "id": "relevance",
+                  "version": "1"
+                },
+                "required": true,
+                "comparison": "minimum_score",
+                "limit": "4",
+                "state": "passed",
+                "reason": "threshold_satisfied",
+                "observed": "4",
+                "observed_pass": null
+              }
+            ],
+            "reason": "all_required_checks_satisfied",
+            "conflicting_requirements": false
+          },
+          "local": null,
+          "judge": {
+            "evaluator": {
+              "id": "rubric-judge",
+              "version": "1"
+            },
+            "rubric": {
+              "id": "b13-fixture-rubric",
+              "version": "1"
+            },
+            "status": "evaluated",
+            "reason": "judge_assessed",
+            "requested_judge": {
+              "provider": "openai",
+              "native_model": "gpt-4o",
+              "revision": null
+            },
+            "observed_judge": {
+              "provider": "openai",
+              "native_model": "gpt-4o",
+              "revision": null
+            },
+            "evaluated_model": {
+              "provider": "openai",
+              "native_model": "gpt-4o-mini",
+              "revision": null
+            },
+            "independence": "same_provider_distinct_model",
+            "reference_origin": "provider_generated",
+            "reference_identity": null,
+            "reference_attempt": "45a00606-378e-4e9f-b3dd-1f9e78f984b4",
+            "judge_attempt": "55f44b02-2d08-4eff-ae62-37357c9be8f2",
+            "outcome": "completed",
+            "mode": "unary",
+            "population": "fixture-eligible-all",
+            "policy": {
+              "id": "all-applicable",
+              "version": "1"
+            },
+            "at": "2026-12-08T06:16:00.547305Z",
+            "provenance": "synthetic_fixture",
+            "scale": [
+              1,
+              5
+            ],
+            "scores": [
+              {
+                "dimension": "relevance",
+                "score": 4
+              }
+            ],
+            "non_applicable": [],
+            "limitations": [
+              "generated_reference_not_ground_truth"
+            ]
+          },
+          "planning_ms": 2.4656999885337427,
+          "local_ms": null,
+          "workflow_ms": 98.24870000011288,
+          "timing": "post_delivery",
+          "origin": "synthetic_fixture"
+        },
+        "steps": [
+          {
+            "id": "91dfabf9-7916-5370-a116-80640164cddc",
+            "purpose": "reference",
+            "attempt_id": "45a00606-378e-4e9f-b3dd-1f9e78f984b4",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "27fc0435-14c8-4bec-88d3-2db18857ed15",
+            "state": "completed"
+          },
+          {
+            "id": "886244b2-2729-58a8-b163-e106bef75ab8",
+            "purpose": "judge",
+            "attempt_id": "55f44b02-2d08-4eff-ae62-37357c9be8f2",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "45a00606-378e-4e9f-b3dd-1f9e78f984b4",
+            "state": "completed"
+          }
+        ]
+      },
+      "outcomes": [
+        "judge_assessed"
+      ],
+      "rediscovered": false,
+      "mock_broker_messages": [
+        "50143449-42bc-4bdd-ab82-b5d7f414e0b8"
+      ],
+      "sdk_calls": 3,
+      "worker_sdk_calls": 2,
+      "simulated_crash_attempt_id": null,
+      "attempts": [
+        {
+          "id": "27fc0435-14c8-4bec-88d3-2db18857ed15",
+          "status": "completed",
+          "purpose": "original",
+          "previous": null
+        },
+        {
+          "id": "45a00606-378e-4e9f-b3dd-1f9e78f984b4",
+          "status": "completed",
+          "purpose": "reference",
+          "previous": "27fc0435-14c8-4bec-88d3-2db18857ed15"
+        },
+        {
+          "id": "55f44b02-2d08-4eff-ae62-37357c9be8f2",
+          "status": "completed",
+          "purpose": "judge",
+          "previous": "45a00606-378e-4e9f-b3dd-1f9e78f984b4"
+        }
+      ],
+      "financial": {
+        "accounting_id": "6f3ff3cd-6dc1-44c9-9074-0a7e6b17dffe",
+        "request_id": "6df107992b404812aadb6b1932912317",
+        "trace_id": "3d4d5a111bd44946a3298944543dcecf",
+        "status": "complete",
+        "scope": "request_api_token_charges",
+        "verification": "completed",
+        "counts": {
+          "recorded": 3,
+          "potentially_dispatched": 3,
+          "completed": 3,
+          "failed": 0,
+          "unpriced": 0,
+          "pending": 0
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000320",
+        "total": "0.000320",
+        "generation_subtotal": "0.000106",
+        "verification_subtotal": "0.000214",
+        "by_purpose": {
+          "original": "0.000106",
+          "reference": "0.000112",
+          "judge": "0.000102"
+        },
+        "separate_charges": [],
+        "reasons": [],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "total_ms": 374.4745000003604,
+      "stale_owner_denied": false
+    },
+    {
+      "case": "publication_gap",
+      "initial_state": "pending",
+      "job": {
+        "id": "0ac2d28c-c2ca-4ba5-bcd4-e155c629d6a2",
+        "request_id": "40063ce7-62f3-4f83-a531-7ed66c3b4c97",
+        "answer_attempt_id": "aae17eec-c77a-4b2b-8ee3-989686698017",
+        "state": "completed",
+        "reason": "judge_assessed",
+        "policy_id": "all-applicable",
+        "policy_fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+        "created_at": "2026-12-08 06:16:00.592380",
+        "published_at": "2026-12-08 06:16:00.592380",
+        "claimed_at": "2026-12-08 06:16:00.592380",
+        "expires_at": "2026-12-08 06:17:30.592380",
+        "completed_at": "2026-12-08 06:16:00.592380",
+        "publication_attempts": 2,
+        "result": {
+          "id": "95cc6489-97e9-4187-a4b4-cdcbf2d1bc2d",
+          "mode": "selective",
+          "at": "2026-12-08T06:16:00.743276Z",
+          "policy": {
+            "id": "all-applicable",
+            "version": "1"
+          },
+          "fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+          "population": "fixture-eligible-all",
+          "request_id": "55ccc1762e3146ec90e0a8f28086cf07",
+          "trace_id": "8de3513ce2ec45f0a1ec88e20ce9efc2",
+          "accounting_id": "40063ce7-62f3-4f83-a531-7ed66c3b4c97",
+          "foreground_attempt": "aae17eec-c77a-4b2b-8ee3-989686698017",
+          "evaluated_model": {
+            "provider": "openai",
+            "native_model": "gpt-4o-mini",
+            "revision": null
+          },
+          "analysis_version": "request-features-v1",
+          "task": "unknown",
+          "complexity": "unknown",
+          "outcome": "completed",
+          "required": true,
+          "strategy": "reference_judge",
+          "hypothetical_strategy": null,
+          "status": "completed",
+          "reason": "judge_assessed",
+          "planned_operations": 2,
+          "considered_operations": 2,
+          "estimate_usd": "0.013556",
+          "reference_estimate_usd": "0.001534",
+          "judge_estimate_usd": "0.012022",
+          "quality": {
+            "status": "passed",
+            "policy": {
+              "id": "fixture-minimum-relevance",
+              "version": "1"
+            },
+            "fingerprint": "7571dcd1234ff5a05654c12c39f109e8d559c97186308570efa6b3ff538f77a6",
+            "requirements": [
+              {
+                "id": "minimum-relevance",
+                "method": {
+                  "id": "rubric-judge",
+                  "version": "1"
+                },
+                "rubric": {
+                  "id": "b13-fixture-rubric",
+                  "version": "1"
+                },
+                "metric": {
+                  "id": "relevance",
+                  "version": "1"
+                },
+                "required": true,
+                "comparison": "minimum_score",
+                "limit": "4",
+                "state": "passed",
+                "reason": "threshold_satisfied",
+                "observed": "4",
+                "observed_pass": null
+              }
+            ],
+            "reason": "all_required_checks_satisfied",
+            "conflicting_requirements": false
+          },
+          "local": null,
+          "judge": {
+            "evaluator": {
+              "id": "rubric-judge",
+              "version": "1"
+            },
+            "rubric": {
+              "id": "b13-fixture-rubric",
+              "version": "1"
+            },
+            "status": "evaluated",
+            "reason": "judge_assessed",
+            "requested_judge": {
+              "provider": "openai",
+              "native_model": "gpt-4o",
+              "revision": null
+            },
+            "observed_judge": {
+              "provider": "openai",
+              "native_model": "gpt-4o",
+              "revision": null
+            },
+            "evaluated_model": {
+              "provider": "openai",
+              "native_model": "gpt-4o-mini",
+              "revision": null
+            },
+            "independence": "same_provider_distinct_model",
+            "reference_origin": "provider_generated",
+            "reference_identity": null,
+            "reference_attempt": "3a222801-f721-4643-93a5-15de4f0c312a",
+            "judge_attempt": "5ea66165-4c0d-4f94-8ff5-3818f37f9e82",
+            "outcome": "completed",
+            "mode": "unary",
+            "population": "fixture-eligible-all",
+            "policy": {
+              "id": "all-applicable",
+              "version": "1"
+            },
+            "at": "2026-12-08T06:16:00.833982Z",
+            "provenance": "synthetic_fixture",
+            "scale": [
+              1,
+              5
+            ],
+            "scores": [
+              {
+                "dimension": "relevance",
+                "score": 4
+              }
+            ],
+            "non_applicable": [],
+            "limitations": [
+              "generated_reference_not_ground_truth"
+            ]
+          },
+          "planning_ms": 2.3991999914869666,
+          "local_ms": null,
+          "workflow_ms": 89.41600000252947,
+          "timing": "post_delivery",
+          "origin": "synthetic_fixture"
+        },
+        "steps": [
+          {
+            "id": "016f9f06-54ad-546f-a47e-2a222b41ad57",
+            "purpose": "reference",
+            "attempt_id": "3a222801-f721-4643-93a5-15de4f0c312a",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "aae17eec-c77a-4b2b-8ee3-989686698017",
+            "state": "completed"
+          },
+          {
+            "id": "23e7816d-0f7b-5ed3-9f9c-0cd8b2758974",
+            "purpose": "judge",
+            "attempt_id": "5ea66165-4c0d-4f94-8ff5-3818f37f9e82",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "3a222801-f721-4643-93a5-15de4f0c312a",
+            "state": "completed"
+          }
+        ]
+      },
+      "outcomes": [
+        "judge_assessed"
+      ],
+      "rediscovered": true,
+      "mock_broker_messages": [
+        "0ac2d28c-c2ca-4ba5-bcd4-e155c629d6a2",
+        "0ac2d28c-c2ca-4ba5-bcd4-e155c629d6a2"
+      ],
+      "sdk_calls": 3,
+      "worker_sdk_calls": 2,
+      "simulated_crash_attempt_id": null,
+      "attempts": [
+        {
+          "id": "aae17eec-c77a-4b2b-8ee3-989686698017",
+          "status": "completed",
+          "purpose": "original",
+          "previous": null
+        },
+        {
+          "id": "3a222801-f721-4643-93a5-15de4f0c312a",
+          "status": "completed",
+          "purpose": "reference",
+          "previous": "aae17eec-c77a-4b2b-8ee3-989686698017"
+        },
+        {
+          "id": "5ea66165-4c0d-4f94-8ff5-3818f37f9e82",
+          "status": "completed",
+          "purpose": "judge",
+          "previous": "3a222801-f721-4643-93a5-15de4f0c312a"
+        }
+      ],
+      "financial": {
+        "accounting_id": "40063ce7-62f3-4f83-a531-7ed66c3b4c97",
+        "request_id": "55ccc1762e3146ec90e0a8f28086cf07",
+        "trace_id": "8de3513ce2ec45f0a1ec88e20ce9efc2",
+        "status": "complete",
+        "scope": "request_api_token_charges",
+        "verification": "completed",
+        "counts": {
+          "recorded": 3,
+          "potentially_dispatched": 3,
+          "completed": 3,
+          "failed": 0,
+          "unpriced": 0,
+          "pending": 0
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000320",
+        "total": "0.000320",
+        "generation_subtotal": "0.000106",
+        "verification_subtotal": "0.000214",
+        "by_purpose": {
+          "original": "0.000106",
+          "reference": "0.000112",
+          "judge": "0.000102"
+        },
+        "separate_charges": [],
+        "reasons": [],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "total_ms": 269.76290000311565,
+      "stale_owner_denied": false
+    },
+    {
+      "case": "duplicate_delivery",
+      "initial_state": "published",
+      "job": {
+        "id": "052bd920-c857-4247-bb7f-b4f0e99b0ed4",
+        "request_id": "e891796d-8121-4319-afc1-d259ae0675c2",
+        "answer_attempt_id": "508dbfea-807e-43a3-a35f-1758c5929d10",
+        "state": "completed",
+        "reason": "judge_assessed",
+        "policy_id": "all-applicable",
+        "policy_fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+        "created_at": "2026-12-08 06:16:00.864198",
+        "published_at": "2026-12-08 06:16:00.864198",
+        "claimed_at": "2026-12-08 06:16:00.864198",
+        "expires_at": "2026-12-08 06:17:30.864198",
+        "completed_at": "2026-12-08 06:16:00.864198",
+        "publication_attempts": 1,
+        "result": {
+          "id": "79e02322-7a98-4e25-b948-57b920c0207f",
+          "mode": "selective",
+          "at": "2026-12-08T06:16:00.991046Z",
+          "policy": {
+            "id": "all-applicable",
+            "version": "1"
+          },
+          "fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+          "population": "fixture-eligible-all",
+          "request_id": "d8d835d4e92844c5b2bc2eeac473aa6a",
+          "trace_id": "1f9cc3d5717f4bd19c8600d86d3a5af8",
+          "accounting_id": "e891796d-8121-4319-afc1-d259ae0675c2",
+          "foreground_attempt": "508dbfea-807e-43a3-a35f-1758c5929d10",
+          "evaluated_model": {
+            "provider": "openai",
+            "native_model": "gpt-4o-mini",
+            "revision": null
+          },
+          "analysis_version": "request-features-v1",
+          "task": "unknown",
+          "complexity": "unknown",
+          "outcome": "completed",
+          "required": true,
+          "strategy": "reference_judge",
+          "hypothetical_strategy": null,
+          "status": "completed",
+          "reason": "judge_assessed",
+          "planned_operations": 2,
+          "considered_operations": 2,
+          "estimate_usd": "0.013556",
+          "reference_estimate_usd": "0.001534",
+          "judge_estimate_usd": "0.012022",
+          "quality": {
+            "status": "passed",
+            "policy": {
+              "id": "fixture-minimum-relevance",
+              "version": "1"
+            },
+            "fingerprint": "7571dcd1234ff5a05654c12c39f109e8d559c97186308570efa6b3ff538f77a6",
+            "requirements": [
+              {
+                "id": "minimum-relevance",
+                "method": {
+                  "id": "rubric-judge",
+                  "version": "1"
+                },
+                "rubric": {
+                  "id": "b13-fixture-rubric",
+                  "version": "1"
+                },
+                "metric": {
+                  "id": "relevance",
+                  "version": "1"
+                },
+                "required": true,
+                "comparison": "minimum_score",
+                "limit": "4",
+                "state": "passed",
+                "reason": "threshold_satisfied",
+                "observed": "4",
+                "observed_pass": null
+              }
+            ],
+            "reason": "all_required_checks_satisfied",
+            "conflicting_requirements": false
+          },
+          "local": null,
+          "judge": {
+            "evaluator": {
+              "id": "rubric-judge",
+              "version": "1"
+            },
+            "rubric": {
+              "id": "b13-fixture-rubric",
+              "version": "1"
+            },
+            "status": "evaluated",
+            "reason": "judge_assessed",
+            "requested_judge": {
+              "provider": "openai",
+              "native_model": "gpt-4o",
+              "revision": null
+            },
+            "observed_judge": {
+              "provider": "openai",
+              "native_model": "gpt-4o",
+              "revision": null
+            },
+            "evaluated_model": {
+              "provider": "openai",
+              "native_model": "gpt-4o-mini",
+              "revision": null
+            },
+            "independence": "same_provider_distinct_model",
+            "reference_origin": "provider_generated",
+            "reference_identity": null,
+            "reference_attempt": "49ad1501-9aab-4275-9106-0c64ef983902",
+            "judge_attempt": "52e2a559-81e6-4be7-a612-37e626b5afa7",
+            "outcome": "completed",
+            "mode": "unary",
+            "population": "fixture-eligible-all",
+            "policy": {
+              "id": "all-applicable",
+              "version": "1"
+            },
+            "at": "2026-12-08T06:16:01.131388Z",
+            "provenance": "synthetic_fixture",
+            "scale": [
+              1,
+              5
+            ],
+            "scores": [
+              {
+                "dimension": "relevance",
+                "score": 4
+              }
+            ],
+            "non_applicable": [],
+            "limitations": [
+              "generated_reference_not_ground_truth"
+            ]
+          },
+          "planning_ms": 1.7372000002069399,
+          "local_ms": null,
+          "workflow_ms": 139.8501999938162,
+          "timing": "post_delivery",
+          "origin": "synthetic_fixture"
+        },
+        "steps": [
+          {
+            "id": "5ac13b0b-19a9-5e58-a0ac-d3b8120a2a7b",
+            "purpose": "reference",
+            "attempt_id": "49ad1501-9aab-4275-9106-0c64ef983902",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "508dbfea-807e-43a3-a35f-1758c5929d10",
+            "state": "completed"
+          },
+          {
+            "id": "f7d5cfd3-a36a-5069-9ce8-6059d3915274",
+            "purpose": "judge",
+            "attempt_id": "52e2a559-81e6-4be7-a612-37e626b5afa7",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "49ad1501-9aab-4275-9106-0c64ef983902",
+            "state": "completed"
+          }
+        ]
+      },
+      "outcomes": [
+        "judge_assessed",
+        "not_claimed",
+        "not_claimed"
+      ],
+      "rediscovered": false,
+      "mock_broker_messages": [
+        "052bd920-c857-4247-bb7f-b4f0e99b0ed4"
+      ],
+      "sdk_calls": 3,
+      "worker_sdk_calls": 2,
+      "simulated_crash_attempt_id": null,
+      "attempts": [
+        {
+          "id": "508dbfea-807e-43a3-a35f-1758c5929d10",
+          "status": "completed",
+          "purpose": "original",
+          "previous": null
+        },
+        {
+          "id": "49ad1501-9aab-4275-9106-0c64ef983902",
+          "status": "completed",
+          "purpose": "reference",
+          "previous": "508dbfea-807e-43a3-a35f-1758c5929d10"
+        },
+        {
+          "id": "52e2a559-81e6-4be7-a612-37e626b5afa7",
+          "status": "completed",
+          "purpose": "judge",
+          "previous": "49ad1501-9aab-4275-9106-0c64ef983902"
+        }
+      ],
+      "financial": {
+        "accounting_id": "e891796d-8121-4319-afc1-d259ae0675c2",
+        "request_id": "d8d835d4e92844c5b2bc2eeac473aa6a",
+        "trace_id": "1f9cc3d5717f4bd19c8600d86d3a5af8",
+        "status": "complete",
+        "scope": "request_api_token_charges",
+        "verification": "completed",
+        "counts": {
+          "recorded": 3,
+          "potentially_dispatched": 3,
+          "completed": 3,
+          "failed": 0,
+          "unpriced": 0,
+          "pending": 0
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000320",
+        "total": "0.000320",
+        "generation_subtotal": "0.000106",
+        "verification_subtotal": "0.000214",
+        "by_purpose": {
+          "original": "0.000106",
+          "reference": "0.000112",
+          "judge": "0.000102"
+        },
+        "separate_charges": [],
+        "reasons": [],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "total_ms": 303.55039999994915,
+      "stale_owner_denied": false
+    },
+    {
+      "case": "claim_only",
+      "initial_state": "published",
+      "job": {
+        "id": "65d8e96c-9a73-47db-bc70-4e188ce308c3",
+        "request_id": "631bf00e-1de8-4ab4-9099-2b1e03320741",
+        "answer_attempt_id": "faa2bfa4-5ca8-469e-a422-3a97307cf7aa",
+        "state": "interrupted",
+        "reason": "no_preparation",
+        "policy_id": "all-applicable",
+        "policy_fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+        "created_at": "2026-12-08 06:16:01.168352",
+        "published_at": "2026-12-08 06:16:01.168352",
+        "claimed_at": "2026-12-08 06:16:01.168352",
+        "expires_at": "2026-12-08 06:17:31.168352",
+        "completed_at": "2026-12-08 06:17:01.168352",
+        "publication_attempts": 1,
+        "result": null,
+        "steps": []
+      },
+      "outcomes": [
+        "not_claimed"
+      ],
+      "rediscovered": false,
+      "mock_broker_messages": [
+        "65d8e96c-9a73-47db-bc70-4e188ce308c3"
+      ],
+      "sdk_calls": 1,
+      "worker_sdk_calls": 0,
+      "simulated_crash_attempt_id": null,
+      "attempts": [
+        {
+          "id": "faa2bfa4-5ca8-469e-a422-3a97307cf7aa",
+          "status": "completed",
+          "purpose": "original",
+          "previous": null
+        }
+      ],
+      "financial": {
+        "accounting_id": "631bf00e-1de8-4ab4-9099-2b1e03320741",
+        "request_id": "cd92f656f72b47fb9aa4751de07fd06a",
+        "trace_id": "5b0766a68811478ca8543a1ea25e8135",
+        "status": "complete",
+        "scope": "request_api_token_charges",
+        "verification": "failed",
+        "counts": {
+          "recorded": 1,
+          "potentially_dispatched": 1,
+          "completed": 1,
+          "failed": 0,
+          "unpriced": 0,
+          "pending": 0
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000106",
+        "total": "0.000106",
+        "generation_subtotal": "0.000106",
+        "verification_subtotal": null,
+        "by_purpose": {
+          "original": "0.000106"
+        },
+        "separate_charges": [],
+        "reasons": [],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "total_ms": 144.48869999614544,
+      "stale_owner_denied": false
+    },
+    {
+      "case": "prepared",
+      "initial_state": "published",
+      "job": {
+        "id": "964792e7-51fa-4925-9d95-1493e456e986",
+        "request_id": "0ecfcfdd-0766-4653-8805-eca8b9ab66aa",
+        "answer_attempt_id": "9061f140-e450-4225-9098-33cb579e8e14",
+        "state": "interrupted",
+        "reason": "prepared_only",
+        "policy_id": "all-applicable",
+        "policy_fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+        "created_at": "2026-12-08 06:16:01.312391",
+        "published_at": "2026-12-08 06:16:01.312391",
+        "claimed_at": "2026-12-08 06:16:01.312391",
+        "expires_at": "2026-12-08 06:17:31.312391",
+        "completed_at": "2026-12-08 06:17:01.312391",
+        "publication_attempts": 1,
+        "result": null,
+        "steps": [
+          {
+            "id": "3a160724-be61-5250-a094-3394f7ef5d73",
+            "purpose": "reference",
+            "attempt_id": "b1d7539d-2f36-4ebd-b189-c534201274e6",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "9061f140-e450-4225-9098-33cb579e8e14",
+            "state": "prepared"
+          }
+        ]
+      },
+      "outcomes": [
+        "not_claimed"
+      ],
+      "rediscovered": false,
+      "mock_broker_messages": [
+        "964792e7-51fa-4925-9d95-1493e456e986"
+      ],
+      "sdk_calls": 1,
+      "worker_sdk_calls": 0,
+      "simulated_crash_attempt_id": "b1d7539d-2f36-4ebd-b189-c534201274e6",
+      "attempts": [
+        {
+          "id": "9061f140-e450-4225-9098-33cb579e8e14",
+          "status": "completed",
+          "purpose": "original",
+          "previous": null
+        },
+        {
+          "id": "b1d7539d-2f36-4ebd-b189-c534201274e6",
+          "status": "prepared",
+          "purpose": "reference",
+          "previous": "9061f140-e450-4225-9098-33cb579e8e14"
+        }
+      ],
+      "financial": {
+        "accounting_id": "0ecfcfdd-0766-4653-8805-eca8b9ab66aa",
+        "request_id": "9a20d657b69449858de3031752955f72",
+        "trace_id": "9ea695ac058047f0adcd227a9a7b74af",
+        "status": "indeterminate",
+        "scope": "request_api_token_charges",
+        "verification": "failed",
+        "counts": {
+          "recorded": 2,
+          "potentially_dispatched": 1,
+          "completed": 1,
+          "failed": 0,
+          "unpriced": 0,
+          "pending": 1
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000106",
+        "total": null,
+        "generation_subtotal": "0.000106",
+        "verification_subtotal": null,
+        "by_purpose": {
+          "original": "0.000106"
+        },
+        "separate_charges": [],
+        "reasons": [
+          "attempt_finalization_pending"
+        ],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "total_ms": 151.24330000253394,
+      "stale_owner_denied": false
+    },
+    {
+      "case": "dispatched",
+      "initial_state": "published",
+      "job": {
+        "id": "33267dba-a4df-4b86-8ddf-09d6121370b1",
+        "request_id": "315c7569-4d24-4c95-a82b-a8cd9a05fe71",
+        "answer_attempt_id": "0fde8d14-4144-4f05-89da-b5c9f9bc7005",
+        "state": "reconciliation_required",
+        "reason": "dispatch_evidence_present",
+        "policy_id": "all-applicable",
+        "policy_fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+        "created_at": "2026-12-08 06:16:01.464169",
+        "published_at": "2026-12-08 06:16:01.464169",
+        "claimed_at": "2026-12-08 06:16:01.464169",
+        "expires_at": "2026-12-08 06:17:31.464169",
+        "completed_at": "2026-12-08 06:17:01.464169",
+        "publication_attempts": 1,
+        "result": null,
+        "steps": [
+          {
+            "id": "c8ab8481-2950-53d0-81dc-441ec79fd963",
+            "purpose": "reference",
+            "attempt_id": "6a23cc71-f39b-43a8-a7f1-aa156d1c46e1",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "0fde8d14-4144-4f05-89da-b5c9f9bc7005",
+            "state": "dispatched"
+          }
+        ]
+      },
+      "outcomes": [
+        "not_claimed"
+      ],
+      "rediscovered": false,
+      "mock_broker_messages": [
+        "33267dba-a4df-4b86-8ddf-09d6121370b1"
+      ],
+      "sdk_calls": 1,
+      "worker_sdk_calls": 0,
+      "simulated_crash_attempt_id": "6a23cc71-f39b-43a8-a7f1-aa156d1c46e1",
+      "attempts": [
+        {
+          "id": "0fde8d14-4144-4f05-89da-b5c9f9bc7005",
+          "status": "completed",
+          "purpose": "original",
+          "previous": null
+        },
+        {
+          "id": "6a23cc71-f39b-43a8-a7f1-aa156d1c46e1",
+          "status": "dispatched",
+          "purpose": "reference",
+          "previous": "0fde8d14-4144-4f05-89da-b5c9f9bc7005"
+        }
+      ],
+      "financial": {
+        "accounting_id": "315c7569-4d24-4c95-a82b-a8cd9a05fe71",
+        "request_id": "a8904b106ed047f1b8d5a595be12ea02",
+        "trace_id": "d1253b11b2a0484ab2de1556b0a56197",
+        "status": "indeterminate",
+        "scope": "request_api_token_charges",
+        "verification": "failed",
+        "counts": {
+          "recorded": 2,
+          "potentially_dispatched": 2,
+          "completed": 1,
+          "failed": 0,
+          "unpriced": 1,
+          "pending": 1
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000106",
+        "total": null,
+        "generation_subtotal": "0.000106",
+        "verification_subtotal": null,
+        "by_purpose": {
+          "original": "0.000106"
+        },
+        "separate_charges": [],
+        "reasons": [
+          "attempt_finalization_pending",
+          "unpriced_attempts"
+        ],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "total_ms": 164.32419999910053,
+      "stale_owner_denied": false
+    },
+    {
+      "case": "settled",
+      "initial_state": "published",
+      "job": {
+        "id": "37dcb2cf-82c3-459f-9b19-ec4ad1122c06",
+        "request_id": "ce02e176-24d4-4268-8f31-0e411b34df67",
+        "answer_attempt_id": "acff208f-6dae-43f7-9757-d8615e08d997",
+        "state": "reconciliation_required",
+        "reason": "dispatch_evidence_present",
+        "policy_id": "all-applicable",
+        "policy_fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+        "created_at": "2026-12-08 06:16:01.628975",
+        "published_at": "2026-12-08 06:16:01.628975",
+        "claimed_at": "2026-12-08 06:16:01.628975",
+        "expires_at": "2026-12-08 06:17:31.628975",
+        "completed_at": "2026-12-08 06:17:01.628975",
+        "publication_attempts": 1,
+        "result": null,
+        "steps": [
+          {
+            "id": "8aef131e-bdc5-53c1-a6b6-bf0ae44934bb",
+            "purpose": "reference",
+            "attempt_id": "d982d266-6b7c-43ad-984c-1cc8d7059121",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "acff208f-6dae-43f7-9757-d8615e08d997",
+            "state": "completed"
+          }
+        ]
+      },
+      "outcomes": [
+        "not_claimed"
+      ],
+      "rediscovered": false,
+      "mock_broker_messages": [
+        "37dcb2cf-82c3-459f-9b19-ec4ad1122c06"
+      ],
+      "sdk_calls": 1,
+      "worker_sdk_calls": 0,
+      "simulated_crash_attempt_id": "d982d266-6b7c-43ad-984c-1cc8d7059121",
+      "attempts": [
+        {
+          "id": "acff208f-6dae-43f7-9757-d8615e08d997",
+          "status": "completed",
+          "purpose": "original",
+          "previous": null
+        },
+        {
+          "id": "d982d266-6b7c-43ad-984c-1cc8d7059121",
+          "status": "completed",
+          "purpose": "reference",
+          "previous": "acff208f-6dae-43f7-9757-d8615e08d997"
+        }
+      ],
+      "financial": {
+        "accounting_id": "ce02e176-24d4-4268-8f31-0e411b34df67",
+        "request_id": "47fcbe0d6ed946e5a7448df3f4b20782",
+        "trace_id": "ae01bd1f310549f7a778f966b36618f7",
+        "status": "partial",
+        "scope": "request_api_token_charges",
+        "verification": "failed",
+        "counts": {
+          "recorded": 2,
+          "potentially_dispatched": 2,
+          "completed": 2,
+          "failed": 0,
+          "unpriced": 1,
+          "pending": 0
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000106",
+        "total": null,
+        "generation_subtotal": "0.000106",
+        "verification_subtotal": null,
+        "by_purpose": {
+          "original": "0.000106"
+        },
+        "separate_charges": [],
+        "reasons": [
+          "unpriced_attempts"
+        ],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "total_ms": 176.96589999832213,
+      "stale_owner_denied": false
+    },
+    {
+      "case": "missing_payload",
+      "initial_state": "published",
+      "job": {
+        "id": "db35df07-aeee-42fe-bf96-4adb3b982865",
+        "request_id": "b0cd7f48-391b-4eef-b415-5efaf7088590",
+        "answer_attempt_id": "f0ab6f55-dbce-4ae9-a0f0-b571a89d628a",
+        "state": "failed",
+        "reason": "payload_unavailable",
+        "policy_id": "all-applicable",
+        "policy_fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+        "created_at": "2026-12-08 06:16:01.807259",
+        "published_at": "2026-12-08 06:16:01.807259",
+        "claimed_at": "2026-12-08 06:16:01.807259",
+        "expires_at": "2026-12-08 06:17:31.807259",
+        "completed_at": "2026-12-08 06:16:01.807259",
+        "publication_attempts": 1,
+        "result": null,
+        "steps": []
+      },
+      "outcomes": [
+        "payload_unavailable"
+      ],
+      "rediscovered": false,
+      "mock_broker_messages": [
+        "db35df07-aeee-42fe-bf96-4adb3b982865"
+      ],
+      "sdk_calls": 1,
+      "worker_sdk_calls": 0,
+      "simulated_crash_attempt_id": null,
+      "attempts": [
+        {
+          "id": "f0ab6f55-dbce-4ae9-a0f0-b571a89d628a",
+          "status": "completed",
+          "purpose": "original",
+          "previous": null
+        }
+      ],
+      "financial": {
+        "accounting_id": "b0cd7f48-391b-4eef-b415-5efaf7088590",
+        "request_id": "31f3b980563f4828af9753931811b95a",
+        "trace_id": "8406b0870cc34b9983dcf78ef8dbf163",
+        "status": "complete",
+        "scope": "request_api_token_charges",
+        "verification": "failed",
+        "counts": {
+          "recorded": 1,
+          "potentially_dispatched": 1,
+          "completed": 1,
+          "failed": 0,
+          "unpriced": 0,
+          "pending": 0
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000106",
+        "total": "0.000106",
+        "generation_subtotal": "0.000106",
+        "verification_subtotal": null,
+        "by_purpose": {
+          "original": "0.000106"
+        },
+        "separate_charges": [],
+        "reasons": [],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "total_ms": 141.0796999989543,
+      "stale_owner_denied": false
+    },
+    {
+      "case": "changed_policy",
+      "initial_state": "published",
+      "job": {
+        "id": "f5b0ebf0-5983-42a5-b463-6d87f720ea36",
+        "request_id": "d52c08b4-700d-4d52-9a1e-aba2e77c3f23",
+        "answer_attempt_id": "b22b7c80-26bb-4166-a9e4-e6ba2368d9a6",
+        "state": "failed",
+        "reason": "policy_changed",
+        "policy_id": "all-applicable",
+        "policy_fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+        "created_at": "2026-12-08 06:16:01.949264",
+        "published_at": "2026-12-08 06:16:01.949264",
+        "claimed_at": "2026-12-08 06:16:01.949264",
+        "expires_at": "2026-12-08 06:17:31.949264",
+        "completed_at": "2026-12-08 06:16:01.949264",
+        "publication_attempts": 1,
+        "result": null,
+        "steps": []
+      },
+      "outcomes": [
+        "policy_changed"
+      ],
+      "rediscovered": false,
+      "mock_broker_messages": [
+        "f5b0ebf0-5983-42a5-b463-6d87f720ea36"
+      ],
+      "sdk_calls": 1,
+      "worker_sdk_calls": 0,
+      "simulated_crash_attempt_id": null,
+      "attempts": [
+        {
+          "id": "b22b7c80-26bb-4166-a9e4-e6ba2368d9a6",
+          "status": "completed",
+          "purpose": "original",
+          "previous": null
+        }
+      ],
+      "financial": {
+        "accounting_id": "d52c08b4-700d-4d52-9a1e-aba2e77c3f23",
+        "request_id": "31d2c3ebf6f94b6a962a8cacde67c9c0",
+        "trace_id": "3680c49f46d249d38129193a24f56332",
+        "status": "complete",
+        "scope": "request_api_token_charges",
+        "verification": "failed",
+        "counts": {
+          "recorded": 1,
+          "potentially_dispatched": 1,
+          "completed": 1,
+          "failed": 0,
+          "unpriced": 0,
+          "pending": 0
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000106",
+        "total": "0.000106",
+        "generation_subtotal": "0.000106",
+        "verification_subtotal": null,
+        "by_purpose": {
+          "original": "0.000106"
+        },
+        "separate_charges": [],
+        "reasons": [],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "total_ms": 128.7435000122059,
+      "stale_owner_denied": false
+    },
+    {
+      "case": "expired",
+      "initial_state": "published",
+      "job": {
+        "id": "47f06b9f-bff4-4251-aab5-44ed5e995573",
+        "request_id": "eb3e3349-8e33-49ac-9f21-2a5e89e46959",
+        "answer_attempt_id": "e466eac8-f9e1-49f7-bf34-8c1bbbed765a",
+        "state": "expired",
+        "reason": "queue_expired",
+        "policy_id": "all-applicable",
+        "policy_fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+        "created_at": "2026-12-08 06:16:02.077031",
+        "published_at": "2026-12-08 06:16:02.077031",
+        "claimed_at": null,
+        "expires_at": "2026-12-08 06:17:32.077031",
+        "completed_at": "2026-12-08 06:18:02.077031",
+        "publication_attempts": 1,
+        "result": null,
+        "steps": []
+      },
+      "outcomes": [
+        "not_claimed"
+      ],
+      "rediscovered": false,
+      "mock_broker_messages": [
+        "47f06b9f-bff4-4251-aab5-44ed5e995573"
+      ],
+      "sdk_calls": 1,
+      "worker_sdk_calls": 0,
+      "simulated_crash_attempt_id": null,
+      "attempts": [
+        {
+          "id": "e466eac8-f9e1-49f7-bf34-8c1bbbed765a",
+          "status": "completed",
+          "purpose": "original",
+          "previous": null
+        }
+      ],
+      "financial": {
+        "accounting_id": "eb3e3349-8e33-49ac-9f21-2a5e89e46959",
+        "request_id": "b3a5ffb53ea542329980688d31677a98",
+        "trace_id": "344a52691244470fac9dac400af13467",
+        "status": "complete",
+        "scope": "request_api_token_charges",
+        "verification": "failed",
+        "counts": {
+          "recorded": 1,
+          "potentially_dispatched": 1,
+          "completed": 1,
+          "failed": 0,
+          "unpriced": 0,
+          "pending": 0
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000106",
+        "total": "0.000106",
+        "generation_subtotal": "0.000106",
+        "verification_subtotal": null,
+        "by_purpose": {
+          "original": "0.000106"
+        },
+        "separate_charges": [],
+        "reasons": [],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "total_ms": 118.28009999589995,
+      "stale_owner_denied": false
+    },
+    {
+      "case": "invalid_judge",
+      "initial_state": "published",
+      "job": {
+        "id": "53bc8d75-cbf4-4c6b-9219-94dc7ee3633b",
+        "request_id": "9fde2350-6d44-411d-8b5f-d8df978a0083",
+        "answer_attempt_id": "eb58e281-eb2f-4af8-8c44-df2e24c79f66",
+        "state": "failed",
+        "reason": "judge_json_invalid",
+        "policy_id": "all-applicable",
+        "policy_fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+        "created_at": "2026-12-08 06:16:02.195520",
+        "published_at": "2026-12-08 06:16:02.195520",
+        "claimed_at": "2026-12-08 06:16:02.195520",
+        "expires_at": "2026-12-08 06:17:32.195520",
+        "completed_at": "2026-12-08 06:16:02.195520",
+        "publication_attempts": 1,
+        "result": {
+          "id": "bf299cf5-20ca-4754-acbc-763adaea2152",
+          "mode": "selective",
+          "at": "2026-12-08T06:16:02.310412Z",
+          "policy": {
+            "id": "all-applicable",
+            "version": "1"
+          },
+          "fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+          "population": "fixture-eligible-all",
+          "request_id": "d54a3d9b5dd941e192132cc4fa2c682a",
+          "trace_id": "7131b540f4cd450fa97e58452d71094a",
+          "accounting_id": "9fde2350-6d44-411d-8b5f-d8df978a0083",
+          "foreground_attempt": "eb58e281-eb2f-4af8-8c44-df2e24c79f66",
+          "evaluated_model": {
+            "provider": "openai",
+            "native_model": "gpt-4o-mini",
+            "revision": null
+          },
+          "analysis_version": "request-features-v1",
+          "task": "unknown",
+          "complexity": "unknown",
+          "outcome": "completed",
+          "required": true,
+          "strategy": "reference_judge",
+          "hypothetical_strategy": null,
+          "status": "failed",
+          "reason": "judge_json_invalid",
+          "planned_operations": 2,
+          "considered_operations": 2,
+          "estimate_usd": "0.013556",
+          "reference_estimate_usd": "0.001534",
+          "judge_estimate_usd": "0.012022",
+          "quality": {
+            "status": "indeterminate",
+            "policy": {
+              "id": "fixture-minimum-relevance",
+              "version": "1"
+            },
+            "fingerprint": "7571dcd1234ff5a05654c12c39f109e8d559c97186308570efa6b3ff538f77a6",
+            "requirements": [
+              {
+                "id": "minimum-relevance",
+                "method": {
+                  "id": "rubric-judge",
+                  "version": "1"
+                },
+                "rubric": {
+                  "id": "b13-fixture-rubric",
+                  "version": "1"
+                },
+                "metric": {
+                  "id": "relevance",
+                  "version": "1"
+                },
+                "required": true,
+                "comparison": "minimum_score",
+                "limit": "4",
+                "state": "missing",
+                "reason": "evaluation_unavailable",
+                "observed": null,
+                "observed_pass": null
+              }
+            ],
+            "reason": "required_evidence_missing",
+            "conflicting_requirements": false
+          },
+          "local": null,
+          "judge": {
+            "evaluator": {
+              "id": "rubric-judge",
+              "version": "1"
+            },
+            "rubric": {
+              "id": "b13-fixture-rubric",
+              "version": "1"
+            },
+            "status": "invalid_output",
+            "reason": "judge_json_invalid",
+            "requested_judge": {
+              "provider": "openai",
+              "native_model": "gpt-4o",
+              "revision": null
+            },
+            "observed_judge": {
+              "provider": "openai",
+              "native_model": "gpt-4o",
+              "revision": null
+            },
+            "evaluated_model": {
+              "provider": "openai",
+              "native_model": "gpt-4o-mini",
+              "revision": null
+            },
+            "independence": "same_provider_distinct_model",
+            "reference_origin": "provider_generated",
+            "reference_identity": null,
+            "reference_attempt": "6695b005-3d1c-4e04-a012-e1f6b0bfdc95",
+            "judge_attempt": "9283e068-b038-43c8-aadc-d644ff9ac995",
+            "outcome": "completed",
+            "mode": "unary",
+            "population": "fixture-eligible-all",
+            "policy": {
+              "id": "all-applicable",
+              "version": "1"
+            },
+            "at": "2026-12-08T06:16:02.408601Z",
+            "provenance": "synthetic_fixture",
+            "scale": [
+              1,
+              5
+            ],
+            "scores": [],
+            "non_applicable": [],
+            "limitations": [
+              "generated_reference_not_ground_truth"
+            ]
+          },
+          "planning_ms": 1.6239999968092889,
+          "local_ms": null,
+          "workflow_ms": 98.79190000356175,
+          "timing": "post_delivery",
+          "origin": "synthetic_fixture"
+        },
+        "steps": [
+          {
+            "id": "41dd94c2-d038-5564-b2de-438b1d8e25d0",
+            "purpose": "reference",
+            "attempt_id": "6695b005-3d1c-4e04-a012-e1f6b0bfdc95",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "eb58e281-eb2f-4af8-8c44-df2e24c79f66",
+            "state": "completed"
+          },
+          {
+            "id": "19313a1c-4c22-5180-a210-90b8b655bcda",
+            "purpose": "judge",
+            "attempt_id": "9283e068-b038-43c8-aadc-d644ff9ac995",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "6695b005-3d1c-4e04-a012-e1f6b0bfdc95",
+            "state": "completed"
+          }
+        ]
+      },
+      "outcomes": [
+        "judge_json_invalid"
+      ],
+      "rediscovered": false,
+      "mock_broker_messages": [
+        "53bc8d75-cbf4-4c6b-9219-94dc7ee3633b"
+      ],
+      "sdk_calls": 3,
+      "worker_sdk_calls": 2,
+      "simulated_crash_attempt_id": null,
+      "attempts": [
+        {
+          "id": "eb58e281-eb2f-4af8-8c44-df2e24c79f66",
+          "status": "completed",
+          "purpose": "original",
+          "previous": null
+        },
+        {
+          "id": "6695b005-3d1c-4e04-a012-e1f6b0bfdc95",
+          "status": "completed",
+          "purpose": "reference",
+          "previous": "eb58e281-eb2f-4af8-8c44-df2e24c79f66"
+        },
+        {
+          "id": "9283e068-b038-43c8-aadc-d644ff9ac995",
+          "status": "completed",
+          "purpose": "judge",
+          "previous": "6695b005-3d1c-4e04-a012-e1f6b0bfdc95"
+        }
+      ],
+      "financial": {
+        "accounting_id": "9fde2350-6d44-411d-8b5f-d8df978a0083",
+        "request_id": "d54a3d9b5dd941e192132cc4fa2c682a",
+        "trace_id": "7131b540f4cd450fa97e58452d71094a",
+        "status": "complete",
+        "scope": "request_api_token_charges",
+        "verification": "failed",
+        "counts": {
+          "recorded": 3,
+          "potentially_dispatched": 3,
+          "completed": 3,
+          "failed": 0,
+          "unpriced": 0,
+          "pending": 0
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000320",
+        "total": "0.000320",
+        "generation_subtotal": "0.000106",
+        "verification_subtotal": "0.000214",
+        "by_purpose": {
+          "original": "0.000106",
+          "reference": "0.000112",
+          "judge": "0.000102"
+        },
+        "separate_charges": [],
+        "reasons": [],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "total_ms": 242.00709999422543,
+      "stale_owner_denied": false
+    },
+    {
+      "case": "unknown_usage",
+      "initial_state": "published",
+      "job": {
+        "id": "d1e7cd22-be4f-414f-839f-7372b43dc496",
+        "request_id": "0ccf1c4e-c2bf-4a8b-b3f8-039318f1c145",
+        "answer_attempt_id": "e9b85282-0a6a-40c1-bcbc-cdf54fbb1dc0",
+        "state": "completed",
+        "reason": "judge_assessed",
+        "policy_id": "all-applicable",
+        "policy_fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+        "created_at": "2026-12-08 06:16:02.438896",
+        "published_at": "2026-12-08 06:16:02.438896",
+        "claimed_at": "2026-12-08 06:16:02.438896",
+        "expires_at": "2026-12-08 06:17:32.438896",
+        "completed_at": "2026-12-08 06:16:02.438896",
+        "publication_attempts": 1,
+        "result": {
+          "id": "82c8d230-5ead-497d-9423-a5405131a768",
+          "mode": "selective",
+          "at": "2026-12-08T06:16:02.559436Z",
+          "policy": {
+            "id": "all-applicable",
+            "version": "1"
+          },
+          "fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+          "population": "fixture-eligible-all",
+          "request_id": "f72b933412a14d3eaaad623623b92413",
+          "trace_id": "5c04503cfe6548e88e84128632be1a6b",
+          "accounting_id": "0ccf1c4e-c2bf-4a8b-b3f8-039318f1c145",
+          "foreground_attempt": "e9b85282-0a6a-40c1-bcbc-cdf54fbb1dc0",
+          "evaluated_model": {
+            "provider": "openai",
+            "native_model": "gpt-4o-mini",
+            "revision": null
+          },
+          "analysis_version": "request-features-v1",
+          "task": "unknown",
+          "complexity": "unknown",
+          "outcome": "completed",
+          "required": true,
+          "strategy": "reference_judge",
+          "hypothetical_strategy": null,
+          "status": "completed",
+          "reason": "judge_assessed",
+          "planned_operations": 2,
+          "considered_operations": 2,
+          "estimate_usd": "0.013556",
+          "reference_estimate_usd": "0.001534",
+          "judge_estimate_usd": "0.012022",
+          "quality": {
+            "status": "passed",
+            "policy": {
+              "id": "fixture-minimum-relevance",
+              "version": "1"
+            },
+            "fingerprint": "7571dcd1234ff5a05654c12c39f109e8d559c97186308570efa6b3ff538f77a6",
+            "requirements": [
+              {
+                "id": "minimum-relevance",
+                "method": {
+                  "id": "rubric-judge",
+                  "version": "1"
+                },
+                "rubric": {
+                  "id": "b13-fixture-rubric",
+                  "version": "1"
+                },
+                "metric": {
+                  "id": "relevance",
+                  "version": "1"
+                },
+                "required": true,
+                "comparison": "minimum_score",
+                "limit": "4",
+                "state": "passed",
+                "reason": "threshold_satisfied",
+                "observed": "4",
+                "observed_pass": null
+              }
+            ],
+            "reason": "all_required_checks_satisfied",
+            "conflicting_requirements": false
+          },
+          "local": null,
+          "judge": {
+            "evaluator": {
+              "id": "rubric-judge",
+              "version": "1"
+            },
+            "rubric": {
+              "id": "b13-fixture-rubric",
+              "version": "1"
+            },
+            "status": "evaluated",
+            "reason": "judge_assessed",
+            "requested_judge": {
+              "provider": "openai",
+              "native_model": "gpt-4o",
+              "revision": null
+            },
+            "observed_judge": {
+              "provider": "openai",
+              "native_model": "gpt-4o",
+              "revision": null
+            },
+            "evaluated_model": {
+              "provider": "openai",
+              "native_model": "gpt-4o-mini",
+              "revision": null
+            },
+            "independence": "same_provider_distinct_model",
+            "reference_origin": "provider_generated",
+            "reference_identity": null,
+            "reference_attempt": "3c1f5948-4fc0-49d0-92ab-c1b09ed070f4",
+            "judge_attempt": "eea85e3a-6aea-4852-aa69-59a6c5308953",
+            "outcome": "completed",
+            "mode": "unary",
+            "population": "fixture-eligible-all",
+            "policy": {
+              "id": "all-applicable",
+              "version": "1"
+            },
+            "at": "2026-12-08T06:16:02.652077Z",
+            "provenance": "synthetic_fixture",
+            "scale": [
+              1,
+              5
+            ],
+            "scores": [
+              {
+                "dimension": "relevance",
+                "score": 4
+              }
+            ],
+            "non_applicable": [],
+            "limitations": [
+              "generated_reference_not_ground_truth"
+            ]
+          },
+          "planning_ms": 1.8803999992087483,
+          "local_ms": null,
+          "workflow_ms": 93.27500000654254,
+          "timing": "post_delivery",
+          "origin": "synthetic_fixture"
+        },
+        "steps": [
+          {
+            "id": "e4161b77-0e27-545c-80d1-83b2b18d2f77",
+            "purpose": "reference",
+            "attempt_id": "3c1f5948-4fc0-49d0-92ab-c1b09ed070f4",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "e9b85282-0a6a-40c1-bcbc-cdf54fbb1dc0",
+            "state": "completed"
+          },
+          {
+            "id": "41e74095-6f5b-5c8a-9cc2-7305607e3bce",
+            "purpose": "judge",
+            "attempt_id": "eea85e3a-6aea-4852-aa69-59a6c5308953",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "3c1f5948-4fc0-49d0-92ab-c1b09ed070f4",
+            "state": "completed"
+          }
+        ]
+      },
+      "outcomes": [
+        "judge_assessed"
+      ],
+      "rediscovered": false,
+      "mock_broker_messages": [
+        "d1e7cd22-be4f-414f-839f-7372b43dc496"
+      ],
+      "sdk_calls": 3,
+      "worker_sdk_calls": 2,
+      "simulated_crash_attempt_id": null,
+      "attempts": [
+        {
+          "id": "e9b85282-0a6a-40c1-bcbc-cdf54fbb1dc0",
+          "status": "completed",
+          "purpose": "original",
+          "previous": null
+        },
+        {
+          "id": "3c1f5948-4fc0-49d0-92ab-c1b09ed070f4",
+          "status": "completed",
+          "purpose": "reference",
+          "previous": "e9b85282-0a6a-40c1-bcbc-cdf54fbb1dc0"
+        },
+        {
+          "id": "eea85e3a-6aea-4852-aa69-59a6c5308953",
+          "status": "completed",
+          "purpose": "judge",
+          "previous": "3c1f5948-4fc0-49d0-92ab-c1b09ed070f4"
+        }
+      ],
+      "financial": {
+        "accounting_id": "0ccf1c4e-c2bf-4a8b-b3f8-039318f1c145",
+        "request_id": "f72b933412a14d3eaaad623623b92413",
+        "trace_id": "5c04503cfe6548e88e84128632be1a6b",
+        "status": "partial",
+        "scope": "request_api_token_charges",
+        "verification": "completed",
+        "counts": {
+          "recorded": 3,
+          "potentially_dispatched": 3,
+          "completed": 3,
+          "failed": 0,
+          "unpriced": 1,
+          "pending": 0
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000218",
+        "total": null,
+        "generation_subtotal": "0.000106",
+        "verification_subtotal": "0.000112",
+        "by_purpose": {
+          "original": "0.000106",
+          "reference": "0.000112"
+        },
+        "separate_charges": [],
+        "reasons": [
+          "cache_allocation_missing",
+          "input_missing",
+          "output_missing",
+          "unpriced_attempts",
+          "usage_missing"
+        ],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "total_ms": 253.64619999891147,
+      "stale_owner_denied": false
+    },
+    {
+      "case": "fenced_recovery",
+      "initial_state": "published",
+      "job": {
+        "id": "777bb76e-d40c-4d9a-bb45-5931aececbdd",
+        "request_id": "a3a262be-1d72-46eb-8096-5c0d20a00ea6",
+        "answer_attempt_id": "682c2ae9-0672-4d27-be96-23ee4bfca222",
+        "state": "completed",
+        "reason": "judge_assessed",
+        "policy_id": "all-applicable",
+        "policy_fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+        "created_at": "2026-12-08 06:16:02.693800",
+        "published_at": "2026-12-08 06:16:42.693800",
+        "claimed_at": "2026-12-08 06:16:42.693800",
+        "expires_at": "2026-12-08 06:17:32.693800",
+        "completed_at": "2026-12-08 06:16:42.693800",
+        "publication_attempts": 2,
+        "result": {
+          "id": "33fa6440-bffe-435f-bcb8-bf994047e321",
+          "mode": "selective",
+          "at": "2026-12-08T06:16:02.851139Z",
+          "policy": {
+            "id": "all-applicable",
+            "version": "1"
+          },
+          "fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+          "population": "fixture-eligible-all",
+          "request_id": "a9a9d8d9c0c5418fbf4fd506a1792af5",
+          "trace_id": "3a99dc3597bd437eb095919ffe67547d",
+          "accounting_id": "a3a262be-1d72-46eb-8096-5c0d20a00ea6",
+          "foreground_attempt": "682c2ae9-0672-4d27-be96-23ee4bfca222",
+          "evaluated_model": {
+            "provider": "openai",
+            "native_model": "gpt-4o-mini",
+            "revision": null
+          },
+          "analysis_version": "request-features-v1",
+          "task": "unknown",
+          "complexity": "unknown",
+          "outcome": "completed",
+          "required": true,
+          "strategy": "reference_judge",
+          "hypothetical_strategy": null,
+          "status": "completed",
+          "reason": "judge_assessed",
+          "planned_operations": 2,
+          "considered_operations": 2,
+          "estimate_usd": "0.013556",
+          "reference_estimate_usd": "0.001534",
+          "judge_estimate_usd": "0.012022",
+          "quality": {
+            "status": "passed",
+            "policy": {
+              "id": "fixture-minimum-relevance",
+              "version": "1"
+            },
+            "fingerprint": "7571dcd1234ff5a05654c12c39f109e8d559c97186308570efa6b3ff538f77a6",
+            "requirements": [
+              {
+                "id": "minimum-relevance",
+                "method": {
+                  "id": "rubric-judge",
+                  "version": "1"
+                },
+                "rubric": {
+                  "id": "b13-fixture-rubric",
+                  "version": "1"
+                },
+                "metric": {
+                  "id": "relevance",
+                  "version": "1"
+                },
+                "required": true,
+                "comparison": "minimum_score",
+                "limit": "4",
+                "state": "passed",
+                "reason": "threshold_satisfied",
+                "observed": "4",
+                "observed_pass": null
+              }
+            ],
+            "reason": "all_required_checks_satisfied",
+            "conflicting_requirements": false
+          },
+          "local": null,
+          "judge": {
+            "evaluator": {
+              "id": "rubric-judge",
+              "version": "1"
+            },
+            "rubric": {
+              "id": "b13-fixture-rubric",
+              "version": "1"
+            },
+            "status": "evaluated",
+            "reason": "judge_assessed",
+            "requested_judge": {
+              "provider": "openai",
+              "native_model": "gpt-4o",
+              "revision": null
+            },
+            "observed_judge": {
+              "provider": "openai",
+              "native_model": "gpt-4o",
+              "revision": null
+            },
+            "evaluated_model": {
+              "provider": "openai",
+              "native_model": "gpt-4o-mini",
+              "revision": null
+            },
+            "independence": "same_provider_distinct_model",
+            "reference_origin": "provider_generated",
+            "reference_identity": null,
+            "reference_attempt": "36a76bd5-59ec-435f-8229-02ff24ec0b14",
+            "judge_attempt": "a76ba037-ac4b-4dc8-b830-4ed20c22200a",
+            "outcome": "completed",
+            "mode": "unary",
+            "population": "fixture-eligible-all",
+            "policy": {
+              "id": "all-applicable",
+              "version": "1"
+            },
+            "at": "2026-12-08T06:16:02.943307Z",
+            "provenance": "synthetic_fixture",
+            "scale": [
+              1,
+              5
+            ],
+            "scores": [
+              {
+                "dimension": "relevance",
+                "score": 4
+              }
+            ],
+            "non_applicable": [],
+            "limitations": [
+              "generated_reference_not_ground_truth"
+            ]
+          },
+          "planning_ms": 1.8737999926088378,
+          "local_ms": null,
+          "workflow_ms": 92.3763000027975,
+          "timing": "post_delivery",
+          "origin": "synthetic_fixture"
+        },
+        "steps": [
+          {
+            "id": "44326b84-f9c3-55d4-8849-6dd53fc58433",
+            "purpose": "reference",
+            "attempt_id": "36a76bd5-59ec-435f-8229-02ff24ec0b14",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "682c2ae9-0672-4d27-be96-23ee4bfca222",
+            "state": "completed"
+          },
+          {
+            "id": "29f737a3-fc13-58d1-bd1f-9cbbd3b30eda",
+            "purpose": "judge",
+            "attempt_id": "a76ba037-ac4b-4dc8-b830-4ed20c22200a",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "36a76bd5-59ec-435f-8229-02ff24ec0b14",
+            "state": "completed"
+          }
+        ]
+      },
+      "outcomes": [
+        "judge_assessed"
+      ],
+      "rediscovered": false,
+      "mock_broker_messages": [
+        "777bb76e-d40c-4d9a-bb45-5931aececbdd",
+        "777bb76e-d40c-4d9a-bb45-5931aececbdd"
+      ],
+      "sdk_calls": 3,
+      "worker_sdk_calls": 2,
+      "simulated_crash_attempt_id": null,
+      "attempts": [
+        {
+          "id": "682c2ae9-0672-4d27-be96-23ee4bfca222",
+          "status": "completed",
+          "purpose": "original",
+          "previous": null
+        },
+        {
+          "id": "36a76bd5-59ec-435f-8229-02ff24ec0b14",
+          "status": "completed",
+          "purpose": "reference",
+          "previous": "682c2ae9-0672-4d27-be96-23ee4bfca222"
+        },
+        {
+          "id": "a76ba037-ac4b-4dc8-b830-4ed20c22200a",
+          "status": "completed",
+          "purpose": "judge",
+          "previous": "36a76bd5-59ec-435f-8229-02ff24ec0b14"
+        }
+      ],
+      "financial": {
+        "accounting_id": "a3a262be-1d72-46eb-8096-5c0d20a00ea6",
+        "request_id": "a9a9d8d9c0c5418fbf4fd506a1792af5",
+        "trace_id": "3a99dc3597bd437eb095919ffe67547d",
+        "status": "complete",
+        "scope": "request_api_token_charges",
+        "verification": "completed",
+        "counts": {
+          "recorded": 3,
+          "potentially_dispatched": 3,
+          "completed": 3,
+          "failed": 0,
+          "unpriced": 0,
+          "pending": 0
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000320",
+        "total": "0.000320",
+        "generation_subtotal": "0.000106",
+        "verification_subtotal": "0.000214",
+        "by_purpose": {
+          "original": "0.000106",
+          "reference": "0.000112",
+          "judge": "0.000102"
+        },
+        "separate_charges": [],
+        "reasons": [],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "total_ms": 282.0787999953609,
+      "stale_owner_denied": true
+    },
+    {
+      "case": "checkpoint_repair",
+      "initial_state": "published",
+      "job": {
+        "id": "cdee2d23-783c-4bf8-b0a6-9ee87485f7d5",
+        "request_id": "661d741c-acff-456f-85e4-967612d7ba4f",
+        "answer_attempt_id": "3cf44a41-0e0b-4022-9990-4e285a976d5e",
+        "state": "completed",
+        "reason": "judge_assessed",
+        "policy_id": "all-applicable",
+        "policy_fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+        "created_at": "2026-12-08 06:16:02.975391",
+        "published_at": "2026-12-08 06:16:02.975391",
+        "claimed_at": "2026-12-08 06:16:02.975391",
+        "expires_at": "2026-12-08 06:17:32.975391",
+        "completed_at": "2026-12-08 06:16:42.975391",
+        "publication_attempts": 1,
+        "result": {
+          "id": "2bf682d7-dd17-4bee-be36-25035dce32f0",
+          "mode": "selective",
+          "at": "2026-12-08T06:16:03.085679Z",
+          "policy": {
+            "id": "all-applicable",
+            "version": "1"
+          },
+          "fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+          "population": "fixture-eligible-all",
+          "request_id": "56bdc7c019b24922bb5856b8dd427b61",
+          "trace_id": "99c1cbf791624fc2b55bdb6b1c8442cd",
+          "accounting_id": "661d741c-acff-456f-85e4-967612d7ba4f",
+          "foreground_attempt": "3cf44a41-0e0b-4022-9990-4e285a976d5e",
+          "evaluated_model": {
+            "provider": "openai",
+            "native_model": "gpt-4o-mini",
+            "revision": null
+          },
+          "analysis_version": "request-features-v1",
+          "task": "unknown",
+          "complexity": "unknown",
+          "outcome": "completed",
+          "required": true,
+          "strategy": "reference_judge",
+          "hypothetical_strategy": null,
+          "status": "completed",
+          "reason": "judge_assessed",
+          "planned_operations": 2,
+          "considered_operations": 2,
+          "estimate_usd": "0.013556",
+          "reference_estimate_usd": "0.001534",
+          "judge_estimate_usd": "0.012022",
+          "quality": {
+            "status": "passed",
+            "policy": {
+              "id": "fixture-minimum-relevance",
+              "version": "1"
+            },
+            "fingerprint": "7571dcd1234ff5a05654c12c39f109e8d559c97186308570efa6b3ff538f77a6",
+            "requirements": [
+              {
+                "id": "minimum-relevance",
+                "method": {
+                  "id": "rubric-judge",
+                  "version": "1"
+                },
+                "rubric": {
+                  "id": "b13-fixture-rubric",
+                  "version": "1"
+                },
+                "metric": {
+                  "id": "relevance",
+                  "version": "1"
+                },
+                "required": true,
+                "comparison": "minimum_score",
+                "limit": "4",
+                "state": "passed",
+                "reason": "threshold_satisfied",
+                "observed": "4",
+                "observed_pass": null
+              }
+            ],
+            "reason": "all_required_checks_satisfied",
+            "conflicting_requirements": false
+          },
+          "local": null,
+          "judge": {
+            "evaluator": {
+              "id": "rubric-judge",
+              "version": "1"
+            },
+            "rubric": {
+              "id": "b13-fixture-rubric",
+              "version": "1"
+            },
+            "status": "evaluated",
+            "reason": "judge_assessed",
+            "requested_judge": {
+              "provider": "openai",
+              "native_model": "gpt-4o",
+              "revision": null
+            },
+            "observed_judge": {
+              "provider": "openai",
+              "native_model": "gpt-4o",
+              "revision": null
+            },
+            "evaluated_model": {
+              "provider": "openai",
+              "native_model": "gpt-4o-mini",
+              "revision": null
+            },
+            "independence": "same_provider_distinct_model",
+            "reference_origin": "provider_generated",
+            "reference_identity": null,
+            "reference_attempt": "b2c15948-ee29-4f44-b79e-62e92195f301",
+            "judge_attempt": "69695624-1c7d-42c7-9d6b-608fc55dcc2f",
+            "outcome": "completed",
+            "mode": "unary",
+            "population": "fixture-eligible-all",
+            "policy": {
+              "id": "all-applicable",
+              "version": "1"
+            },
+            "at": "2026-12-08T06:16:03.195267Z",
+            "provenance": "synthetic_fixture",
+            "scale": [
+              1,
+              5
+            ],
+            "scores": [
+              {
+                "dimension": "relevance",
+                "score": 4
+              }
+            ],
+            "non_applicable": [],
+            "limitations": [
+              "generated_reference_not_ground_truth"
+            ]
+          },
+          "planning_ms": 1.7650000081630424,
+          "local_ms": null,
+          "workflow_ms": 110.08790000050794,
+          "timing": "post_delivery",
+          "origin": "synthetic_fixture"
+        },
+        "steps": [
+          {
+            "id": "5607c1f3-acc9-5444-9983-f56929ade6c7",
+            "purpose": "reference",
+            "attempt_id": "b2c15948-ee29-4f44-b79e-62e92195f301",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "3cf44a41-0e0b-4022-9990-4e285a976d5e",
+            "state": "completed"
+          },
+          {
+            "id": "43035e83-dee4-5be5-bbc8-4407622d97e1",
+            "purpose": "judge",
+            "attempt_id": "69695624-1c7d-42c7-9d6b-608fc55dcc2f",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "b2c15948-ee29-4f44-b79e-62e92195f301",
+            "state": "completed"
+          }
+        ]
+      },
+      "outcomes": [
+        "ownership_expired"
+      ],
+      "rediscovered": false,
+      "mock_broker_messages": [
+        "cdee2d23-783c-4bf8-b0a6-9ee87485f7d5"
+      ],
+      "sdk_calls": 3,
+      "worker_sdk_calls": 2,
+      "simulated_crash_attempt_id": null,
+      "attempts": [
+        {
+          "id": "3cf44a41-0e0b-4022-9990-4e285a976d5e",
+          "status": "completed",
+          "purpose": "original",
+          "previous": null
+        },
+        {
+          "id": "b2c15948-ee29-4f44-b79e-62e92195f301",
+          "status": "completed",
+          "purpose": "reference",
+          "previous": "3cf44a41-0e0b-4022-9990-4e285a976d5e"
+        },
+        {
+          "id": "69695624-1c7d-42c7-9d6b-608fc55dcc2f",
+          "status": "completed",
+          "purpose": "judge",
+          "previous": "b2c15948-ee29-4f44-b79e-62e92195f301"
+        }
+      ],
+      "financial": {
+        "accounting_id": "661d741c-acff-456f-85e4-967612d7ba4f",
+        "request_id": "56bdc7c019b24922bb5856b8dd427b61",
+        "trace_id": "99c1cbf791624fc2b55bdb6b1c8442cd",
+        "status": "complete",
+        "scope": "request_api_token_charges",
+        "verification": "completed",
+        "counts": {
+          "recorded": 3,
+          "potentially_dispatched": 3,
+          "completed": 3,
+          "failed": 0,
+          "unpriced": 0,
+          "pending": 0
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000320",
+        "total": "0.000320",
+        "generation_subtotal": "0.000106",
+        "verification_subtotal": "0.000214",
+        "by_purpose": {
+          "original": "0.000106",
+          "reference": "0.000112",
+          "judge": "0.000102"
+        },
+        "separate_charges": [],
+        "reasons": [],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "total_ms": 254.08330000936985,
+      "stale_owner_denied": false
+    },
+    {
+      "case": "publication_status_lost",
+      "initial_state": "pending",
+      "job": {
+        "id": "26b739c3-1380-4967-99a7-ec46f0f2e3ef",
+        "request_id": "c69622cc-754a-43da-9bee-6448a4fe88a2",
+        "answer_attempt_id": "c30da500-1f2b-4319-b1aa-3e40253b1fab",
+        "state": "completed",
+        "reason": "judge_assessed",
+        "policy_id": "all-applicable",
+        "policy_fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+        "created_at": "2026-12-08 06:16:03.229370",
+        "published_at": "2026-12-08 06:16:03.229370",
+        "claimed_at": "2026-12-08 06:16:03.229370",
+        "expires_at": "2026-12-08 06:17:33.229370",
+        "completed_at": "2026-12-08 06:16:03.229370",
+        "publication_attempts": 2,
+        "result": {
+          "id": "1ca689cc-54c3-4ae5-80b5-d8d741993739",
+          "mode": "selective",
+          "at": "2026-12-08T06:16:03.356519Z",
+          "policy": {
+            "id": "all-applicable",
+            "version": "1"
+          },
+          "fingerprint": "e4142affd7829fccd1e314972e826d8fa180323bfb3a0e6b542126c8896ad2f2",
+          "population": "fixture-eligible-all",
+          "request_id": "49fd23b29b274817924b9544e4e8d8e4",
+          "trace_id": "5666e50764a44a01add3f4a8f9a80df8",
+          "accounting_id": "c69622cc-754a-43da-9bee-6448a4fe88a2",
+          "foreground_attempt": "c30da500-1f2b-4319-b1aa-3e40253b1fab",
+          "evaluated_model": {
+            "provider": "openai",
+            "native_model": "gpt-4o-mini",
+            "revision": null
+          },
+          "analysis_version": "request-features-v1",
+          "task": "unknown",
+          "complexity": "unknown",
+          "outcome": "completed",
+          "required": true,
+          "strategy": "reference_judge",
+          "hypothetical_strategy": null,
+          "status": "completed",
+          "reason": "judge_assessed",
+          "planned_operations": 2,
+          "considered_operations": 2,
+          "estimate_usd": "0.013556",
+          "reference_estimate_usd": "0.001534",
+          "judge_estimate_usd": "0.012022",
+          "quality": {
+            "status": "passed",
+            "policy": {
+              "id": "fixture-minimum-relevance",
+              "version": "1"
+            },
+            "fingerprint": "7571dcd1234ff5a05654c12c39f109e8d559c97186308570efa6b3ff538f77a6",
+            "requirements": [
+              {
+                "id": "minimum-relevance",
+                "method": {
+                  "id": "rubric-judge",
+                  "version": "1"
+                },
+                "rubric": {
+                  "id": "b13-fixture-rubric",
+                  "version": "1"
+                },
+                "metric": {
+                  "id": "relevance",
+                  "version": "1"
+                },
+                "required": true,
+                "comparison": "minimum_score",
+                "limit": "4",
+                "state": "passed",
+                "reason": "threshold_satisfied",
+                "observed": "4",
+                "observed_pass": null
+              }
+            ],
+            "reason": "all_required_checks_satisfied",
+            "conflicting_requirements": false
+          },
+          "local": null,
+          "judge": {
+            "evaluator": {
+              "id": "rubric-judge",
+              "version": "1"
+            },
+            "rubric": {
+              "id": "b13-fixture-rubric",
+              "version": "1"
+            },
+            "status": "evaluated",
+            "reason": "judge_assessed",
+            "requested_judge": {
+              "provider": "openai",
+              "native_model": "gpt-4o",
+              "revision": null
+            },
+            "observed_judge": {
+              "provider": "openai",
+              "native_model": "gpt-4o",
+              "revision": null
+            },
+            "evaluated_model": {
+              "provider": "openai",
+              "native_model": "gpt-4o-mini",
+              "revision": null
+            },
+            "independence": "same_provider_distinct_model",
+            "reference_origin": "provider_generated",
+            "reference_identity": null,
+            "reference_attempt": "487e0eb6-f0ef-43fd-aa19-4b4f841685a2",
+            "judge_attempt": "898e2279-97d2-4d04-b99b-4f0c00a2a352",
+            "outcome": "completed",
+            "mode": "unary",
+            "population": "fixture-eligible-all",
+            "policy": {
+              "id": "all-applicable",
+              "version": "1"
+            },
+            "at": "2026-12-08T06:16:03.460786Z",
+            "provenance": "synthetic_fixture",
+            "scale": [
+              1,
+              5
+            ],
+            "scores": [
+              {
+                "dimension": "relevance",
+                "score": 4
+              }
+            ],
+            "non_applicable": [],
+            "limitations": [
+              "generated_reference_not_ground_truth"
+            ]
+          },
+          "planning_ms": 1.5908999921521172,
+          "local_ms": null,
+          "workflow_ms": 104.85619999235496,
+          "timing": "post_delivery",
+          "origin": "synthetic_fixture"
+        },
+        "steps": [
+          {
+            "id": "b3def5f7-3301-5542-b1e8-3315603f8ee6",
+            "purpose": "reference",
+            "attempt_id": "487e0eb6-f0ef-43fd-aa19-4b4f841685a2",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "c30da500-1f2b-4319-b1aa-3e40253b1fab",
+            "state": "completed"
+          },
+          {
+            "id": "73c61079-f53d-5af4-baa4-5ab26332cd3c",
+            "purpose": "judge",
+            "attempt_id": "898e2279-97d2-4d04-b99b-4f0c00a2a352",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "predecessor": "487e0eb6-f0ef-43fd-aa19-4b4f841685a2",
+            "state": "completed"
+          }
+        ]
+      },
+      "outcomes": [
+        "judge_assessed"
+      ],
+      "rediscovered": true,
+      "mock_broker_messages": [
+        "26b739c3-1380-4967-99a7-ec46f0f2e3ef",
+        "26b739c3-1380-4967-99a7-ec46f0f2e3ef"
+      ],
+      "sdk_calls": 3,
+      "worker_sdk_calls": 2,
+      "simulated_crash_attempt_id": null,
+      "attempts": [
+        {
+          "id": "c30da500-1f2b-4319-b1aa-3e40253b1fab",
+          "status": "completed",
+          "purpose": "original",
+          "previous": null
+        },
+        {
+          "id": "487e0eb6-f0ef-43fd-aa19-4b4f841685a2",
+          "status": "completed",
+          "purpose": "reference",
+          "previous": "c30da500-1f2b-4319-b1aa-3e40253b1fab"
+        },
+        {
+          "id": "898e2279-97d2-4d04-b99b-4f0c00a2a352",
+          "status": "completed",
+          "purpose": "judge",
+          "previous": "487e0eb6-f0ef-43fd-aa19-4b4f841685a2"
+        }
+      ],
+      "financial": {
+        "accounting_id": "c69622cc-754a-43da-9bee-6448a4fe88a2",
+        "request_id": "49fd23b29b274817924b9544e4e8d8e4",
+        "trace_id": "5666e50764a44a01add3f4a8f9a80df8",
+        "status": "complete",
+        "scope": "request_api_token_charges",
+        "verification": "completed",
+        "counts": {
+          "recorded": 3,
+          "potentially_dispatched": 3,
+          "completed": 3,
+          "failed": 0,
+          "unpriced": 0,
+          "pending": 0
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000320",
+        "total": "0.000320",
+        "generation_subtotal": "0.000106",
+        "verification_subtotal": "0.000214",
+        "by_purpose": {
+          "original": "0.000106",
+          "reference": "0.000112",
+          "judge": "0.000102"
+        },
+        "separate_charges": [],
+        "reasons": [],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "total_ms": 261.398000002373,
+      "stale_owner_denied": false
+    }
+  ],
+  "metrics": {
+    "jobs": 15,
+    "states": {
+      "completed": 7,
+      "interrupted": 2,
+      "reconciliation_required": 2,
+      "failed": 3,
+      "expired": 1
+    },
+    "sdk_calls": 31,
+    "worker_sdk_calls": 16,
+    "rediscovered": 2,
+    "publications_attempted": 18,
+    "unpriced_attempts": 3
+  }
+}

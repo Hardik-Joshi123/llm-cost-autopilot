@@ -1,0 +1,2935 @@
+{
+  "version": "b15-synthetic-transport-v1",
+  "origin": "synthetic_fixture",
+  "faults": [
+    {
+      "id": "success",
+      "order": [
+        "success"
+      ],
+      "stream": false
+    },
+    {
+      "id": "connect-then-success",
+      "order": [
+        "connect",
+        "success"
+      ],
+      "stream": false
+    },
+    {
+      "id": "rate-then-success",
+      "order": [
+        "rate",
+        "success"
+      ],
+      "stream": false
+    },
+    {
+      "id": "persistent-server",
+      "order": [
+        "server",
+        "server"
+      ],
+      "stream": false
+    },
+    {
+      "id": "authentication",
+      "order": [
+        "authentication"
+      ],
+      "stream": false
+    },
+    {
+      "id": "invalid-request",
+      "order": [
+        "invalid"
+      ],
+      "stream": false
+    },
+    {
+      "id": "timeout-then-success",
+      "order": [
+        "timeout",
+        "success"
+      ],
+      "stream": false
+    },
+    {
+      "id": "retry-after-exhaustion",
+      "order": [
+        "wait",
+        "success"
+      ],
+      "stream": false
+    },
+    {
+      "id": "with-missing-usage",
+      "order": [
+        "unknown"
+      ],
+      "stream": false
+    },
+    {
+      "id": "stream-before-content",
+      "order": [
+        "stream-first"
+      ],
+      "stream": true
+    },
+    {
+      "id": "stream-after-content",
+      "order": [
+        "stream-partial"
+      ],
+      "stream": true
+    }
+  ],
+  "workload_manifest": {
+    "faults": [
+      {
+        "id": "success",
+        "order": [
+          "success"
+        ],
+        "stream": false
+      },
+      {
+        "id": "connect-then-success",
+        "order": [
+          "connect",
+          "success"
+        ],
+        "stream": false
+      },
+      {
+        "id": "rate-then-success",
+        "order": [
+          "rate",
+          "success"
+        ],
+        "stream": false
+      },
+      {
+        "id": "persistent-server",
+        "order": [
+          "server",
+          "server"
+        ],
+        "stream": false
+      },
+      {
+        "id": "authentication",
+        "order": [
+          "authentication"
+        ],
+        "stream": false
+      },
+      {
+        "id": "invalid-request",
+        "order": [
+          "invalid"
+        ],
+        "stream": false
+      },
+      {
+        "id": "timeout-then-success",
+        "order": [
+          "timeout",
+          "success"
+        ],
+        "stream": false
+      },
+      {
+        "id": "retry-after-exhaustion",
+        "order": [
+          "wait",
+          "success"
+        ],
+        "stream": false
+      },
+      {
+        "id": "with-missing-usage",
+        "order": [
+          "unknown"
+        ],
+        "stream": false
+      },
+      {
+        "id": "stream-before-content",
+        "order": [
+          "stream-first"
+        ],
+        "stream": true
+      },
+      {
+        "id": "stream-after-content",
+        "order": [
+          "stream-partial"
+        ],
+        "stream": true
+      }
+    ],
+    "model": "gpt-4o-mini",
+    "request": {
+      "prompt": "Summarize the synthetic test request.",
+      "messages": null,
+      "system_instruction": "Use text.",
+      "temperature": null,
+      "max_tokens": null,
+      "stop_sequences": null,
+      "stream": false
+    },
+    "answer": "fixture answer"
+  },
+  "workload_sha256": "54c8eebb074fba0de7abe6a399c4c2a284d6c6770b61bc3ecf710f78fd8554fa",
+  "policy": {
+    "id": "b15-controlled-faults",
+    "version": "1",
+    "schema_version": "provider-reliability-v1",
+    "foreground_seconds": 2.0,
+    "attempt_seconds": 0.19,
+    "first_content_seconds": 0.075,
+    "stream_idle_seconds": 0.075,
+    "stream_total_seconds": 0.38,
+    "verification_seconds": 45.0,
+    "recovery_seconds": 35.0,
+    "health_fresh_seconds": 60.0,
+    "health_retention_seconds": 300.0,
+    "retry": {
+      "max_attempts": 2,
+      "allowed": [
+        "connection",
+        "rate_limited",
+        "unavailable",
+        "timeout"
+      ],
+      "allow_ambiguous_dispatch": true,
+      "base_seconds": 0.02,
+      "max_wait_seconds": 0.2,
+      "multiplier": 2.0,
+      "jitter": "none"
+    },
+    "circuit": {
+      "enabled": true,
+      "failure_threshold": 3,
+      "cooldown_seconds": 3.0,
+      "backend": "local"
+    }
+  },
+  "policy_fingerprint": "b48af9045da1ac98bd66ccbd60abc81a214bc9d46be743c95ba405338cc5d36d",
+  "results": {
+    "baseline": {
+      "metrics": {
+        "requests": 11,
+        "completed": 2,
+        "terminal_failures": 9,
+        "deadline_failures": 3,
+        "provider_invocations": 11,
+        "purposes": {
+          "original": 11
+        },
+        "retry_successes": 0,
+        "retry_decisions": {},
+        "known_by_purpose_usd": {
+          "original": "0.000076"
+        },
+        "known_subtotal_usd": "0.000076",
+        "fully_accounted_requests": 1,
+        "complete_population_known": false,
+        "unknown_cost_attempts": 10,
+        "health_statuses": {},
+        "timing_ms": {
+          "app_total": {
+            "count": 11,
+            "mean": 305.05234545192,
+            "p50": 115.34809999284334,
+            "p95": 775.7535999990068,
+            "min": 108.2382000022335,
+            "max": 775.7535999990068
+          },
+          "through_body": {
+            "count": 11,
+            "mean": 304.61226363629316,
+            "p50": 115.00979999254923,
+            "p95": 775.3577999974368,
+            "min": 108.05840000102762,
+            "max": 775.3577999974368
+          }
+        }
+      },
+      "cases": [
+        {
+          "case": "success",
+          "http": 200,
+          "error": null,
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": true,
+          "provider_invocations": 1,
+          "attempts": [
+            {
+              "id": "52040bc1-079a-431e-b9c6-3a90c7cc6bff",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "completed",
+              "known_charge_usd": "0.000076",
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "7df1591d-e02e-4942-8ff4-41116a4bc1ce",
+            "request_id": "385b026d19b44bfe8c7536f5d483174a",
+            "trace_id": "904b4a017c96412d9584aa051f0db1a7",
+            "status": "complete",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 1,
+              "potentially_dispatched": 1,
+              "completed": 1,
+              "failed": 0,
+              "unpriced": 0,
+              "pending": 0
+            },
+            "currency": "USD",
+            "known_subtotal": "0.000076",
+            "total": "0.000076",
+            "generation_subtotal": "0.000076",
+            "verification_subtotal": null,
+            "by_purpose": {
+              "original": "0.000076"
+            },
+            "separate_charges": [],
+            "reasons": [],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [],
+          "health": null,
+          "timing_ms": {
+            "app_total": 775.7535999990068,
+            "through_body": 775.3577999974368
+          }
+        },
+        {
+          "case": "connect-then-success",
+          "http": 502,
+          "error": "PROVIDER_REQUEST_FAILED",
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": false,
+          "provider_invocations": 1,
+          "attempts": [
+            {
+              "id": "1d716b01-bf2f-44d3-9b01-a920a01d3a69",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "provider_failure",
+              "known_charge_usd": null,
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "bb0d3dbb-81b0-4641-98dc-019f7f122a9a",
+            "request_id": "9f715ca5bfe74952aacf209815c5b9c0",
+            "trace_id": "45558b8d99484804a451deed208f6ef3",
+            "status": "unknown",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 1,
+              "potentially_dispatched": 1,
+              "completed": 0,
+              "failed": 1,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": null,
+            "known_subtotal": null,
+            "total": null,
+            "generation_subtotal": null,
+            "verification_subtotal": null,
+            "by_purpose": {},
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "returned_model_unobserved",
+              "unknown_model_price",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [],
+          "health": null,
+          "timing_ms": {
+            "app_total": 115.34809999284334,
+            "through_body": 115.00979999254923
+          }
+        },
+        {
+          "case": "rate-then-success",
+          "http": 429,
+          "error": "PROVIDER_RATE_LIMIT_EXCEEDED",
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": false,
+          "provider_invocations": 1,
+          "attempts": [
+            {
+              "id": "c3430f17-7347-43a6-aff1-4465ecc72c88",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "provider_failure",
+              "known_charge_usd": null,
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "cb5b6e4f-f5de-4286-b8a8-d54c25c4cd5b",
+            "request_id": "c05fcabac52d4e6aa0b4cbe746471355",
+            "trace_id": "8d4850d4646c4c779fb5f5ae2bec8ca4",
+            "status": "unknown",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 1,
+              "potentially_dispatched": 1,
+              "completed": 0,
+              "failed": 1,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": null,
+            "known_subtotal": null,
+            "total": null,
+            "generation_subtotal": null,
+            "verification_subtotal": null,
+            "by_purpose": {},
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "returned_model_unobserved",
+              "unknown_model_price",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [],
+          "health": null,
+          "timing_ms": {
+            "app_total": 108.2382000022335,
+            "through_body": 108.05840000102762
+          }
+        },
+        {
+          "case": "persistent-server",
+          "http": 503,
+          "error": "PROVIDER_UNAVAILABLE",
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": false,
+          "provider_invocations": 1,
+          "attempts": [
+            {
+              "id": "7bb41ec4-3c8b-4eb7-b58e-a94ed66abf57",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "provider_failure",
+              "known_charge_usd": null,
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "44a7e1ad-bfbc-4c49-a98a-50621b9ba864",
+            "request_id": "0aad59ea85094a13b3396904de9c2e7f",
+            "trace_id": "c85df9ff38b64c52bde0a2ee83f5f35a",
+            "status": "unknown",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 1,
+              "potentially_dispatched": 1,
+              "completed": 0,
+              "failed": 1,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": null,
+            "known_subtotal": null,
+            "total": null,
+            "generation_subtotal": null,
+            "verification_subtotal": null,
+            "by_purpose": {},
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "returned_model_unobserved",
+              "unknown_model_price",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [],
+          "health": null,
+          "timing_ms": {
+            "app_total": 111.52739998942707,
+            "through_body": 111.15430000063498
+          }
+        },
+        {
+          "case": "authentication",
+          "http": 502,
+          "error": "PROVIDER_AUTHENTICATION_ERROR",
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": false,
+          "provider_invocations": 1,
+          "attempts": [
+            {
+              "id": "75477885-6301-4f09-ac1e-e9622c1d83e9",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "provider_failure",
+              "known_charge_usd": null,
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "e3a59a19-73df-45e7-a249-5b98fec1ac6e",
+            "request_id": "8b8095df857f4755bf2571a6eb1a03dd",
+            "trace_id": "e82f79bdfbee4fac93b66b7aa4084b34",
+            "status": "unknown",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 1,
+              "potentially_dispatched": 1,
+              "completed": 0,
+              "failed": 1,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": null,
+            "known_subtotal": null,
+            "total": null,
+            "generation_subtotal": null,
+            "verification_subtotal": null,
+            "by_purpose": {},
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "returned_model_unobserved",
+              "unknown_model_price",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [],
+          "health": null,
+          "timing_ms": {
+            "app_total": 108.41779998736456,
+            "through_body": 108.08890000043903
+          }
+        },
+        {
+          "case": "invalid-request",
+          "http": 502,
+          "error": "PROVIDER_INVALID_REQUEST",
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": false,
+          "provider_invocations": 1,
+          "attempts": [
+            {
+              "id": "1746a82c-0c51-4d21-a698-2150540af095",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "provider_failure",
+              "known_charge_usd": null,
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "dc08917c-8d30-41f5-b8ef-fd6c61c3e112",
+            "request_id": "5f1347a4bd774d60b44d2409e03f4178",
+            "trace_id": "26a265f7b7ec42f9b81c1d9bd357d0a2",
+            "status": "unknown",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 1,
+              "potentially_dispatched": 1,
+              "completed": 0,
+              "failed": 1,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": null,
+            "known_subtotal": null,
+            "total": null,
+            "generation_subtotal": null,
+            "verification_subtotal": null,
+            "by_purpose": {},
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "returned_model_unobserved",
+              "unknown_model_price",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [],
+          "health": null,
+          "timing_ms": {
+            "app_total": 109.555699993507,
+            "through_body": 109.2274999973597
+          }
+        },
+        {
+          "case": "timeout-then-success",
+          "http": 504,
+          "error": "PROVIDER_TIMEOUT",
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": false,
+          "provider_invocations": 1,
+          "attempts": [
+            {
+              "id": "3955d28c-6c81-4e19-b8f0-aa2f0063c8ad",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "timeout",
+              "known_charge_usd": null,
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "a0d9d4ab-b918-4fa0-ba6b-23b675284c94",
+            "request_id": "f923b694f1974ad3aaae284094b2244c",
+            "trace_id": "0c644a274ca4412eb09d79f544d26745",
+            "status": "unknown",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 1,
+              "potentially_dispatched": 1,
+              "completed": 0,
+              "failed": 1,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": null,
+            "known_subtotal": null,
+            "total": null,
+            "generation_subtotal": null,
+            "verification_subtotal": null,
+            "by_purpose": {},
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "returned_model_unobserved",
+              "unknown_model_price",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [],
+          "health": null,
+          "timing_ms": {
+            "app_total": 578.0286000081105,
+            "through_body": 577.8142000053776
+          }
+        },
+        {
+          "case": "retry-after-exhaustion",
+          "http": 429,
+          "error": "PROVIDER_RATE_LIMIT_EXCEEDED",
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": false,
+          "provider_invocations": 1,
+          "attempts": [
+            {
+              "id": "efc4597f-dc75-4588-ba91-1bfec72e13b9",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "provider_failure",
+              "known_charge_usd": null,
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "59c4ea0a-7bca-4116-af28-49c091759cf2",
+            "request_id": "e376f35034004be78e4e425fe05e3a56",
+            "trace_id": "1168e65001fa46f7badc8ffd8c85b663",
+            "status": "unknown",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 1,
+              "potentially_dispatched": 1,
+              "completed": 0,
+              "failed": 1,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": null,
+            "known_subtotal": null,
+            "total": null,
+            "generation_subtotal": null,
+            "verification_subtotal": null,
+            "by_purpose": {},
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "returned_model_unobserved",
+              "unknown_model_price",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [],
+          "health": null,
+          "timing_ms": {
+            "app_total": 118.0960000056075,
+            "through_body": 117.75320000015199
+          }
+        },
+        {
+          "case": "with-missing-usage",
+          "http": 200,
+          "error": null,
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": true,
+          "provider_invocations": 1,
+          "attempts": [
+            {
+              "id": "7e2dad8b-3506-4e09-81d9-08d0742046cf",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "completed",
+              "known_charge_usd": null,
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "b9197546-18d7-4297-a099-fcb05613ab14",
+            "request_id": "40a4c8db5d8d4d19b6cfea609e94eff4",
+            "trace_id": "de2296f0073b4d41b8ce757d698d2208",
+            "status": "unknown",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 1,
+              "potentially_dispatched": 1,
+              "completed": 1,
+              "failed": 0,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": null,
+            "known_subtotal": null,
+            "total": null,
+            "generation_subtotal": null,
+            "verification_subtotal": null,
+            "by_purpose": {},
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [],
+          "health": null,
+          "timing_ms": {
+            "app_total": 110.68739999609534,
+            "through_body": 110.40950000460725
+          }
+        },
+        {
+          "case": "stream-before-content",
+          "http": 200,
+          "error": "PROVIDER_TIMEOUT",
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": false,
+          "provider_invocations": 1,
+          "attempts": [
+            {
+              "id": "c8a88de8-67f5-4710-a715-935902db8522",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "timeout",
+              "known_charge_usd": null,
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "f91f8490-a077-48e4-9bd6-619931a7809b",
+            "request_id": "ce952cadf5c04432aeae7458e6f58f41",
+            "trace_id": "52d2dbfab26a41708515dba1df8d442a",
+            "status": "unknown",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 1,
+              "potentially_dispatched": 1,
+              "completed": 0,
+              "failed": 1,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": null,
+            "known_subtotal": null,
+            "total": null,
+            "generation_subtotal": null,
+            "verification_subtotal": null,
+            "by_purpose": {},
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "returned_model_unobserved",
+              "unknown_model_price",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [],
+          "health": null,
+          "timing_ms": {
+            "app_total": 578.8092000002507,
+            "through_body": 577.6986999990186
+          }
+        },
+        {
+          "case": "stream-after-content",
+          "http": 200,
+          "error": "PROVIDER_TIMEOUT",
+          "cancelled": false,
+          "deltas": 1,
+          "output_observed": false,
+          "provider_invocations": 1,
+          "attempts": [
+            {
+              "id": "dead12be-5d4e-4d61-af98-f796ad63441e",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "timeout",
+              "known_charge_usd": null,
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "1e4edea8-e23d-45b2-ac87-4c831875a11c",
+            "request_id": "be6348d830c04d9689eb4d2441e20e3a",
+            "trace_id": "ad64402011064b2b9a38068f9ff64a45",
+            "status": "unknown",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 1,
+              "potentially_dispatched": 1,
+              "completed": 0,
+              "failed": 1,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": null,
+            "known_subtotal": null,
+            "total": null,
+            "generation_subtotal": null,
+            "verification_subtotal": null,
+            "by_purpose": {},
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [],
+          "health": null,
+          "timing_ms": {
+            "app_total": 641.1137999966741,
+            "through_body": 640.1626000006218
+          }
+        }
+      ]
+    },
+    "enabled": {
+      "metrics": {
+        "requests": 11,
+        "completed": 5,
+        "terminal_failures": 6,
+        "deadline_failures": 2,
+        "provider_invocations": 15,
+        "purposes": {
+          "original": 11,
+          "retry": 4
+        },
+        "retry_successes": 3,
+        "retry_decisions": {
+          "retry_authorized": 4,
+          "attempt_limit": 1,
+          "failure_excluded": 2,
+          "delay_exceeds_allowance": 1
+        },
+        "known_by_purpose_usd": {
+          "original": "0.000076",
+          "retry": "0.000228"
+        },
+        "known_subtotal_usd": "0.000304",
+        "fully_accounted_requests": 1,
+        "complete_population_known": false,
+        "unknown_cost_attempts": 11,
+        "health_statuses": {
+          "healthy": 5,
+          "unavailable": 3,
+          "misconfigured": 1,
+          "unknown": 1,
+          "rate_limited": 1
+        },
+        "timing_ms": {
+          "app_total": {
+            "count": 11,
+            "mean": 189.38652727493636,
+            "p50": 198.28070000221487,
+            "p95": 404.6746000094572,
+            "min": 94.28000000480097,
+            "max": 404.6746000094572
+          },
+          "through_body": {
+            "count": 11,
+            "mean": 188.94407272984444,
+            "p50": 197.28439999744296,
+            "p95": 404.3429000012111,
+            "min": 93.9076000067871,
+            "max": 404.3429000012111
+          }
+        }
+      },
+      "cases": [
+        {
+          "case": "success",
+          "http": 200,
+          "error": null,
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": true,
+          "provider_invocations": 1,
+          "attempts": [
+            {
+              "id": "f16cba9a-e8ea-4835-b4bc-376651d851fd",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "completed",
+              "known_charge_usd": "0.000076",
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "946fa81a-3e87-4db7-98d8-6fd09d2ccb6e",
+            "request_id": "b4aa53f7a8d14df9a9c0242e5fee2e8d",
+            "trace_id": "353f5feb1efd440991bb4c1c3e076fe2",
+            "status": "complete",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 1,
+              "potentially_dispatched": 1,
+              "completed": 1,
+              "failed": 0,
+              "unpriced": 0,
+              "pending": 0
+            },
+            "currency": "USD",
+            "known_subtotal": "0.000076",
+            "total": "0.000076",
+            "generation_subtotal": "0.000076",
+            "verification_subtotal": null,
+            "by_purpose": {
+              "original": "0.000076"
+            },
+            "separate_charges": [],
+            "reasons": [],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [],
+          "health": {
+            "key": [
+              "openai",
+              "gpt-4o-mini"
+            ],
+            "configured": true,
+            "adapter_available": true,
+            "credential_configured": true,
+            "circuit": "closed",
+            "status": "healthy",
+            "successes": 1,
+            "failures": 0,
+            "last_success": "2026-12-08T06:13:43.045410+00:00",
+            "last_failure": null,
+            "last_failure_kind": null,
+            "latest": {
+              "attempt_id": "f16cba9a-e8ea-4835-b4bc-376651d851fd",
+              "kind": "success",
+              "at": "2026-12-08T06:13:43.045410+00:00",
+              "tick": 82570.343,
+              "origin": "synthetic_fixture",
+              "reported_model": "gpt-4o-mini",
+              "latency_ms": 0.0
+            },
+            "age_seconds": 0.11000000000058208,
+            "window_seconds": 60.0,
+            "backend": "local",
+            "scope": "deployment"
+          },
+          "timing_ms": {
+            "app_total": 124.41069999476895,
+            "through_body": 124.12490000133403
+          }
+        },
+        {
+          "case": "connect-then-success",
+          "http": 200,
+          "error": null,
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": true,
+          "provider_invocations": 2,
+          "attempts": [
+            {
+              "id": "7f647e69-e547-4445-921d-e62166124593",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "provider_failure",
+              "known_charge_usd": null,
+              "timeout_boundary": null
+            },
+            {
+              "id": "610eaf9b-d4d7-422d-904b-198e39818928",
+              "purpose": "retry",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": "7f647e69-e547-4445-921d-e62166124593",
+              "status": "completed",
+              "known_charge_usd": "0.000076",
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "27845a0a-7417-4a01-ab67-57ed92923bd6",
+            "request_id": "8b91e1f778d9458d932c74f6b66088c7",
+            "trace_id": "7c86db8a4de644e8ac00ee55617dfafe",
+            "status": "partial",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 2,
+              "potentially_dispatched": 2,
+              "completed": 1,
+              "failed": 1,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": "USD",
+            "known_subtotal": "0.000076",
+            "total": null,
+            "generation_subtotal": "0.000076",
+            "verification_subtotal": null,
+            "by_purpose": {
+              "retry": "0.000076"
+            },
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "returned_model_unobserved",
+              "unknown_model_price",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [
+            {
+              "attempt": "7f647e69-e547-4445-921d-e62166124593",
+              "failure": {
+                "kind": "connection",
+                "dispatch": "possible_dispatch",
+                "retry_after": null
+              },
+              "remaining_seconds": 1.8909999999887077,
+              "reason": "retry_authorized",
+              "delay_seconds": 0.02
+            }
+          ],
+          "health": {
+            "key": [
+              "openai",
+              "gpt-4o-mini"
+            ],
+            "configured": true,
+            "adapter_available": true,
+            "credential_configured": true,
+            "circuit": "closed",
+            "status": "healthy",
+            "successes": 1,
+            "failures": 1,
+            "last_success": "2026-12-08T06:13:43.332419+00:00",
+            "last_failure": "2026-12-08T06:13:43.237587+00:00",
+            "last_failure_kind": "connection",
+            "latest": {
+              "attempt_id": "610eaf9b-d4d7-422d-904b-198e39818928",
+              "kind": "success",
+              "at": "2026-12-08T06:13:43.332419+00:00",
+              "tick": 82570.64,
+              "origin": "synthetic_fixture",
+              "reported_model": "gpt-4o-mini",
+              "latency_ms": 14.999999999417923
+            },
+            "age_seconds": 0.15600000000267755,
+            "window_seconds": 60.0,
+            "backend": "local",
+            "scope": "deployment"
+          },
+          "timing_ms": {
+            "app_total": 271.3768999965396,
+            "through_body": 271.0988000035286
+          }
+        },
+        {
+          "case": "rate-then-success",
+          "http": 200,
+          "error": null,
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": true,
+          "provider_invocations": 2,
+          "attempts": [
+            {
+              "id": "9509e037-073e-493f-b2f6-318549c1165c",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "provider_failure",
+              "known_charge_usd": null,
+              "timeout_boundary": null
+            },
+            {
+              "id": "2394d44e-4163-4eea-88a8-16e116122cb2",
+              "purpose": "retry",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": "9509e037-073e-493f-b2f6-318549c1165c",
+              "status": "completed",
+              "known_charge_usd": "0.000076",
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "a7a8f22e-0273-4a1c-925e-69b7f7769c4b",
+            "request_id": "ceefa8d3996148c59eb7807bc1b3100a",
+            "trace_id": "1af699785910490385053fb706c65874",
+            "status": "partial",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 2,
+              "potentially_dispatched": 2,
+              "completed": 1,
+              "failed": 1,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": "USD",
+            "known_subtotal": "0.000076",
+            "total": null,
+            "generation_subtotal": "0.000076",
+            "verification_subtotal": null,
+            "by_purpose": {
+              "retry": "0.000076"
+            },
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "returned_model_unobserved",
+              "unknown_model_price",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [
+            {
+              "attempt": "9509e037-073e-493f-b2f6-318549c1165c",
+              "failure": {
+                "kind": "rate_limited",
+                "dispatch": "upstream_rejected",
+                "retry_after": 0.0
+              },
+              "remaining_seconds": 1.937000000005355,
+              "reason": "retry_authorized",
+              "delay_seconds": 0.02
+            }
+          ],
+          "health": {
+            "key": [
+              "openai",
+              "gpt-4o-mini"
+            ],
+            "configured": true,
+            "adapter_available": true,
+            "credential_configured": true,
+            "circuit": "closed",
+            "status": "healthy",
+            "successes": 1,
+            "failures": 0,
+            "last_success": "2026-12-08T06:13:43.631855+00:00",
+            "last_failure": "2026-12-08T06:13:43.551142+00:00",
+            "last_failure_kind": "rate_limited",
+            "latest": {
+              "attempt_id": "2394d44e-4163-4eea-88a8-16e116122cb2",
+              "kind": "success",
+              "at": "2026-12-08T06:13:43.631855+00:00",
+              "tick": 82570.937,
+              "origin": "synthetic_fixture",
+              "reported_model": "gpt-4o-mini",
+              "latency_ms": 0.0
+            },
+            "age_seconds": 0.10899999999674037,
+            "window_seconds": 60.0,
+            "backend": "local",
+            "scope": "deployment"
+          },
+          "timing_ms": {
+            "app_total": 219.2840000061551,
+            "through_body": 219.0097999991849
+          }
+        },
+        {
+          "case": "persistent-server",
+          "http": 503,
+          "error": "PROVIDER_UNAVAILABLE",
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": false,
+          "provider_invocations": 2,
+          "attempts": [
+            {
+              "id": "66d76512-d2f6-4335-a9c4-f93cd0563fdc",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "provider_failure",
+              "known_charge_usd": null,
+              "timeout_boundary": null
+            },
+            {
+              "id": "bddea3a9-9f4d-413c-8129-a25c5d7c78ad",
+              "purpose": "retry",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": "66d76512-d2f6-4335-a9c4-f93cd0563fdc",
+              "status": "provider_failure",
+              "known_charge_usd": null,
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "af4b1f77-f444-491c-a0b5-6dc1e8673de7",
+            "request_id": "9479200c58fc4d7b9c0414aee81d9f81",
+            "trace_id": "1d88ac3019e6483b9ea78a3f78bafb6b",
+            "status": "unknown",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 2,
+              "potentially_dispatched": 2,
+              "completed": 0,
+              "failed": 2,
+              "unpriced": 2,
+              "pending": 0
+            },
+            "currency": null,
+            "known_subtotal": null,
+            "total": null,
+            "generation_subtotal": null,
+            "verification_subtotal": null,
+            "by_purpose": {},
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "returned_model_unobserved",
+              "unknown_model_price",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [
+            {
+              "attempt": "66d76512-d2f6-4335-a9c4-f93cd0563fdc",
+              "failure": {
+                "kind": "unavailable",
+                "dispatch": "possible_dispatch",
+                "retry_after": 0.0
+              },
+              "remaining_seconds": 1.9210000000020955,
+              "reason": "retry_authorized",
+              "delay_seconds": 0.02
+            },
+            {
+              "attempt": "bddea3a9-9f4d-413c-8129-a25c5d7c78ad",
+              "failure": {
+                "kind": "unavailable",
+                "dispatch": "possible_dispatch",
+                "retry_after": 0.0
+              },
+              "remaining_seconds": 1.812000000005355,
+              "reason": "attempt_limit",
+              "delay_seconds": null
+            }
+          ],
+          "health": {
+            "key": [
+              "openai",
+              "gpt-4o-mini"
+            ],
+            "configured": true,
+            "adapter_available": true,
+            "credential_configured": true,
+            "circuit": "closed",
+            "status": "unavailable",
+            "successes": 0,
+            "failures": 2,
+            "last_success": null,
+            "last_failure": "2026-12-08T06:13:43.891771+00:00",
+            "last_failure_kind": "unavailable",
+            "latest": {
+              "attempt_id": "bddea3a9-9f4d-413c-8129-a25c5d7c78ad",
+              "kind": "unavailable",
+              "at": "2026-12-08T06:13:43.891771+00:00",
+              "tick": 82571.203,
+              "origin": "synthetic_fixture",
+              "reported_model": null,
+              "latency_ms": 0.0
+            },
+            "age_seconds": 0.09300000000803266,
+            "window_seconds": 60.0,
+            "backend": "local",
+            "scope": "deployment"
+          },
+          "timing_ms": {
+            "app_total": 211.8421000050148,
+            "through_body": 211.47039999777917
+          }
+        },
+        {
+          "case": "authentication",
+          "http": 502,
+          "error": "PROVIDER_AUTHENTICATION_ERROR",
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": false,
+          "provider_invocations": 1,
+          "attempts": [
+            {
+              "id": "a5739b2a-6364-489f-bcf9-88ac0378e222",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "provider_failure",
+              "known_charge_usd": null,
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "5bbef3a5-e25a-46a6-ba19-703f15ca8fa2",
+            "request_id": "1cb99406d7124ae98c78f7a5d6591e74",
+            "trace_id": "749151b37d1848f8844e9ebb875330ae",
+            "status": "unknown",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 1,
+              "potentially_dispatched": 1,
+              "completed": 0,
+              "failed": 1,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": null,
+            "known_subtotal": null,
+            "total": null,
+            "generation_subtotal": null,
+            "verification_subtotal": null,
+            "by_purpose": {},
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "returned_model_unobserved",
+              "unknown_model_price",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [
+            {
+              "attempt": "a5739b2a-6364-489f-bcf9-88ac0378e222",
+              "failure": {
+                "kind": "authentication",
+                "dispatch": "upstream_rejected",
+                "retry_after": null
+              },
+              "remaining_seconds": 1.9060000000026776,
+              "reason": "failure_excluded",
+              "delay_seconds": null
+            }
+          ],
+          "health": {
+            "key": [
+              "openai",
+              "gpt-4o-mini"
+            ],
+            "configured": true,
+            "adapter_available": true,
+            "credential_configured": true,
+            "circuit": "closed",
+            "status": "misconfigured",
+            "successes": 0,
+            "failures": 0,
+            "last_success": null,
+            "last_failure": "2026-12-08T06:13:44.059161+00:00",
+            "last_failure_kind": "authentication",
+            "latest": {
+              "attempt_id": "a5739b2a-6364-489f-bcf9-88ac0378e222",
+              "kind": "authentication",
+              "at": "2026-12-08T06:13:44.059161+00:00",
+              "tick": 82571.359,
+              "origin": "synthetic_fixture",
+              "reported_model": null,
+              "latency_ms": 0.0
+            },
+            "age_seconds": 0.09399999999732245,
+            "window_seconds": 60.0,
+            "backend": "local",
+            "scope": "deployment"
+          },
+          "timing_ms": {
+            "app_total": 126.07040000148118,
+            "through_body": 125.76920000719838
+          }
+        },
+        {
+          "case": "invalid-request",
+          "http": 502,
+          "error": "PROVIDER_INVALID_REQUEST",
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": false,
+          "provider_invocations": 1,
+          "attempts": [
+            {
+              "id": "9a9e7804-fea4-4cb9-82b9-0f065fa3395d",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "provider_failure",
+              "known_charge_usd": null,
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "246c46ee-a132-46fd-840a-f97d645c00c4",
+            "request_id": "65eb6e3fcb0c497ea522519e5861c6e5",
+            "trace_id": "19123fd240154bf9b78e7eb14e88ecef",
+            "status": "unknown",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 1,
+              "potentially_dispatched": 1,
+              "completed": 0,
+              "failed": 1,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": null,
+            "known_subtotal": null,
+            "total": null,
+            "generation_subtotal": null,
+            "verification_subtotal": null,
+            "by_purpose": {},
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "returned_model_unobserved",
+              "unknown_model_price",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [
+            {
+              "attempt": "9a9e7804-fea4-4cb9-82b9-0f065fa3395d",
+              "failure": {
+                "kind": "excluded",
+                "dispatch": "excluded",
+                "retry_after": null
+              },
+              "remaining_seconds": 1.9529999999940628,
+              "reason": "failure_excluded",
+              "delay_seconds": null
+            }
+          ],
+          "health": {
+            "key": [
+              "openai",
+              "gpt-4o-mini"
+            ],
+            "configured": true,
+            "adapter_available": true,
+            "credential_configured": true,
+            "circuit": "closed",
+            "status": "unknown",
+            "successes": 0,
+            "failures": 0,
+            "last_success": null,
+            "last_failure": null,
+            "last_failure_kind": null,
+            "latest": null,
+            "age_seconds": null,
+            "window_seconds": 60.0,
+            "backend": "local",
+            "scope": "deployment"
+          },
+          "timing_ms": {
+            "app_total": 94.28000000480097,
+            "through_body": 93.9076000067871
+          }
+        },
+        {
+          "case": "timeout-then-success",
+          "http": 200,
+          "error": null,
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": true,
+          "provider_invocations": 2,
+          "attempts": [
+            {
+              "id": "6d159abb-80f5-4a7b-b058-93aff8a9082e",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "timeout",
+              "known_charge_usd": null,
+              "timeout_boundary": "attempt"
+            },
+            {
+              "id": "d9e2eb3d-5a17-4f68-b946-dab72a6987d9",
+              "purpose": "retry",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": "6d159abb-80f5-4a7b-b058-93aff8a9082e",
+              "status": "completed",
+              "known_charge_usd": "0.000076",
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "1516055d-fde4-4393-8b5e-0d8b00ab19c1",
+            "request_id": "ca55a33e16c94428aed5ca31510e2239",
+            "trace_id": "919fc5590b784763b9b1be0dd8add1a9",
+            "status": "partial",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 2,
+              "potentially_dispatched": 2,
+              "completed": 1,
+              "failed": 1,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": "USD",
+            "known_subtotal": "0.000076",
+            "total": null,
+            "generation_subtotal": "0.000076",
+            "verification_subtotal": null,
+            "by_purpose": {
+              "retry": "0.000076"
+            },
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "returned_model_unobserved",
+              "unknown_model_price",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [
+            {
+              "attempt": "6d159abb-80f5-4a7b-b058-93aff8a9082e",
+              "failure": {
+                "kind": "timeout",
+                "dispatch": "possible_dispatch",
+                "retry_after": null
+              },
+              "remaining_seconds": 1.7030000000086147,
+              "reason": "retry_authorized",
+              "delay_seconds": 0.02
+            }
+          ],
+          "health": {
+            "key": [
+              "openai",
+              "gpt-4o-mini"
+            ],
+            "configured": true,
+            "adapter_available": true,
+            "credential_configured": true,
+            "circuit": "closed",
+            "status": "healthy",
+            "successes": 1,
+            "failures": 1,
+            "last_success": "2026-12-08T06:13:44.610501+00:00",
+            "last_failure": "2026-12-08T06:13:44.531083+00:00",
+            "last_failure_kind": "timeout",
+            "latest": {
+              "attempt_id": "d9e2eb3d-5a17-4f68-b946-dab72a6987d9",
+              "kind": "success",
+              "at": "2026-12-08T06:13:44.610501+00:00",
+              "tick": 82571.921,
+              "origin": "synthetic_fixture",
+              "reported_model": "gpt-4o-mini",
+              "latency_ms": 14.999999999417923
+            },
+            "age_seconds": 0.09399999999732245,
+            "window_seconds": 60.0,
+            "backend": "local",
+            "scope": "deployment"
+          },
+          "timing_ms": {
+            "app_total": 404.6746000094572,
+            "through_body": 404.3429000012111
+          }
+        },
+        {
+          "case": "retry-after-exhaustion",
+          "http": 429,
+          "error": "PROVIDER_RATE_LIMIT_EXCEEDED",
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": false,
+          "provider_invocations": 1,
+          "attempts": [
+            {
+              "id": "77e65a78-dc10-4def-8b2c-294737ee5879",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "provider_failure",
+              "known_charge_usd": null,
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "e0ded3c0-3375-4344-901c-fcfd2618a89b",
+            "request_id": "3faee110e0884b618d21d2259dab7879",
+            "trace_id": "c248b802e9394c7897969eb34e0e74cb",
+            "status": "unknown",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 1,
+              "potentially_dispatched": 1,
+              "completed": 0,
+              "failed": 1,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": null,
+            "known_subtotal": null,
+            "total": null,
+            "generation_subtotal": null,
+            "verification_subtotal": null,
+            "by_purpose": {},
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "returned_model_unobserved",
+              "unknown_model_price",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [
+            {
+              "attempt": "77e65a78-dc10-4def-8b2c-294737ee5879",
+              "failure": {
+                "kind": "rate_limited",
+                "dispatch": "upstream_rejected",
+                "retry_after": 10.0
+              },
+              "remaining_seconds": 1.9220000000059372,
+              "reason": "delay_exceeds_allowance",
+              "delay_seconds": null
+            }
+          ],
+          "health": {
+            "key": [
+              "openai",
+              "gpt-4o-mini"
+            ],
+            "configured": true,
+            "adapter_available": true,
+            "credential_configured": true,
+            "circuit": "closed",
+            "status": "rate_limited",
+            "successes": 0,
+            "failures": 0,
+            "last_success": null,
+            "last_failure": "2026-12-08T06:13:44.763160+00:00",
+            "last_failure_kind": "rate_limited",
+            "latest": {
+              "attempt_id": "77e65a78-dc10-4def-8b2c-294737ee5879",
+              "kind": "rate_limited",
+              "at": "2026-12-08T06:13:44.763160+00:00",
+              "tick": 82572.062,
+              "origin": "synthetic_fixture",
+              "reported_model": null,
+              "latency_ms": 0.0
+            },
+            "age_seconds": 0.09399999999732245,
+            "window_seconds": 60.0,
+            "backend": "local",
+            "scope": "deployment"
+          },
+          "timing_ms": {
+            "app_total": 103.2273000018904,
+            "through_body": 102.90850000455976
+          }
+        },
+        {
+          "case": "with-missing-usage",
+          "http": 200,
+          "error": null,
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": true,
+          "provider_invocations": 1,
+          "attempts": [
+            {
+              "id": "cde15ea4-1ca8-4f7a-aea7-10069dee0772",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "completed",
+              "known_charge_usd": null,
+              "timeout_boundary": null
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "2c46f07d-514b-4965-a46e-76c555384ed8",
+            "request_id": "15b8cbd4a3e9440ab5d85fc90eea2680",
+            "trace_id": "826b9e97684d41a88dc0ddaa6b7723b4",
+            "status": "unknown",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 1,
+              "potentially_dispatched": 1,
+              "completed": 1,
+              "failed": 0,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": null,
+            "known_subtotal": null,
+            "total": null,
+            "generation_subtotal": null,
+            "verification_subtotal": null,
+            "by_purpose": {},
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [],
+          "health": {
+            "key": [
+              "openai",
+              "gpt-4o-mini"
+            ],
+            "configured": true,
+            "adapter_available": true,
+            "credential_configured": true,
+            "circuit": "closed",
+            "status": "healthy",
+            "successes": 1,
+            "failures": 0,
+            "last_success": "2026-12-08T06:13:44.907052+00:00",
+            "last_failure": null,
+            "last_failure_kind": null,
+            "latest": {
+              "attempt_id": "cde15ea4-1ca8-4f7a-aea7-10069dee0772",
+              "kind": "success",
+              "at": "2026-12-08T06:13:44.907052+00:00",
+              "tick": 82572.218,
+              "origin": "synthetic_fixture",
+              "reported_model": "gpt-4o-mini",
+              "latency_ms": 14.999999999417923
+            },
+            "age_seconds": 0.07800000000861473,
+            "window_seconds": 60.0,
+            "backend": "local",
+            "scope": "deployment"
+          },
+          "timing_ms": {
+            "app_total": 118.7565000000177,
+            "through_body": 118.47610000404529
+          }
+        },
+        {
+          "case": "stream-before-content",
+          "http": 200,
+          "error": "EXECUTION_DEADLINE_EXCEEDED",
+          "cancelled": false,
+          "deltas": 0,
+          "output_observed": false,
+          "provider_invocations": 1,
+          "attempts": [
+            {
+              "id": "4a6e7883-d9cf-4142-a165-763eeb35d539",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "timeout",
+              "known_charge_usd": null,
+              "timeout_boundary": "stream_first"
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "e9634655-8f55-47dc-b4d5-18bdd0466b9d",
+            "request_id": "23fe107328eb49a1846999d98ea992a0",
+            "trace_id": "498ac895d05042888812b95d0e9e787f",
+            "status": "unknown",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 1,
+              "potentially_dispatched": 1,
+              "completed": 0,
+              "failed": 1,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": null,
+            "known_subtotal": null,
+            "total": null,
+            "generation_subtotal": null,
+            "verification_subtotal": null,
+            "by_purpose": {},
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "returned_model_unobserved",
+              "unknown_model_price",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [],
+          "health": {
+            "key": [
+              "openai",
+              "gpt-4o-mini"
+            ],
+            "configured": true,
+            "adapter_available": true,
+            "credential_configured": true,
+            "circuit": "closed",
+            "status": "unavailable",
+            "successes": 0,
+            "failures": 1,
+            "last_success": null,
+            "last_failure": "2026-12-08T06:13:45.125469+00:00",
+            "last_failure_kind": "timeout",
+            "latest": {
+              "attempt_id": "4a6e7883-d9cf-4142-a165-763eeb35d539",
+              "kind": "timeout",
+              "at": "2026-12-08T06:13:45.125469+00:00",
+              "tick": 82572.437,
+              "origin": "synthetic_fixture",
+              "reported_model": null,
+              "latency_ms": 94.00000001187436
+            },
+            "age_seconds": 0.09399999999732245,
+            "window_seconds": 60.0,
+            "backend": "local",
+            "scope": "deployment"
+          },
+          "timing_ms": {
+            "app_total": 211.04860000195913,
+            "through_body": 209.99220000521746
+          }
+        },
+        {
+          "case": "stream-after-content",
+          "http": 200,
+          "error": "EXECUTION_DEADLINE_EXCEEDED",
+          "cancelled": false,
+          "deltas": 1,
+          "output_observed": false,
+          "provider_invocations": 1,
+          "attempts": [
+            {
+              "id": "719ef9f2-e76c-4023-bfc5-eba8bd8a1d37",
+              "purpose": "original",
+              "provider": "openai",
+              "model": "gpt-4o-mini",
+              "predecessor": null,
+              "status": "timeout",
+              "known_charge_usd": null,
+              "timeout_boundary": "stream_idle"
+            }
+          ],
+          "audit_reasons": {},
+          "financial": {
+            "accounting_id": "75317ca6-96ea-443b-be78-b487ca3d6528",
+            "request_id": "d492d763f7f3415db2c9c0174df7afeb",
+            "trace_id": "8ecfaf9e3abf432e911204f29bceb879",
+            "status": "unknown",
+            "scope": "request_api_token_charges",
+            "verification": "not_required",
+            "counts": {
+              "recorded": 1,
+              "potentially_dispatched": 1,
+              "completed": 0,
+              "failed": 1,
+              "unpriced": 1,
+              "pending": 0
+            },
+            "currency": null,
+            "known_subtotal": null,
+            "total": null,
+            "generation_subtotal": null,
+            "verification_subtotal": null,
+            "by_purpose": {},
+            "separate_charges": [],
+            "reasons": [
+              "cache_allocation_missing",
+              "input_missing",
+              "output_missing",
+              "unpriced_attempts",
+              "usage_missing"
+            ],
+            "reconciled_attempts": 0,
+            "billing_observations": 0
+          },
+          "retry": [],
+          "health": {
+            "key": [
+              "openai",
+              "gpt-4o-mini"
+            ],
+            "configured": true,
+            "adapter_available": true,
+            "credential_configured": true,
+            "circuit": "closed",
+            "status": "unavailable",
+            "successes": 0,
+            "failures": 1,
+            "last_success": null,
+            "last_failure": "2026-12-08T06:13:45.363109+00:00",
+            "last_failure_kind": "timeout",
+            "latest": {
+              "attempt_id": "719ef9f2-e76c-4023-bfc5-eba8bd8a1d37",
+              "kind": "timeout",
+              "at": "2026-12-08T06:13:45.363109+00:00",
+              "tick": 82572.671,
+              "origin": "synthetic_fixture",
+              "reported_model": "gpt-4o-mini",
+              "latency_ms": 93.00000000803266
+            },
+            "age_seconds": 0.09399999999732245,
+            "window_seconds": 60.0,
+            "backend": "local",
+            "scope": "deployment"
+          },
+          "timing_ms": {
+            "app_total": 198.28070000221487,
+            "through_body": 197.28439999744296
+          }
+        }
+      ]
+    }
+  },
+  "controls": {
+    "circuit_opening": {
+      "case": "server",
+      "http": 503,
+      "error": "PROVIDER_CIRCUIT_OPEN",
+      "cancelled": false,
+      "deltas": 0,
+      "output_observed": false,
+      "provider_invocations": 1,
+      "attempts": [
+        {
+          "id": "49bb467f-0a6b-440f-b7b2-89774c31ba87",
+          "purpose": "original",
+          "provider": "openai",
+          "model": "gpt-4o-mini",
+          "predecessor": null,
+          "status": "provider_failure",
+          "known_charge_usd": null,
+          "timeout_boundary": null
+        }
+      ],
+      "audit_reasons": {},
+      "financial": {
+        "accounting_id": "71dfec8f-22ba-4793-903c-72767f9295e4",
+        "request_id": "7f4d24f1a14248589f303ae0b47ef134",
+        "trace_id": "f9c6de2919e5447289952547a25340d7",
+        "status": "unknown",
+        "scope": "request_api_token_charges",
+        "verification": "not_required",
+        "counts": {
+          "recorded": 1,
+          "potentially_dispatched": 1,
+          "completed": 0,
+          "failed": 1,
+          "unpriced": 1,
+          "pending": 0
+        },
+        "currency": null,
+        "known_subtotal": null,
+        "total": null,
+        "generation_subtotal": null,
+        "verification_subtotal": null,
+        "by_purpose": {},
+        "separate_charges": [],
+        "reasons": [
+          "cache_allocation_missing",
+          "input_missing",
+          "output_missing",
+          "returned_model_unobserved",
+          "unknown_model_price",
+          "unpriced_attempts",
+          "usage_missing"
+        ],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "retry": [
+        {
+          "attempt": "49bb467f-0a6b-440f-b7b2-89774c31ba87",
+          "failure": {
+            "kind": "unavailable",
+            "dispatch": "possible_dispatch",
+            "retry_after": 0.0
+          },
+          "remaining_seconds": 1.9165974000061397,
+          "reason": "retry_authorized",
+          "delay_seconds": 0.02
+        }
+      ],
+      "health": {
+        "key": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "configured": true,
+        "adapter_available": true,
+        "credential_configured": true,
+        "circuit": "open",
+        "status": "unavailable",
+        "successes": 0,
+        "failures": 1,
+        "last_success": null,
+        "last_failure": "2026-12-08T06:13:45.514786+00:00",
+        "last_failure_kind": "unavailable",
+        "latest": {
+          "attempt_id": "49bb467f-0a6b-440f-b7b2-89774c31ba87",
+          "kind": "unavailable",
+          "at": "2026-12-08T06:13:45.514786+00:00",
+          "tick": 82572.8490202,
+          "origin": "synthetic_fixture",
+          "reported_model": null,
+          "latency_ms": 1.3971000007586554
+        },
+        "age_seconds": 0.15912910000770353,
+        "window_seconds": 60.0,
+        "backend": "local",
+        "scope": "deployment"
+      },
+      "timing_ms": {
+        "app_total": 172.67260000517126,
+        "through_body": 172.2334999940358
+      }
+    },
+    "open_rejection": {
+      "case": "server",
+      "http": 503,
+      "error": "PROVIDER_CIRCUIT_OPEN",
+      "cancelled": false,
+      "deltas": 0,
+      "output_observed": false,
+      "provider_invocations": 0,
+      "attempts": [],
+      "audit_reasons": {},
+      "financial": {
+        "accounting_id": "af0fe199-03f9-4c9e-93ae-d19718d3ed95",
+        "request_id": "b11b2fdcbda14f239e25b53f6f858495",
+        "trace_id": "d28b901b0f644853bdb2a591e0265a98",
+        "status": "no_dispatched_attempts",
+        "scope": "request_api_token_charges",
+        "verification": "not_required",
+        "counts": {
+          "recorded": 0,
+          "potentially_dispatched": 0,
+          "completed": 0,
+          "failed": 0,
+          "unpriced": 0,
+          "pending": 0
+        },
+        "currency": null,
+        "known_subtotal": null,
+        "total": null,
+        "generation_subtotal": null,
+        "verification_subtotal": null,
+        "by_purpose": {},
+        "separate_charges": [],
+        "reasons": [],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "retry": [],
+      "health": {
+        "key": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "configured": true,
+        "adapter_available": true,
+        "credential_configured": true,
+        "circuit": "open",
+        "status": "unavailable",
+        "successes": 0,
+        "failures": 1,
+        "last_success": null,
+        "last_failure": "2026-12-08T06:13:45.514786+00:00",
+        "last_failure_kind": "unavailable",
+        "latest": {
+          "attempt_id": "49bb467f-0a6b-440f-b7b2-89774c31ba87",
+          "kind": "unavailable",
+          "at": "2026-12-08T06:13:45.514786+00:00",
+          "tick": 82572.8490202,
+          "origin": "synthetic_fixture",
+          "reported_model": null,
+          "latency_ms": 1.3971000007586554
+        },
+        "age_seconds": 0.21809350000694394,
+        "window_seconds": 60.0,
+        "backend": "local",
+        "scope": "deployment"
+      },
+      "timing_ms": {
+        "app_total": 42.16830000223126,
+        "through_body": 41.96790000423789
+      }
+    },
+    "failed_trial": {
+      "case": "server",
+      "http": 503,
+      "error": "PROVIDER_UNAVAILABLE",
+      "cancelled": false,
+      "deltas": 0,
+      "output_observed": false,
+      "provider_invocations": 1,
+      "attempts": [
+        {
+          "id": "c1f18b0a-62ff-4e78-8fd2-674a8830b177",
+          "purpose": "original",
+          "provider": "openai",
+          "model": "gpt-4o-mini",
+          "predecessor": null,
+          "status": "provider_failure",
+          "known_charge_usd": null,
+          "timeout_boundary": null
+        }
+      ],
+      "audit_reasons": {},
+      "financial": {
+        "accounting_id": "b660a895-3d82-48db-b3ac-ea566376a129",
+        "request_id": "47b635a6f3a445db98e1222df316636a",
+        "trace_id": "39734e54769344358b825d567e5381fb",
+        "status": "unknown",
+        "scope": "request_api_token_charges",
+        "verification": "not_required",
+        "counts": {
+          "recorded": 1,
+          "potentially_dispatched": 1,
+          "completed": 0,
+          "failed": 1,
+          "unpriced": 1,
+          "pending": 0
+        },
+        "currency": null,
+        "known_subtotal": null,
+        "total": null,
+        "generation_subtotal": null,
+        "verification_subtotal": null,
+        "by_purpose": {},
+        "separate_charges": [],
+        "reasons": [
+          "cache_allocation_missing",
+          "input_missing",
+          "output_missing",
+          "returned_model_unobserved",
+          "unknown_model_price",
+          "unpriced_attempts",
+          "usage_missing"
+        ],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "retry": [
+        {
+          "attempt": "c1f18b0a-62ff-4e78-8fd2-674a8830b177",
+          "failure": {
+            "kind": "unavailable",
+            "dispatch": "possible_dispatch",
+            "retry_after": 0.0
+          },
+          "remaining_seconds": 1.9118856999994023,
+          "reason": "half_open_trial",
+          "delay_seconds": null
+        }
+      ],
+      "health": {
+        "key": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "configured": true,
+        "adapter_available": true,
+        "credential_configured": true,
+        "circuit": "open",
+        "status": "unavailable",
+        "successes": 0,
+        "failures": 2,
+        "last_success": null,
+        "last_failure": "2026-12-08T06:13:45.801048+00:00",
+        "last_failure_kind": "unavailable",
+        "latest": {
+          "attempt_id": "c1f18b0a-62ff-4e78-8fd2-674a8830b177",
+          "kind": "unavailable",
+          "at": "2026-12-08T06:13:45.801048+00:00",
+          "tick": 82577.1361069,
+          "origin": "synthetic_fixture",
+          "reported_model": null,
+          "latency_ms": 2.0447999995667487
+        },
+        "age_seconds": 0.08366319999913685,
+        "window_seconds": 60.0,
+        "backend": "local",
+        "scope": "deployment"
+      },
+      "timing_ms": {
+        "app_total": 127.43019999470562,
+        "through_body": 127.10009999864269
+      }
+    },
+    "concurrent_trial_blocked": {
+      "case": "successful-trial",
+      "http": 503,
+      "error": "PROVIDER_CIRCUIT_OPEN",
+      "cancelled": false,
+      "deltas": 0,
+      "output_observed": false,
+      "provider_invocations": 0,
+      "attempts": [],
+      "audit_reasons": {},
+      "financial": {
+        "accounting_id": "f5471148-91f1-4a60-88b1-fb3cce1d99fb",
+        "request_id": "dbc9a772040a4544b464c017d2e34d4b",
+        "trace_id": "aaa1cbcd1ff3489886768d766c7e74c7",
+        "status": "no_dispatched_attempts",
+        "scope": "request_api_token_charges",
+        "verification": "not_required",
+        "counts": {
+          "recorded": 0,
+          "potentially_dispatched": 0,
+          "completed": 0,
+          "failed": 0,
+          "unpriced": 0,
+          "pending": 0
+        },
+        "currency": null,
+        "known_subtotal": null,
+        "total": null,
+        "generation_subtotal": null,
+        "verification_subtotal": null,
+        "by_purpose": {},
+        "separate_charges": [],
+        "reasons": [],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "retry": [],
+      "health": {
+        "key": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "configured": true,
+        "adapter_available": true,
+        "credential_configured": true,
+        "circuit": "half_open",
+        "status": "unavailable",
+        "successes": 0,
+        "failures": 2,
+        "last_success": null,
+        "last_failure": "2026-12-08T06:13:45.801048+00:00",
+        "last_failure_kind": "unavailable",
+        "latest": {
+          "attempt_id": "c1f18b0a-62ff-4e78-8fd2-674a8830b177",
+          "kind": "unavailable",
+          "at": "2026-12-08T06:13:45.801048+00:00",
+          "tick": 82577.1361069,
+          "origin": "synthetic_fixture",
+          "reported_model": null,
+          "latency_ms": 2.0447999995667487
+        },
+        "age_seconds": 4.198002000004635,
+        "window_seconds": 60.0,
+        "backend": "local",
+        "scope": "deployment"
+      },
+      "timing_ms": {
+        "app_total": 39.0962999954354,
+        "through_body": 38.817499997094274
+      }
+    },
+    "successful_trial": {
+      "case": "successful-trial",
+      "http": 200,
+      "error": null,
+      "cancelled": false,
+      "deltas": 0,
+      "output_observed": true,
+      "provider_invocations": 1,
+      "attempts": [
+        {
+          "id": "ea1faa7b-94ae-41b2-920e-489107f840d0",
+          "purpose": "original",
+          "provider": "openai",
+          "model": "gpt-4o-mini",
+          "predecessor": null,
+          "status": "completed",
+          "known_charge_usd": "0.000076",
+          "timeout_boundary": null
+        }
+      ],
+      "audit_reasons": {},
+      "financial": {
+        "accounting_id": "0fd37667-b9ba-4c06-998e-e14585d46bac",
+        "request_id": "41337b5be9d74cfeaeca6dfa6089602c",
+        "trace_id": "fc03130a332c46c1877e007d4b5ba22b",
+        "status": "complete",
+        "scope": "request_api_token_charges",
+        "verification": "not_required",
+        "counts": {
+          "recorded": 1,
+          "potentially_dispatched": 1,
+          "completed": 1,
+          "failed": 0,
+          "unpriced": 0,
+          "pending": 0
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000076",
+        "total": "0.000076",
+        "generation_subtotal": "0.000076",
+        "verification_subtotal": null,
+        "by_purpose": {
+          "original": "0.000076"
+        },
+        "separate_charges": [],
+        "reasons": [],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "retry": [],
+      "health": {
+        "key": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "configured": true,
+        "adapter_available": true,
+        "credential_configured": true,
+        "circuit": "closed",
+        "status": "healthy",
+        "successes": 1,
+        "failures": 2,
+        "last_success": "2026-12-08T06:13:46.009679+00:00",
+        "last_failure": "2026-12-08T06:13:45.801048+00:00",
+        "last_failure_kind": "unavailable",
+        "latest": {
+          "attempt_id": "ea1faa7b-94ae-41b2-920e-489107f840d0",
+          "kind": "success",
+          "at": "2026-12-08T06:13:46.009679+00:00",
+          "tick": 82581.3442222,
+          "origin": "synthetic_fixture",
+          "reported_model": "gpt-4o-mini",
+          "latency_ms": 75.03369999176357
+        },
+        "age_seconds": 0.0885781999968458,
+        "window_seconds": 60.0,
+        "backend": "local",
+        "scope": "deployment"
+      },
+      "timing_ms": {
+        "app_total": 169.90140000416432,
+        "through_body": 169.59630000928883
+      }
+    },
+    "cancel_backoff": {
+      "case": "cancel-backoff",
+      "http": null,
+      "error": null,
+      "cancelled": true,
+      "deltas": 0,
+      "output_observed": false,
+      "provider_invocations": 1,
+      "attempts": [
+        {
+          "id": "97e50358-8841-4f51-915c-112926dbdc50",
+          "purpose": "original",
+          "provider": "openai",
+          "model": "gpt-4o-mini",
+          "predecessor": null,
+          "status": "provider_failure",
+          "known_charge_usd": null,
+          "timeout_boundary": null
+        }
+      ],
+      "audit_reasons": {},
+      "financial": {
+        "accounting_id": "03441a13-6e54-46b5-b13b-c85f3ce7347c",
+        "request_id": "6679cd8278c54bba8daee5a5abe0b574",
+        "trace_id": "608bd86308374cb9ab5e46a0178f7ced",
+        "status": "unknown",
+        "scope": "request_api_token_charges",
+        "verification": "not_required",
+        "counts": {
+          "recorded": 1,
+          "potentially_dispatched": 1,
+          "completed": 0,
+          "failed": 1,
+          "unpriced": 1,
+          "pending": 0
+        },
+        "currency": null,
+        "known_subtotal": null,
+        "total": null,
+        "generation_subtotal": null,
+        "verification_subtotal": null,
+        "by_purpose": {},
+        "separate_charges": [],
+        "reasons": [
+          "cache_allocation_missing",
+          "input_missing",
+          "output_missing",
+          "returned_model_unobserved",
+          "unknown_model_price",
+          "unpriced_attempts",
+          "usage_missing"
+        ],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "retry": [
+        {
+          "attempt": "97e50358-8841-4f51-915c-112926dbdc50",
+          "failure": {
+            "kind": "rate_limited",
+            "dispatch": "upstream_rejected",
+            "retry_after": 0.0
+          },
+          "remaining_seconds": 1.9220000000059372,
+          "reason": "retry_authorized",
+          "delay_seconds": 0.15
+        }
+      ],
+      "health": {
+        "key": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "configured": true,
+        "adapter_available": true,
+        "credential_configured": true,
+        "circuit": "closed",
+        "status": "rate_limited",
+        "successes": 0,
+        "failures": 0,
+        "last_success": null,
+        "last_failure": "2026-12-08T06:13:46.156852+00:00",
+        "last_failure_kind": "rate_limited",
+        "latest": {
+          "attempt_id": "97e50358-8841-4f51-915c-112926dbdc50",
+          "kind": "rate_limited",
+          "at": "2026-12-08T06:13:46.156852+00:00",
+          "tick": 82573.468,
+          "origin": "synthetic_fixture",
+          "reported_model": null,
+          "latency_ms": 0.0
+        },
+        "age_seconds": 0.07800000000861473,
+        "window_seconds": 60.0,
+        "backend": "local",
+        "scope": "deployment"
+      },
+      "timing_ms": {
+        "app_total": 107.60600000503473,
+        "through_body": null
+      }
+    },
+    "health_store_failure": {
+      "case": "success",
+      "http": 200,
+      "error": null,
+      "cancelled": false,
+      "deltas": 0,
+      "output_observed": true,
+      "provider_invocations": 1,
+      "attempts": [
+        {
+          "id": "18f9d133-a28b-49b3-8c25-cadd2fb2656a",
+          "purpose": "original",
+          "provider": "openai",
+          "model": "gpt-4o-mini",
+          "predecessor": null,
+          "status": "completed",
+          "known_charge_usd": "0.000076",
+          "timeout_boundary": null
+        }
+      ],
+      "audit_reasons": {},
+      "financial": {
+        "accounting_id": "10903493-449c-4522-b1cb-62034b591f87",
+        "request_id": "a89040e04be84850b651423b9575a1bf",
+        "trace_id": "5d9b9c9a58dd43a68bc9cdefb15a487a",
+        "status": "complete",
+        "scope": "request_api_token_charges",
+        "verification": "not_required",
+        "counts": {
+          "recorded": 1,
+          "potentially_dispatched": 1,
+          "completed": 1,
+          "failed": 0,
+          "unpriced": 0,
+          "pending": 0
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000076",
+        "total": "0.000076",
+        "generation_subtotal": "0.000076",
+        "verification_subtotal": null,
+        "by_purpose": {
+          "original": "0.000076"
+        },
+        "separate_charges": [],
+        "reasons": [],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "retry": [],
+      "health": {
+        "key": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "configured": true,
+        "adapter_available": true,
+        "credential_configured": true,
+        "circuit": "closed",
+        "status": "unknown",
+        "successes": 0,
+        "failures": 0,
+        "last_success": null,
+        "last_failure": null,
+        "last_failure_kind": null,
+        "latest": null,
+        "age_seconds": null,
+        "window_seconds": 60.0,
+        "backend": "local",
+        "scope": "deployment"
+      },
+      "timing_ms": {
+        "app_total": 135.5275999958394,
+        "through_body": 135.23200000054203
+      }
+    },
+    "background_expiry": {
+      "case": "success",
+      "http": 200,
+      "error": null,
+      "cancelled": false,
+      "deltas": 0,
+      "output_observed": true,
+      "provider_invocations": 1,
+      "attempts": [
+        {
+          "id": "cffbff1b-1d07-4fc9-bd23-7fbf4544a9e6",
+          "purpose": "original",
+          "provider": "openai",
+          "model": "gpt-4o-mini",
+          "predecessor": null,
+          "status": "completed",
+          "known_charge_usd": "0.000076",
+          "timeout_boundary": null
+        },
+        {
+          "id": "cb9c8c9e-2f7b-469d-ba86-7e580b18f23c",
+          "purpose": "reference",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5",
+          "predecessor": "cffbff1b-1d07-4fc9-bd23-7fbf4544a9e6",
+          "status": "not_dispatched",
+          "known_charge_usd": null,
+          "timeout_boundary": "verification"
+        }
+      ],
+      "audit_reasons": {},
+      "financial": {
+        "accounting_id": "442e28b7-efaa-4e2c-bd3c-6283239ac17c",
+        "request_id": "7457490c371145d38345cf96c6fb5bdb",
+        "trace_id": "f7147b5a94f6490fb60ccaba2950f271",
+        "status": "complete",
+        "scope": "request_api_token_charges",
+        "verification": "failed",
+        "counts": {
+          "recorded": 2,
+          "potentially_dispatched": 1,
+          "completed": 1,
+          "failed": 0,
+          "unpriced": 0,
+          "pending": 0
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000076",
+        "total": "0.000076",
+        "generation_subtotal": "0.000076",
+        "verification_subtotal": null,
+        "by_purpose": {
+          "original": "0.000076"
+        },
+        "separate_charges": [],
+        "reasons": [],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "retry": [],
+      "health": {
+        "key": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "configured": true,
+        "adapter_available": true,
+        "credential_configured": true,
+        "circuit": "closed",
+        "status": "healthy",
+        "successes": 1,
+        "failures": 0,
+        "last_success": "2026-12-08T06:13:46.514950+00:00",
+        "last_failure": null,
+        "last_failure_kind": null,
+        "latest": {
+          "attempt_id": "cffbff1b-1d07-4fc9-bd23-7fbf4544a9e6",
+          "kind": "success",
+          "at": "2026-12-08T06:13:46.514950+00:00",
+          "tick": 82573.828,
+          "origin": "synthetic_fixture",
+          "reported_model": "gpt-4o-mini",
+          "latency_ms": 15.999999988707714
+        },
+        "age_seconds": 0.4370000000053551,
+        "window_seconds": 60.0,
+        "backend": "local",
+        "scope": "deployment"
+      },
+      "timing_ms": {
+        "app_total": 478.9316999958828,
+        "through_body": 176.04419999406673
+      }
+    },
+    "recovery_expiry": {
+      "case": "success",
+      "http": 504,
+      "error": "EXECUTION_DEADLINE_EXCEEDED",
+      "cancelled": false,
+      "deltas": 0,
+      "output_observed": false,
+      "provider_invocations": 1,
+      "attempts": [
+        {
+          "id": "ade832af-5d4e-4c21-9e28-4421c9790c8b",
+          "purpose": "original",
+          "provider": "openai",
+          "model": "gpt-4o-mini",
+          "predecessor": null,
+          "status": "completed",
+          "known_charge_usd": "0.000094",
+          "timeout_boundary": null
+        }
+      ],
+      "audit_reasons": {},
+      "financial": {
+        "accounting_id": "0ea7f511-e05e-44eb-96d6-04652a50b781",
+        "request_id": "d8168537d71a4946b1d4c0271fa75565",
+        "trace_id": "fc2ac37814a4445893dc404c90ade4cf",
+        "status": "complete",
+        "scope": "request_api_token_charges",
+        "verification": "failed",
+        "counts": {
+          "recorded": 1,
+          "potentially_dispatched": 1,
+          "completed": 1,
+          "failed": 0,
+          "unpriced": 0,
+          "pending": 0
+        },
+        "currency": "USD",
+        "known_subtotal": "0.000094",
+        "total": "0.000094",
+        "generation_subtotal": "0.000094",
+        "verification_subtotal": null,
+        "by_purpose": {
+          "original": "0.000094"
+        },
+        "separate_charges": [],
+        "reasons": [],
+        "reconciled_attempts": 0,
+        "billing_observations": 0
+      },
+      "retry": [],
+      "health": {
+        "key": [
+          "openai",
+          "gpt-4o-mini"
+        ],
+        "configured": true,
+        "adapter_available": true,
+        "credential_configured": true,
+        "circuit": "closed",
+        "status": "healthy",
+        "successes": 1,
+        "failures": 0,
+        "last_success": "2026-12-08T06:13:47.683380+00:00",
+        "last_failure": null,
+        "last_failure_kind": null,
+        "latest": {
+          "attempt_id": "ade832af-5d4e-4c21-9e28-4421c9790c8b",
+          "kind": "success",
+          "at": "2026-12-08T06:13:47.683380+00:00",
+          "tick": 82574.984,
+          "origin": "synthetic_fixture",
+          "reported_model": "gpt-4o-mini",
+          "latency_ms": 16.00000000325963
+        },
+        "age_seconds": 0.125,
+        "window_seconds": 60.0,
+        "backend": "local",
+        "scope": "deployment"
+      },
+      "timing_ms": {
+        "app_total": 284.68889999203384,
+        "through_body": 284.34279999055434
+      }
+    }
+  },
+  "local_overhead_ms": {
+    "deadline": {
+      "count": 80,
+      "mean": 0.007574998744530603,
+      "p50": 0.007099995855242014,
+      "p95": 0.008899995009414852,
+      "min": 0.00650000583846122,
+      "max": 0.02849999873433262
+    },
+    "retry_eligibility": {
+      "count": 80,
+      "mean": 0.011865001033584122,
+      "p50": 0.010899995686486363,
+      "p95": 0.012899996363557875,
+      "min": 0.010399991879239678,
+      "max": 0.046900007873773575
+    },
+    "circuit_admission": {
+      "count": 80,
+      "mean": 0.006482499884441495,
+      "p50": 0.006300004315562546,
+      "p95": 0.007099995855242014,
+      "min": 0.005599998985417187,
+      "max": 0.013900003978051245
+    },
+    "circuit_update": {
+      "count": 80,
+      "mean": 0.004350000381236896,
+      "p50": 0.0042000028770416975,
+      "p95": 0.004899993655271828,
+      "min": 0.0037999998312443495,
+      "max": 0.01410000550094992
+    },
+    "health_update": {
+      "count": 80,
+      "mean": 0.05247000044619199,
+      "p50": 0.057399993238504976,
+      "p95": 0.08339999476447701,
+      "min": 0.017700003809295595,
+      "max": 0.15970000822562724
+    }
+  }
+}

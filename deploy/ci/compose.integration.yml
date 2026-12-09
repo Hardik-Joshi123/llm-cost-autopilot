@@ -1,0 +1,34 @@
+# Hosted disposable fixture only. No test source or credential enters the production images.
+x-fixture: &fixture
+  environment:
+    B27_DISPOSABLE_FIXTURE: "1"
+    AUTOPILOT_TELEMETRY_SAMPLE_RATIO: "1"
+    ROUTING_CONFIG_PATH: /ci/config/routing.yaml
+    PRICING_CONFIG_PATH: /ci/config/pricing.json
+  secrets: [openai_api_key]
+  volumes:
+    - ./scripts/ci/live_fixture.py:/ci/live_fixture.py:ro
+    - ${AUTOPILOT_POLICY_DIR:?Set disposable policy directory}:/ci/config:ro
+
+services:
+  api:
+    <<: *fixture
+    command: [python, /ci/live_fixture.py, api]
+  worker:
+    <<: *fixture
+    command: [python, /ci/live_fixture.py, worker]
+  postgres-restore:
+    extends: {file: docker-compose.prod.yml, service: postgres}
+    profiles: [restore]
+    volumes: [postgres_restore_data:/var/lib/postgresql/data]
+
+networks:
+  provider_egress:
+    internal: true
+
+volumes:
+  postgres_restore_data: {}
+
+secrets:
+  openai_api_key:
+    file: "${AUTOPILOT_SECRET_DIR:?Set disposable secret directory}/openai_api_key"

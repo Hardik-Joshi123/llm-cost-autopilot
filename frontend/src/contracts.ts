@@ -1,0 +1,70 @@
+export type WindowPreset = '24h' | '7d' | '30d';
+export type Money = string | null;
+export type Session = {
+  organization: string; principal: string; project: string | null; bound_project: string | null;
+  permissions: string[]; replay_enabled: boolean;
+};
+export type Project = { id: string; name: string };
+export type Finance = {
+  known_usd: Money; complete_usd: Money; protected_usd: Money;
+  known_cost_attempts: number; incomplete_attempts: number; corrected_attempts: number;
+  by_provider: Record<string, string>; by_reported_model: Record<string, string>; by_purpose: Record<string, string>;
+};
+export type Cost = Finance & {
+  requests: number; attempts: number; start: string; end: string;
+  series: (Finance & { at: string })[];
+  models: (Finance & { provider: string; requested: string; reported: string | null; attempts: number })[];
+  purposes: (Finance & { purpose: string; attempts: number })[];
+};
+export type RequestRow = {
+  id: string; created_at: string; attempts: number; closed: boolean; verification: string;
+  delivery: string | null; financial_denial: string | null; task?: string | null;
+};
+export type RequestDetail = {
+  id: string; request_id: string; trace_id: string; created_at: string; verification: string;
+  decision_id?: string | null; settlement?: { status: string; total: Money; known_subtotal: Money };
+  answer: string | null; delivery: string | null; financial_denial: string | null; financial: Finance;
+  attempts: { id: string; sequence: number; purpose: string; provider: string; requested_model: string; status: string;
+    dispatched_at: string | null; finalized_at: string | null; reservation: string | null; predecessor: string | null;
+    evidence?: { native_usage: { input_tokens: number | null; output_tokens: number | null } | null;
+      outcome: string | null; error_code: string | null; latency_ms: number | null } | null;
+    attribution: { known_usd: Money; complete_usd: Money; reported_model: string | null; correction: string | null } | null;
+  }[];
+};
+export type Quality = { origin: string; requested: number; delivered: number; replacements: number;
+  feedback?: { source: string; metric: string; value: string; count: number }[]; feedback_permitted?: boolean;
+  groups: { method: string; metric: string; evaluator: string; rubric: string; reference: string | null;
+    provenance: string; population: string; scale: number[]; evaluated: number; correct: number; incorrect: number;
+    scores?: string[]; }[];
+};
+export type Budgets = { more: boolean; items: {
+  id: string; start: string; end: string; capacity: string; settled: string; reserved: string; exposed: string;
+  available: string; blocked: boolean; pending_warnings: number; more_decisions: boolean;
+  warnings: { id: string; metric: string; severity: string; threshold_bps: number; at: string }[];
+  decisions: { id: string; request: string | null; result: string; reason: string | null; at: string }[];
+}[] };
+export type Providers = { configured: string[]; evidence_permitted: boolean;
+  latency?: Record<string, { samples: number; median: number | null; p95: number | null }>; latency_bounded?: boolean;
+  registry?: Record<string, { native: string; revision: string | null; context_tokens: number | null; output_tokens: number | null }>;
+  evidence: { provider: string; status: string; count: number; latest_dispatch: string | null }[];
+};
+export type Catalog = { models: { id: string; provider: string; quality_tier: number;
+  capabilities?: string[];
+  model_capabilities: Record<string, string> }[] };
+export type Routing = { more: boolean; items: { dispatched_at: string | null; status: string;
+  adaptive: { version: string; experiment: string | null; source?: string; origin?: string; revision?: number;
+    static?: string; selected?: string; cutoff?: string; task?: string; complexity?: string;
+    adjustments?: { identity: { native_model: string }; support: string; cohort: string | null; conservative?: string | null;
+      eligible: number; measured: number; stale: number; baseline: string; adjustment: string; score: string }[] } | null;
+  decision: { id: string; at: string; mode: string; method: string; unavailable: string | null;
+    accounting_id: string; execution_target: { alias: string } | null; hypothetical: { alias: string } | null;
+    ranking: { policy: { id: string; version: string }; fingerprint: string; status: string;
+      reason_codes: string[]; candidates: { eligibility: { alias: string; state: string; hard_reasons?: { code: string }[];
+        identity?: { provider: string; native_model: string }; effective_capabilities?: string[]; readiness?: string };
+        status: string; rank: number | null; reasons: string[]; score?: string | null;
+        constraints?: { objective: string; limit: string; state: string }[];
+        objectives: { objective: string; value?: string | null; method?: string; evidence_status?: string; unavailable?: string;
+          unit?: string; weighted?: string | null }[];
+      }[] } | null;
+  };
+}[] };

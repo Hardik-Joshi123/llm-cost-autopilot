@@ -1,0 +1,11 @@
+* text=auto
+*.sh text eol=lf
+
+# Immutable fixture bytes are verified by the benchmark and artifact loaders.
+benchmarks/fixtures/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+benchmarks/reference/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+data/classifier/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+datasets/evaluation/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+*.png binary
+*.joblib binary

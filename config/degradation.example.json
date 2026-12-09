@@ -1,0 +1,5 @@
+{
+  "id": "example-conservative-degradation",
+  "classifier": "heuristic",
+  "prediction": "use_routing_policy"
+}

@@ -1,0 +1,214 @@
+{
+  "annotation_rubric": "annotation-rubric-v1",
+  "benchmark_sha256": "4aec40259ee2c138922d53311b254af7f65abdfb86ab9c45696bdea503751e48",
+  "dataset_sha256": "77c42171fd40ae26cc0b0111e8f0c2e4a80b93b27fba278e2e39d6cbcc405206",
+  "dataset_version": "b09-synthetic-v1",
+  "generation": "deterministic authored records",
+  "limitations": [
+    "Synthetic author labels with no independent human review.",
+    "Group metadata and bounded lexical audits cannot rule out all semantic overlap."
+  ],
+  "overlap_audit": {
+    "conflicts": 0,
+    "exact_duplicates": 0,
+    "protected_matches": 0,
+    "protected_requests": 16,
+    "within_group_near_pairs": 0
+  },
+  "partitions": {
+    "test": {
+      "ambiguous": 5,
+      "category": {
+        "classification": 5,
+        "code_analysis": 5,
+        "code_generation": 5,
+        "comparison": 5,
+        "creative_generation": 5,
+        "extraction": 5,
+        "mathematics": 5,
+        "planning_design": 5,
+        "question_answering": 5,
+        "reasoning": 5,
+        "rewriting": 5,
+        "summarization": 5,
+        "translation": 5,
+        "unknown": 5
+      },
+      "complexity": {
+        "high": 5,
+        "low": 32,
+        "medium": 28,
+        "unlabelable": 5
+      },
+      "examples": 70,
+      "form": {
+        "messages": 3,
+        "prompt": 67
+      },
+      "groups": 70,
+      "language": {
+        "en": 46,
+        "es": 8,
+        "hi": 5,
+        "hi-latn": 9,
+        "mixed": 2
+      },
+      "mixed": 0,
+      "tags": {
+        "context": 4,
+        "long_simple": 1,
+        "override": 1,
+        "quoted": 4,
+        "short_difficult": 2
+      }
+    },
+    "train": {
+      "ambiguous": 17,
+      "category": {
+        "classification": 15,
+        "code_analysis": 15,
+        "code_generation": 15,
+        "comparison": 15,
+        "creative_generation": 16,
+        "extraction": 15,
+        "mathematics": 15,
+        "planning_design": 15,
+        "question_answering": 15,
+        "reasoning": 15,
+        "rewriting": 16,
+        "summarization": 16,
+        "translation": 15,
+        "unknown": 16
+      },
+      "complexity": {
+        "high": 26,
+        "low": 83,
+        "medium": 89,
+        "unlabelable": 16
+      },
+      "examples": 214,
+      "form": {
+        "messages": 13,
+        "prompt": 201
+      },
+      "groups": 212,
+      "language": {
+        "en": 156,
+        "es": 12,
+        "hi": 18,
+        "hi-latn": 11,
+        "mixed": 17
+      },
+      "mixed": 5,
+      "tags": {
+        "alternative": 1,
+        "ambiguous": 3,
+        "context": 15,
+        "long_simple": 1,
+        "override": 2,
+        "quoted": 9,
+        "short_difficult": 7,
+        "synthesis": 5
+      }
+    },
+    "validation": {
+      "ambiguous": 7,
+      "category": {
+        "classification": 5,
+        "code_analysis": 5,
+        "code_generation": 5,
+        "comparison": 5,
+        "creative_generation": 5,
+        "extraction": 5,
+        "mathematics": 5,
+        "planning_design": 5,
+        "question_answering": 5,
+        "reasoning": 5,
+        "rewriting": 5,
+        "summarization": 5,
+        "translation": 5,
+        "unknown": 5
+      },
+      "complexity": {
+        "high": 5,
+        "low": 27,
+        "medium": 33,
+        "unlabelable": 5
+      },
+      "examples": 70,
+      "form": {
+        "messages": 8,
+        "prompt": 62
+      },
+      "groups": 70,
+      "language": {
+        "en": 49,
+        "es": 4,
+        "hi": 6,
+        "hi-latn": 8,
+        "mixed": 3
+      },
+      "mixed": 2,
+      "tags": {
+        "alternative": 2,
+        "ambiguous": 2,
+        "context": 8,
+        "quoted": 1,
+        "synthesis": 3
+      }
+    }
+  },
+  "provenance": "codex-synthetic-author-v1",
+  "rejected_examples": 0,
+  "source_sha256": "5361397763fb7b6c1ca98bca45d4bc7ef9f674e5d61c002ecf9df9b43977e02f",
+  "splits_sha256": "2ecaeea75d3eef4450704e2944f787301206c28df81c07a3128ec3a428e506c5",
+  "total": {
+    "ambiguous": 29,
+    "category": {
+      "classification": 25,
+      "code_analysis": 25,
+      "code_generation": 25,
+      "comparison": 25,
+      "creative_generation": 26,
+      "extraction": 25,
+      "mathematics": 25,
+      "planning_design": 25,
+      "question_answering": 25,
+      "reasoning": 25,
+      "rewriting": 26,
+      "summarization": 26,
+      "translation": 25,
+      "unknown": 26
+    },
+    "complexity": {
+      "high": 36,
+      "low": 142,
+      "medium": 150,
+      "unlabelable": 26
+    },
+    "examples": 354,
+    "form": {
+      "messages": 24,
+      "prompt": 330
+    },
+    "groups": 352,
+    "language": {
+      "en": 251,
+      "es": 24,
+      "hi": 29,
+      "hi-latn": 28,
+      "mixed": 22
+    },
+    "mixed": 7,
+    "tags": {
+      "alternative": 3,
+      "ambiguous": 5,
+      "context": 27,
+      "long_simple": 2,
+      "override": 3,
+      "quoted": 14,
+      "short_difficult": 9,
+      "synthesis": 8
+    }
+  }
+}

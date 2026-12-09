@@ -1,0 +1,35 @@
+{
+  "id": "example-post-delivery",
+  "version": "1",
+  "schema_version": "selective-verification-v1",
+  "timing": "post_delivery",
+  "population": "example-selected-tasks",
+  "required_categories": ["mathematics"],
+  "optional_categories": ["question_answering", "summarization"],
+  "reference_categories": ["question_answering"],
+  "allow_stream": true,
+  "max_operations": 2,
+  "unknown_cost": "required_only",
+  "judge": {
+    "model": "gpt-4o",
+    "reference_model": "gpt-4o",
+    "allow_cross_provider": false,
+    "independence": "distinct_model",
+    "rubric": {
+      "id": "example-relevance",
+      "version": "1",
+      "dimensions": [{"id":"relevance","definition":"Assess whether the response addresses the stated task."}]
+    }
+  },
+  "threshold": {
+    "id": "example-relevance-minimum",
+    "requirements": [{
+      "id": "relevance-minimum",
+      "method": {"id":"rubric-judge","version":"1"},
+      "rubric": {"id":"example-relevance","version":"1"},
+      "metric": {"id":"relevance","version":"1"},
+      "comparison": "minimum_score",
+      "limit": "4"
+    }]
+  }
+}

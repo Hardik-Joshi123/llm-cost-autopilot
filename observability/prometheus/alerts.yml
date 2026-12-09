@@ -1,0 +1,45 @@
+groups:
+  - name: autopilot-infrastructure
+    rules:
+      - alert: AutopilotGatewayScrapeUnavailable
+        expr: 'up{job="autopilot-gateway"} == 0'
+        for: 3m
+        labels: {severity: warning}
+        annotations:
+          summary: Gateway metrics scrape is unavailable.
+          description: Check the operator network, gateway process, and scrape credential configuration.
+      - alert: AutopilotGatewayServerErrors
+        expr: 'sum(rate(llm_autopilot_http_requests_total{status="5xx"}[5m])) / clamp_min(sum(rate(llm_autopilot_http_requests_total[5m])), 0.001) > 0.05 and sum(increase(llm_autopilot_http_requests_total[5m])) >= 20'
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: Gateway server error ratio is elevated with sufficient traffic.
+          description: Check gateway and provider execution traces before changing routing policies.
+      - alert: AutopilotQuotaAuthorityUnavailable
+        expr: 'sum(increase(llm_autopilot_operations_total{operation="quota.redis",result="unavailable"}[5m])) >= 3'
+        for: 3m
+        labels: {severity: critical}
+        annotations:
+          summary: Multiple quota authority operations are unavailable.
+          description: Check operator Redis connectivity and quota policy compatibility.
+      - alert: AutopilotFinancialWriteFailures
+        expr: 'sum(increase(llm_autopilot_operations_total{operation=~"finance.settle|finance.prepare",result=~"error|unavailable"}[5m])) >= 3'
+        for: 3m
+        labels: {severity: critical}
+        annotations:
+          summary: Financial operation failures require operator review.
+          description: Inspect unresolved ledger work. Preserve existing budget and dispatch safeguards.
+      - alert: AutopilotExporterDropsOrFailures
+        expr: 'sum(increase(llm_autopilot_telemetry_export_spans_total{result=~"failed|saturated|timeout"}[5m])) >= 10'
+        for: 3m
+        labels: {severity: warning}
+        annotations:
+          summary: The exporter reports failed or dropped telemetry.
+          description: Check collector availability and bounded exporter configuration.
+      - alert: AutopilotWorkerExecutionFailures
+        expr: 'sum(increase(llm_autopilot_operations_total{operation="worker.execute",result="failed"}[10m])) >= 3'
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: Durable verification worker failures increased.
+          description: Inspect existing worker evidence and settlement before authorizing recovery.

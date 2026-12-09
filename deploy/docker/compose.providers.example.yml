@@ -1,0 +1,8 @@
+# Select only providers explicitly allowed by the operator. This example enables OpenAI.
+services:
+  api:
+    secrets: [openai_api_key]
+  worker:
+    secrets: [openai_api_key]
+secrets:
+  openai_api_key: {file: "${AUTOPILOT_SECRET_DIR:?Set an operator secret directory}/openai_api_key"}

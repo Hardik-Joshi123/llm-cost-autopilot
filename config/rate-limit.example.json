@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "namespace": "local",
+  "revision": 1,
+  "ttl_seconds": 3600,
+  "quotas": [
+    {"dimension": "ingress", "per_minute": 600, "burst": 100},
+    {"dimension": "organization", "per_minute": 240, "burst": 30},
+    {"dimension": "project", "per_minute": 120, "burst": 20},
+    {"dimension": "credential", "per_minute": 60, "burst": 10}
+  ]
+}

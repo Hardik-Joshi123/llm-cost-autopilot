@@ -1,0 +1,161 @@
+{
+  "manifest": {
+    "mode": "rate-limit",
+    "environment": "disposable SQLite, Redis protocol simulation and mocked SDKs",
+    "deadline_seconds": 120,
+    "command": "python -B scripts/evaluate_security_hardening.py rate-limit --output-dir <fresh-directory>",
+    "sources": {
+      "scripts/evaluate_security_hardening.py": "4416ac2c741e81d92aff2aab6092bea11d8e176ea2570a16941c3f9c00169cfc",
+      "src/llm_cost_router/auth/__init__.py": "83d4cca6c65547c86e489dbff9791d6cd98092d82709033837b9eeb9cb70cdbf",
+      "src/llm_cost_router/auth/administration.py": "d7a87b4f83af1efe71e810e7071a27ea581f48d370be6157b52021e7ff0df5fe",
+      "src/llm_cost_router/auth/audit.py": "05a4c7b9706ddfec1050f4e892c4e530b5af6e1ddc697de00f7cda5d492aa830",
+      "src/llm_cost_router/auth/identity.py": "182b453246817bd396cb3b55d340cf862c207a878c760c691d7efea81fcb4cce",
+      "src/llm_cost_router/auth/maintenance.py": "09c4b4906774a2b60a697cc5768b3923f3d110b912eacdd42a41eb1eb7fdf1cf",
+      "src/llm_cost_router/auth/ownership.py": "d088dc50d06f8029c9f26530840b25d8145f2c8cfb3858f4febf53fe87122698",
+      "src/llm_cost_router/auth/permissions.py": "e00e0a9244fd13bba248692b4bf5cb1905e0fed0a50d979e2d5e0e1173c43ca1",
+      "src/llm_cost_router/auth/rate_limit.py": "1e0759e82077a364e96de89ea5e58fecbc963b82ce0fc3e69605a22f2af6ef6e",
+      "src/llm_cost_router/auth/runtime.py": "e5ee83bce0b2e2bdcd87aebf1c8d6488c7d208918201c353027ceaf694bb0014",
+      "src/llm_cost_router/auth/secrets.py": "6be632dd935cf10b57f08859bca33a1b3f7566db16ba6e310f73bf491775567d",
+      "src/llm_cost_router/benchmarking/security_hardening.py": "e802a4df23e9ec1581597f28551931228dc324938c9491f139b7ae0f44763f47",
+      "src/llm_cost_router/api/authentication.py": "57fb91926032d3fc86c197e805bd55cae7e2295fa941fbf4882c14c041d20d51",
+      "src/llm_cost_router/workers/runtime.py": "3aaac3f93b23fe34a0f05b5e6570ee1f10082d7b532d2b0a88412b32fa475f9e",
+      "src/llm_cost_router/database/security_models.py": "bd6cc45e5b0d74274af8ba3611c1ac533bbdd56e81c835111492dd6493376ffa"
+    }
+  },
+  "policy": "e3ad2b5df6be6fece3f05091d0b89b549d9a5c27da07aca2e597bb3d593bc76f",
+  "tenant": "8944d96a-bae9-4f1b-a6b3-609f4213898a",
+  "project": "f49d8ea9-39d5-40e0-ac29-fb89e961a53d",
+  "cases": [
+    {
+      "case": "original",
+      "status": 200,
+      "code": null,
+      "calls": 1,
+      "request": "1bce689f-f355-4766-be94-116ecff21f12",
+      "model": "gpt-4o-mini",
+      "output": "Mock answer original.",
+      "replay": false,
+      "challenge": null,
+      "ms": 204.6187999949325
+    },
+    {
+      "case": "replay",
+      "status": 200,
+      "code": null,
+      "calls": 0,
+      "request": "1bce689f-f355-4766-be94-116ecff21f12",
+      "model": "gpt-4o-mini",
+      "output": "Mock answer original.",
+      "replay": true,
+      "challenge": null,
+      "ms": 47.22740000579506
+    },
+    {
+      "case": "sse-denied",
+      "status": 429,
+      "code": "PLATFORM_RATE_LIMITED",
+      "calls": 0,
+      "request": null,
+      "model": null,
+      "output": null,
+      "replay": false,
+      "challenge": null,
+      "ms": 13.326700005563907
+    },
+    {
+      "case": "unavailable",
+      "status": 503,
+      "code": "RATE_LIMIT_UNAVAILABLE",
+      "calls": 0,
+      "request": null,
+      "model": null,
+      "output": null,
+      "replay": false,
+      "challenge": null,
+      "ms": 7.770000011078082
+    },
+    {
+      "case": "invalid",
+      "status": 401,
+      "code": "AUTHENTICATION_REQUIRED",
+      "calls": 0,
+      "request": null,
+      "model": null,
+      "output": null,
+      "replay": false,
+      "challenge": "Bearer",
+      "ms": 8.549099991796538
+    },
+    {
+      "case": "sse-accepted",
+      "status": 200,
+      "code": null,
+      "calls": 1,
+      "request": "d53bf77c-911f-44e1-989a-c7c96f0af8c3",
+      "model": "gpt-4o-mini",
+      "output": "Mock answer sse-accepted.",
+      "replay": false,
+      "challenge": null,
+      "ms": 137.22789999155793
+    }
+  ],
+  "metrics": {
+    "simultaneous": 11,
+    "accepted": 10,
+    "retry_after": 1,
+    "remaining_at_zero": 0,
+    "refill_3s": 6,
+    "statuses": {
+      "200": 3,
+      "429": 1,
+      "503": 1,
+      "401": 1
+    },
+    "retry_header_extra_check": 429,
+    "calls": 2,
+    "durable": {
+      "requests": 2,
+      "reservations": 2,
+      "attempts": 2,
+      "jobs": 0
+    },
+    "audit": {
+      "organization_bootstrapped": 1,
+      "project_created": 1,
+      "credential_issued": 1,
+      "budget_created": 1,
+      "budget_period_created": 1,
+      "authentication_accepted": 3,
+      "replay_access": 1,
+      "rate_limit_denied": 2,
+      "rate_limit_unavailable": 1,
+      "authentication_denied": 1
+    },
+    "local_ms": {
+      "ingress": {
+        "count": 6,
+        "mean": 0.02215000131400302,
+        "p50": 0.02425000275252387,
+        "p95": 0.02510000194888562,
+        "min": 0.012100004823878407,
+        "max": 0.02510000194888562
+      },
+      "authenticated": {
+        "count": 5,
+        "mean": 0.0267800030997023,
+        "p50": 0.026900001103058457,
+        "p95": 0.03090000245720148,
+        "min": 0.023300002794712782,
+        "max": 0.03090000245720148
+      }
+    },
+    "gateway_ms": {
+      "count": 6,
+      "mean": 69.78665000012067,
+      "p50": 30.277050005679484,
+      "p95": 204.6187999949325,
+      "min": 7.770000011078082,
+      "max": 204.6187999949325
+    }
+  }
+}
