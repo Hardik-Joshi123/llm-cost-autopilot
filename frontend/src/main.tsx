@@ -12,7 +12,7 @@ import { Badge, Notice } from './ui';
 import { CostPage, OverviewPage, RequestsPage, RequestPage } from './money-pages';
 import { BudgetPage, ProvidersPage, QualityPage, RoutingPage } from './operational-pages';
 import { Playground } from './playground';
-import { publicDemo } from './config';
+import { publicDemo, requireWorkspace } from './config';
 import './style.css';
 
 const groups = [
@@ -37,7 +37,7 @@ function App() {
   });
   const [active, setActive] = useState<{ scope: ClientScope; session: Session; projects: Project[] }>();
   const [available, setAvailable] = useState<Project[]>([]);
-  const [mode, setMode] = useState<'demo' | 'live' | 'connect'>('demo');
+  const [mode, setMode] = useState<'demo' | 'live' | 'connect'>(requireWorkspace ? 'connect' : 'demo');
   const [error, setError] = useState('');
   const [waiting, setWaiting] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -51,6 +51,7 @@ function App() {
   const location = useLocation();
   const isDemo = mode === 'demo';
   const isLive = mode === 'live';
+  const showLogin = !publicDemo && (mode === 'connect' || location.pathname === '/connect');
   const allowed = isDemo ? groups.flatMap(group => group.items.flatMap(item => item.permission ?? [])) : active?.session.permissions ?? [];
 
   useEffect(() => {
@@ -105,8 +106,8 @@ function App() {
   }
 
   const projectName = isDemo ? demoProject.name : available.find(project => project.id === active?.session.project)?.name ?? 'Select a project';
-  const crumb = groups.flatMap(group => group.items).find(item => item.path === location.pathname)?.name ??
-    (location.pathname.startsWith('/requests/') ? 'Request detail' : 'Connection');
+  const routeName = groups.flatMap(group => group.items).find(item => item.path === location.pathname)?.name;
+  const crumb = showLogin ? 'Connection' : routeName ?? (location.pathname.startsWith('/requests/') ? 'Request detail' : 'Overview');
   const projectMissing = isLive && !active?.session.project;
   function guard(permission: string, content: ReactNode) {
     if (isDemo || allowed.includes(permission)) return content;
@@ -124,16 +125,16 @@ function App() {
     <aside className={'sidebar' + (menu ? ' open' : '')}>
       <Link to="/" className="brand" onClick={() => setMenu(false)}><span className="brand-mark"><Zap size={19} fill="currentColor" /></span>
         <span><strong>Autopilot</strong><small>LLM Operations</small></span></Link>
-      <div className="workspace-name"><span className="avatar">{projectName.slice(0, 1).toUpperCase()}</span><span><strong>{projectName}</strong>
+      {(!requireWorkspace || isLive) && <><div className="workspace-name"><span className="avatar">{projectName.slice(0, 1).toUpperCase()}</span><span><strong>{projectName}</strong>
         <small>{isDemo ? 'Demo environment' : 'Project workspace'}</small></span></div>
       <nav aria-label="Main navigation">{groups.map(group => <div key={group.label} className="nav-group"><h2>{group.label}</h2>
         {group.items.filter(item => !item.permission || allowed.includes(item.permission)).map(item =>
           <NavLink key={item.path} to={item.path} end={item.path === '/'} onClick={() => setMenu(false)}>
-            <item.icon size={17} />{item.name}</NavLink>)}</div>)}</nav>
+            <item.icon size={17} />{item.name}</NavLink>)}</div>)}</nav></>}
       <div className="sidebar-footer"><div className="environment"><span className={isLive ? 'online signal' : 'signal'} />
-        {isLive ? 'Authenticated workspace' : 'Demo environment'}</div>
-        {!publicDemo && (isLive ? <button className="nav-action" onClick={() => reset('demo')}><LogOut size={17}/> Disconnect</button>
-          : <button className="nav-action" onClick={() => { reset('connect'); setMenu(false); }}><KeyRound size={17}/> Connect workspace</button>)}
+        {isLive ? 'Authenticated workspace' : isDemo ? 'Demo environment' : 'Signed out'}</div>
+        {!publicDemo && (isLive ? <button className="nav-action" onClick={() => reset(requireWorkspace ? 'connect' : 'demo')}><LogOut size={17}/> Disconnect</button>
+          : !requireWorkspace && <button className="nav-action" onClick={() => { reset('connect'); setMenu(false); }}><KeyRound size={17}/> Connect workspace</button>)}
         {!publicDemo && <span className="footer-help"><CircleHelp size={14}/> Keys stay in this tab’s memory.</span>}
       </div>
     </aside>
@@ -173,8 +174,8 @@ function App() {
             <label>Until (exclusive)<input name="to" type="date" required defaultValue={dates.end}/></label><button className="button">Apply</button>
             <button type="button" className="button secondary" onClick={() => setDateOpen(false)}>Close</button></form>}
         </div>}
-        {!publicDemo && (mode === 'connect' || location.pathname === '/connect')
-          ? <Connect waiting={waiting} error={error} onConnect={key => void connect(key)} onDemo={() => reset('demo')} />
+        {showLogin
+          ? <Connect waiting={waiting} error={error} onConnect={key => void connect(key)} onDemo={requireWorkspace ? undefined : () => reset('demo')} />
           : waiting ? <Notice kind="loading" message="Verifying project scope…" />
             : projectMissing ? <Notice message="Choose an authorized project in the top bar to load workspace data." />
               : <WorkspaceProvider key={scopeVersion} value={{ demo: isDemo, scope: active?.scope ?? null, permissions: allowed,
@@ -199,7 +200,7 @@ function App() {
   </div>;
 }
 
-function Connect({ waiting, error, onConnect, onDemo }: { waiting: boolean; error: string; onConnect: (key: string) => void; onDemo: () => void }) {
+function Connect({ waiting, error, onConnect, onDemo }: { waiting: boolean; error: string; onConnect: (key: string) => void; onDemo?: () => void }) {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const input = event.currentTarget.elements.namedItem('platformKey') as HTMLInputElement;
@@ -214,7 +215,7 @@ function Connect({ waiting, error, onConnect, onDemo }: { waiting: boolean; erro
       <p className="field-note">The key is cleared on refresh and disconnect. Provider keys are never needed here.</p>
       {error && <Notice kind="error" message={error}/>}
       <button className="button primary" disabled={waiting}>{waiting ? 'Connecting…' : 'Connect'}<ArrowRight size={16}/></button>
-    </form><button className="text-button" onClick={onDemo}>Open demo workspace</button>
+    </form>{onDemo && <button className="text-button" onClick={onDemo}>Open demo workspace</button>}
   </section>;
 }
 
