@@ -108,7 +108,7 @@ def migrate(cfg: Settings, prepared: str) -> None:
         engine.dispose()
 
 
-def compose_app(api: ASGIApp, dist: Path, cfg: Settings) -> ASGIApp:
+def compose_app(api: ASGIApp, dist: Path, cfg: Settings, *, maintenance: bool = False) -> ASGIApp:
     index_file = dist / "index.html"
     if not index_file.is_file():
         raise ValueError("The console build is missing.")
@@ -148,6 +148,9 @@ def compose_app(api: ASGIApp, dist: Path, cfg: Settings) -> ASGIApp:
             await send(message)
 
         if path.startswith("/v1/") or path == "/v1":
+            if maintenance:
+                await Response(status_code=503, headers={"Retry-After": "60"})(scope, receive, protect)
+                return
             # Preserve proxy headers for the application's unattributed ingress quota.
             await api(scope, receive, protect)
         else:
@@ -163,6 +166,7 @@ def main() -> None:
     if args.prepare_owner_key:
         print(prepare_owner_key(args.prepare_owner_key))
         return
+    stage = "configuration"
     try:
         environ["PROJECT_ROOT"] = str(Path(__file__).resolve().parents[1])
         seed = environ["AUTOPILOT_RENDER_REPLAY_SEED"]
@@ -173,14 +177,36 @@ def main() -> None:
         cfg = get_settings()
         if not cfg.is_production or cfg.tenant_mode != "authenticated":
             raise ValueError("Render requires authenticated production settings.")
+        stage = "quota connectivity"
         _check_redis(cfg)
-        migrate(cfg, environ["AUTOPILOT_RENDER_OWNER_VERIFIER"])
+        prepared = environ["AUTOPILOT_RENDER_OWNER_VERIFIER"]
+        if dsn := environ.get("AUTOPILOT_NEON_DATABASE_URL"):
+            stage = "Neon database transfer"
+            from render_postgres import TLS, copy_to_neon, neon_settings
+
+            target = neon_settings(cfg, dsn)
+            copy_to_neon(cfg, target, prepared)
+            environ.update({
+                "POSTGRES_HOST": target.postgres_host, "POSTGRES_PORT": str(target.postgres_port),
+                "POSTGRES_DB": target.postgres_db, "POSTGRES_USER": target.postgres_user,
+                "POSTGRES_PASSWORD": target.postgres_password.get_secret_value(),
+                "PGSSLMODE": TLS["sslmode"], "PGSSLROOTCERT": TLS["sslrootcert"],
+                "PGCHANNELBINDING": TLS["channel_binding"],
+            })
+            reload_settings()
+            cfg = get_settings()
+            stage = "Neon schema verification"
+            _check_schema(cfg)
+        else:
+            stage = "Render schema provisioning"
+            migrate(cfg, prepared)
     except Exception:
-        raise SystemExit("Render startup preflight failed. Check database, quota and bootstrap configuration.") from None
+        raise SystemExit(f"Render startup preflight failed during {stage}.") from None
 
     from llm_cost_router.api.app import app
 
-    console = compose_app(app, cfg.project_root / "frontend" / "dist", cfg)
+    console = compose_app(app, cfg.project_root / "frontend" / "dist", cfg,
+                          maintenance=environ.get("AUTOPILOT_DATABASE_MAINTENANCE") == "true")
     uvicorn.run(console, host="0.0.0.0", port=int(environ.get("PORT", "10000")), workers=1,
                 proxy_headers=False, access_log=False, server_header=False, timeout_keep_alive=5,
                 timeout_graceful_shutdown=30)
