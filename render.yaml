@@ -41,28 +41,8 @@ services:
         value: trusted_scope
       - key: AUTOPILOT_RENDER_REPLAY_SEED
         generateValue: true
-      - key: AUTOPILOT_RENDER_OWNER_VERIFIER
+      - key: AUTOPILOT_NEON_DATABASE_URL
         sync: false
-      - key: POSTGRES_HOST
-        fromDatabase:
-          name: autopilot-hardik-db
-          property: host
-      - key: POSTGRES_PORT
-        fromDatabase:
-          name: autopilot-hardik-db
-          property: port
-      - key: POSTGRES_DB
-        fromDatabase:
-          name: autopilot-hardik-db
-          property: database
-      - key: POSTGRES_USER
-        fromDatabase:
-          name: autopilot-hardik-db
-          property: user
-      - key: POSTGRES_PASSWORD
-        fromDatabase:
-          name: autopilot-hardik-db
-          property: password
       - key: REDIS_HOST
         fromService:
           type: keyvalue
@@ -79,11 +59,3 @@ services:
     region: singapore
     ipAllowList: []
     maxmemoryPolicy: noeviction
-
-databases:
-  - name: autopilot-hardik-db
-    databaseName: autopilot
-    plan: free
-    region: singapore
-    postgresMajorVersion: '16'
-    ipAllowList: []

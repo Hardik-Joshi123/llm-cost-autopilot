@@ -1,5 +1,7 @@
 """Run the authenticated console and API on a single Render web instance."""
 
+from __future__ import annotations
+
 import argparse
 import re
 from base64 import urlsafe_b64encode
@@ -10,6 +12,7 @@ from os import O_CREAT, O_EXCL, O_WRONLY, environ, fdopen
 from os import open as open_file
 from pathlib import Path
 from secrets import token_urlsafe
+from typing import TYPE_CHECKING
 from uuid import UUID, uuid4
 
 import uvicorn
@@ -26,13 +29,8 @@ from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from llm_cost_router.auth.administration import TenantAdmin
-from llm_cost_router.auth.audit import Event
-from llm_cost_router.auth.identity import _digest
-from llm_cost_router.auth.runtime import TenantRuntime
-from llm_cost_router.database.identity_models import ApiCredential, Organization
-from llm_cost_router.deployment import _MIGRATION_LOCK, _alembic, _check_redis, _check_schema, _database
-from llm_cost_router.settings import Settings, get_settings, reload_settings
+if TYPE_CHECKING:
+    from llm_cost_router.settings import Settings
 
 
 VERIFIER = re.compile(r"([a-f0-9]{32}):([a-f0-9]{64})", re.ASCII)
@@ -48,6 +46,8 @@ CSP = (
 
 def prepare_owner_key(output: Path) -> str:
     """Write the random platform key locally and return only its ID and verifier."""
+    from llm_cost_router.auth.identity import _digest
+
     key_id = uuid4().hex
     token = f"llm22_{key_id}_{token_urlsafe(32)}"
     with fdopen(open_file(output, O_WRONLY | O_CREAT | O_EXCL, 0o600), "w", encoding="ascii") as key_file:
@@ -56,6 +56,11 @@ def prepare_owner_key(output: Path) -> str:
 
 
 def provision(connection: Connection, cfg: Settings, prepared: str) -> None:
+    from llm_cost_router.auth.administration import TenantAdmin
+    from llm_cost_router.auth.audit import Event
+    from llm_cost_router.auth.runtime import TenantRuntime
+    from llm_cost_router.database.identity_models import ApiCredential, Organization
+
     match = VERIFIER.fullmatch(prepared)
     if match is None:
         raise ValueError("Invalid operator-provided credential verifier.")
@@ -95,6 +100,8 @@ def provision(connection: Connection, cfg: Settings, prepared: str) -> None:
 
 
 def migrate(cfg: Settings, prepared: str) -> None:
+    from llm_cost_router.deployment import _MIGRATION_LOCK, _alembic, _database
+
     engine = _database(cfg)
     try:
         with engine.begin() as connection:
@@ -109,6 +116,8 @@ def migrate(cfg: Settings, prepared: str) -> None:
 
 
 def compose_app(api: ASGIApp, dist: Path, cfg: Settings, *, maintenance: bool = False) -> ASGIApp:
+    from llm_cost_router.deployment import _check_redis, _check_schema
+
     index_file = dist / "index.html"
     if not index_file.is_file():
         raise ValueError("The console build is missing.")
@@ -173,39 +182,28 @@ def main() -> None:
         if len(seed) < 32:
             raise ValueError("Replay seed is too short.")
         environ["REQUEST_IDEMPOTENCY_KEY"] = urlsafe_b64encode(sha256(seed.encode()).digest()).decode("ascii")
-        reload_settings()
+        dsn = environ.get("AUTOPILOT_NEON_DATABASE_URL")
+        if dsn:
+            from render_postgres import neon_environment
+
+            stage = "Neon connection configuration"
+            environ.update(neon_environment(dsn))
+
+        from llm_cost_router.deployment import _check_redis, _check_schema
+        from llm_cost_router.settings import get_settings
+
         cfg = get_settings()
         if not cfg.is_production or cfg.tenant_mode != "authenticated":
             raise ValueError("Render requires authenticated production settings.")
         stage = "quota connectivity"
         _check_redis(cfg)
-        prepared = environ["AUTOPILOT_RENDER_OWNER_VERIFIER"]
-        dsn = environ.get("AUTOPILOT_NEON_DATABASE_URL")
-        if dsn and environ.get("AUTOPILOT_NEON_TRANSFER") == "true":
-            stage = "Neon connection configuration"
-            from render_postgres import TLS, copy_to_neon, neon_settings
-
-            target = neon_settings(cfg, dsn)
-            stage = "Neon database transfer"
-            copy_to_neon(cfg, target, prepared)
-            environ.update({
-                "POSTGRES_HOST": target.postgres_host, "POSTGRES_PORT": str(target.postgres_port),
-                "POSTGRES_DB": target.postgres_db, "POSTGRES_USER": target.postgres_user,
-                "POSTGRES_PASSWORD": target.postgres_password.get_secret_value(),
-                "PGSSLMODE": TLS["sslmode"], "PGSSLROOTCERT": TLS["sslrootcert"],
-                "PGCHANNELBINDING": TLS["channel_binding"],
-            })
-            reload_settings()
-            cfg = get_settings()
+        if dsn:
             stage = "Neon schema verification"
             _check_schema(cfg)
+            print("Hosted database ready on Neon with verified TLS.", flush=True)
         else:
-            if dsn:
-                from render_postgres import neon_settings, probe_neon
-
-                probe_neon(neon_settings(cfg, dsn))
             stage = "Render schema provisioning"
-            migrate(cfg, prepared)
+            migrate(cfg, environ["AUTOPILOT_RENDER_OWNER_VERIFIER"])
     except Exception as error:
         sqlstate = getattr(getattr(error, "orig", error), "pgcode", None)
         code = sqlstate if isinstance(sqlstate, str) and re.fullmatch(r"[0-9A-Z]{5}", sqlstate) else "none"
