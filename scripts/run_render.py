@@ -180,7 +180,8 @@ def main() -> None:
         stage = "quota connectivity"
         _check_redis(cfg)
         prepared = environ["AUTOPILOT_RENDER_OWNER_VERIFIER"]
-        if dsn := environ.get("AUTOPILOT_NEON_DATABASE_URL"):
+        dsn = environ.get("AUTOPILOT_NEON_DATABASE_URL")
+        if dsn and environ.get("AUTOPILOT_NEON_TRANSFER") == "true":
             stage = "Neon connection configuration"
             from render_postgres import TLS, copy_to_neon, neon_settings
 
@@ -199,6 +200,10 @@ def main() -> None:
             stage = "Neon schema verification"
             _check_schema(cfg)
         else:
+            if dsn:
+                from render_postgres import neon_settings, probe_neon
+
+                probe_neon(neon_settings(cfg, dsn))
             stage = "Render schema provisioning"
             migrate(cfg, prepared)
     except Exception as error:

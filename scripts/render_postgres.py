@@ -1,6 +1,7 @@
 """Copy a quiesced Render PostgreSQL database to the hosted Neon database."""
 
 import re
+from contextlib import closing
 from tempfile import TemporaryFile
 from typing import cast
 from uuid import UUID
@@ -9,6 +10,7 @@ from alembic import command
 from alembic.migration import MigrationContext
 from alembic.script import ScriptDirectory
 from psycopg2.extensions import cursor, parse_dsn
+from psycopg2 import connect
 from pydantic import SecretStr
 from sqlalchemy import MetaData, create_engine, func, select, text
 from sqlalchemy.pool import NullPool
@@ -21,6 +23,32 @@ from llm_cost_router.settings import Settings
 
 NEON_HOST = re.compile(r"ep-[a-z0-9-]+(?:\.[a-z0-9-]+)+\.neon\.tech", re.ASCII)
 TLS = {"sslmode": "verify-full", "sslrootcert": "/etc/ssl/certs/ca-certificates.crt", "channel_binding": "require"}
+
+
+def probe_neon(target: Settings) -> None:
+    """Classify connection failures without emitting a connection string or exception body."""
+    try:
+        with closing(connect(**target.get_postgres_connection_params(), **TLS)) as connection:
+            with connection.cursor() as query:
+                query.execute("SELECT 1")
+    except Exception as error:
+        message = str(error).casefold()
+        patterns = {
+            "password authentication failed": "credential rejected",
+            "channel binding": "channel binding unavailable",
+            "root certificate file": "trust store unavailable",
+            "certificate verify failed": "TLS certificate verification failed",
+            "could not translate host name": "DNS lookup failed",
+            "timeout": "connection timed out",
+            "network is unreachable": "network route unavailable",
+            "connection refused": "connection refused",
+            "endpoint id is not specified": "endpoint routing information unavailable",
+            "server closed the connection unexpectedly": "remote connection closed",
+        }
+        reason = next((label for match, label in patterns.items() if match in message), type(error).__name__)
+        print(f"Neon connectivity probe failed: {reason}.", flush=True)
+    else:
+        print("Neon connectivity probe passed with verified TLS.", flush=True)
 
 
 def neon_settings(source: Settings, dsn: str) -> Settings:
