@@ -46,6 +46,7 @@ def copy_to_neon(source: Settings, target: Settings, verifier: str) -> None:
                                   connect_args=TLS)
     try:
         with target_engine.begin() as destination:
+            print("Neon TLS connection verified.", flush=True)
             destination.execute(text("SET LOCAL lock_timeout = '15s'"))
             destination.execute(text("SELECT pg_advisory_xact_lock(:lock)"), {"lock": _MIGRATION_LOCK})
             migration = _alembic(target)
@@ -58,10 +59,12 @@ def copy_to_neon(source: Settings, target: Settings, verifier: str) -> None:
 
             migration.attributes["connection"] = destination
             command.upgrade(migration, "head")
+            print("Neon migration schema prepared.", flush=True)
             with source_engine.connect().execution_options(isolation_level="REPEATABLE READ") as origin:
                 origin.execute(text("SET TRANSACTION READ ONLY"))
                 if MigrationContext.configure(origin).get_current_heads() != expected or origin.scalar(credential) != digest:
                     raise ValueError("Source schema or workspace credential does not match.")
+                print("Render source schema and credential verified.", flush=True)
                 source_schema, target_schema = MetaData(), MetaData()
                 source_schema.reflect(bind=origin, schema="public")
                 target_schema.reflect(bind=destination, schema="public")

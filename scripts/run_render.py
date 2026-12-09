@@ -181,10 +181,11 @@ def main() -> None:
         _check_redis(cfg)
         prepared = environ["AUTOPILOT_RENDER_OWNER_VERIFIER"]
         if dsn := environ.get("AUTOPILOT_NEON_DATABASE_URL"):
-            stage = "Neon database transfer"
+            stage = "Neon connection configuration"
             from render_postgres import TLS, copy_to_neon, neon_settings
 
             target = neon_settings(cfg, dsn)
+            stage = "Neon database transfer"
             copy_to_neon(cfg, target, prepared)
             environ.update({
                 "POSTGRES_HOST": target.postgres_host, "POSTGRES_PORT": str(target.postgres_port),
@@ -200,8 +201,10 @@ def main() -> None:
         else:
             stage = "Render schema provisioning"
             migrate(cfg, prepared)
-    except Exception:
-        raise SystemExit(f"Render startup preflight failed during {stage}.") from None
+    except Exception as error:
+        sqlstate = getattr(getattr(error, "orig", error), "pgcode", None)
+        code = sqlstate if isinstance(sqlstate, str) and re.fullmatch(r"[0-9A-Z]{5}", sqlstate) else "none"
+        raise SystemExit(f"Render startup preflight failed during {stage} ({type(error).__name__}, SQLSTATE {code}).") from None
 
     from llm_cost_router.api.app import app
 
