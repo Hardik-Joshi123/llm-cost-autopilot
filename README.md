@@ -22,7 +22,7 @@
 ![Providers](https://img.shields.io/badge/Provider%20integrations-4-6554C0)
 ![Status](https://img.shields.io/badge/Validation-Offline%20verified%20%7C%20live%20pending-D97706)
 
-[Live demo](https://hardik-joshi123.github.io/llm-cost-autopilot/) · [Architecture](#architecture) · [Benchmarks](#measured-results) · [Quick start](#getting-started) · [Engineering decisions](#engineering-decisions)
+[Live app](https://llm-cost-autopilot-hardik.onrender.com/) · [Sample dashboard](https://hardik-joshi123.github.io/llm-cost-autopilot/) · [Architecture](#architecture) · [Benchmarks](#measured-results) · [Quick start](#getting-started)
 
 </div>
 
@@ -53,7 +53,9 @@ A cheaper model is not necessarily cheaper for the **entire workflow**. Retries,
 
 ## The console
 
-The [public demo](https://hardik-joshi123.github.io/llm-cost-autopilot/) uses synthetic data and runs without a backend or credentials. Use the [local console guide](docs/local-console.md) to try authenticated mock inference and request accounting.
+The **live app** runs React and FastAPI on Render with Neon PostgreSQL. An issued platform API key opens the authenticated workspace and its dashboards. Live model generation requires server-side provider credentials. [Open the live app](https://llm-cost-autopilot-hardik.onrender.com/)
+
+The **sample dashboard** opens without credentials and uses synthetic data. The local console guide walks through authenticated mock inference and request accounting. [Sample dashboard](https://hardik-joshi123.github.io/llm-cost-autopilot/) · [Local console guide](docs/local-console.md)
 
 <table>
 <tr>
