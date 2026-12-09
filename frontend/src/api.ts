@@ -1,3 +1,5 @@
+import { publicDemo } from './config';
+
 export class ApiError extends Error {
   constructor(readonly status: number, readonly code: string = '', readonly retryAfter: string | null = null) {
     super(status === 401 ? 'Your key was rejected or expired. Reconnect to continue.'
@@ -15,6 +17,7 @@ export class ApiError extends Error {
 export type ClientScope = { key: string; project: string | null; signal: AbortSignal };
 
 export async function call(scope: ClientScope, path: string, init: RequestInit = {}): Promise<Response> {
+  if (publicDemo) throw new Error('The public demo has no backend connection.');
   if (!/^\/v1\/[\w/-]+(?:\?.*)?$/.test(path) || path.includes('..')) throw new Error('Invalid API route.');
   const headers = new Headers(init.headers);
   headers.set('Authorization', 'Bearer ' + scope.key);

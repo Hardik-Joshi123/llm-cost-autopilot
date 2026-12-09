@@ -22,7 +22,7 @@
 ![Providers](https://img.shields.io/badge/Provider%20integrations-4-6554C0)
 ![Status](https://img.shields.io/badge/Validation-Offline%20verified%20%7C%20live%20pending-D97706)
 
-[Console](#the-console) · [Architecture](#architecture) · [Benchmarks](#measured-results) · [Quick start](#getting-started) · [Engineering decisions](#engineering-decisions)
+[Live demo](https://hardik-joshi123.github.io/llm-cost-autopilot/) · [Architecture](#architecture) · [Benchmarks](#measured-results) · [Quick start](#getting-started) · [Engineering decisions](#engineering-decisions)
 
 </div>
 
@@ -53,6 +53,7 @@ A cheaper model is not necessarily cheaper for the **entire workflow**. Retries,
 
 ## The console
 
+The [public demo](https://hardik-joshi123.github.io/llm-cost-autopilot/) uses synthetic data and runs without a backend or credentials. Use the [local console guide](docs/local-console.md) to try authenticated mock inference and request accounting.
 
 <table>
 <tr>

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Activity, ArrowUpRight, BarChart3, CircleDollarSign, Clock3, GitFork, Layers3, Radar, ReceiptText, ShieldCheck } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { Cost, RequestDetail, RequestRow } from './contracts';
+import { publicDemo } from './config';
 import { demoCost, demoQuality, demoRequest, demoRequests } from './demo';
 import { Badge, Kpi, Notice, Page, Panel, Resource, Table, date, money, name, rate } from './ui';
 import { useResource, useWorkspace } from './workspace';
@@ -79,7 +80,7 @@ export function OverviewPage({ project }: { project: string }) {
   const recent = useResource('/v1/console/requests?limit=5', demoRequests, 'usage:read');
   const quality = useResource('/v1/console/quality', demoQuality, 'quality:read');
   return <Page title="Overview" subtitle="Monitor cost, routing, and quality across your LLM workload."
-    action={<div className="heading-actions">{demo && <Link to="/connect" className="button secondary">Connect workspace <ArrowUpRight size={15}/></Link>}
+    action={<div className="heading-actions">{demo && !publicDemo && <Link to="/connect" className="button secondary">Connect workspace <ArrowUpRight size={15}/></Link>}
       {(demo || permissions.includes('inference:execute')) && <Link to="/playground" className="button primary">Open playground <ArrowUpRight size={15}/></Link>}</div>}>
     <div className="scope-strip"><span><span className="signal online"/>{project}</span><span className="scope-divider"/>
       <span><Clock3 size={14}/>{demo ? 'Sample period · Dec 1–7, 2026' : 'Current filter · UTC'}</span></div>

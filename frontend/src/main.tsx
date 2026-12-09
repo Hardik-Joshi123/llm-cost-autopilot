@@ -1,6 +1,6 @@
 import { StrictMode, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Activity, ArrowRight, CalendarDays, CircleHelp, Clock3, Command, CreditCard, Database,
   FlaskConical, GitFork, KeyRound, LayoutGrid, ListTree, LogOut, Menu, Moon, RefreshCw, ShieldCheck,
   Sun, Wallet, X, Zap } from 'lucide-react';
@@ -12,6 +12,7 @@ import { Badge, Notice } from './ui';
 import { CostPage, OverviewPage, RequestsPage, RequestPage } from './money-pages';
 import { BudgetPage, ProvidersPage, QualityPage, RoutingPage } from './operational-pages';
 import { Playground } from './playground';
+import { publicDemo } from './config';
 import './style.css';
 
 const groups = [
@@ -113,7 +114,12 @@ function App() {
   }
 
   return <div className="app-shell">
-    <a className="skip" href="#main-content">Skip to content</a>
+    <a className="skip" href="#main-content" onClick={event => {
+      if (publicDemo) {
+        event.preventDefault();
+        document.getElementById('main-content')?.focus();
+      }
+    }}>Skip to content</a>
     {menu && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setMenu(false)} />}
     <aside className={'sidebar' + (menu ? ' open' : '')}>
       <Link to="/" className="brand" onClick={() => setMenu(false)}><span className="brand-mark"><Zap size={19} fill="currentColor" /></span>
@@ -126,9 +132,9 @@ function App() {
             <item.icon size={17} />{item.name}</NavLink>)}</div>)}</nav>
       <div className="sidebar-footer"><div className="environment"><span className={isLive ? 'online signal' : 'signal'} />
         {isLive ? 'Authenticated workspace' : 'Demo environment'}</div>
-        {isLive ? <button className="nav-action" onClick={() => reset('demo')}><LogOut size={17}/> Disconnect</button>
-          : <button className="nav-action" onClick={() => { reset('connect'); setMenu(false); }}><KeyRound size={17}/> Connect workspace</button>}
-        <span className="footer-help"><CircleHelp size={14}/> Keys stay in this tab’s memory.</span>
+        {!publicDemo && (isLive ? <button className="nav-action" onClick={() => reset('demo')}><LogOut size={17}/> Disconnect</button>
+          : <button className="nav-action" onClick={() => { reset('connect'); setMenu(false); }}><KeyRound size={17}/> Connect workspace</button>)}
+        {!publicDemo && <span className="footer-help"><CircleHelp size={14}/> Keys stay in this tab’s memory.</span>}
       </div>
     </aside>
     <div className="body-shell">
@@ -167,7 +173,7 @@ function App() {
             <label>Until (exclusive)<input name="to" type="date" required defaultValue={dates.end}/></label><button className="button">Apply</button>
             <button type="button" className="button secondary" onClick={() => setDateOpen(false)}>Close</button></form>}
         </div>}
-        {mode === 'connect' || location.pathname === '/connect'
+        {!publicDemo && (mode === 'connect' || location.pathname === '/connect')
           ? <Connect waiting={waiting} error={error} onConnect={key => void connect(key)} onDemo={() => reset('demo')} />
           : waiting ? <Notice kind="loading" message="Verifying project scope…" />
             : projectMissing ? <Notice message="Choose an authorized project in the top bar to load workspace data." />
@@ -175,6 +181,7 @@ function App() {
                 window: windowRange, start: dates.start, end: dates.end, replay: active?.session.replay_enabled ?? false, revision }}>
                 <Routes>
                   <Route path="/" element={<OverviewPage project={projectName}/>} />
+                  {publicDemo && <Route path="/connect" element={<Navigate to="/" replace/>} />}
                   <Route path="/playground" element={guard('inference:execute', <Playground/>)} />
                   <Route path="/cost" element={guard('usage:read', <CostPage/>)} />
                   <Route path="/requests" element={guard('usage:read', <RequestsPage/>)} />
@@ -211,4 +218,5 @@ function Connect({ waiting, error, onConnect, onDemo }: { waiting: boolean; erro
   </section>;
 }
 
-createRoot(document.getElementById('root')!).render(<StrictMode><BrowserRouter><App/></BrowserRouter></StrictMode>);
+const Router = publicDemo ? HashRouter : BrowserRouter;
+createRoot(document.getElementById('root')!).render(<StrictMode><Router><App/></Router></StrictMode>);

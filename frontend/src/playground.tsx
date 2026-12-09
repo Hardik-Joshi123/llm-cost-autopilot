@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, CircleStop, FlaskConical, Play, Repeat2, ThumbsDown, ThumbsUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ApiError, call, consumeStream, explain, read } from './api';
+import { publicDemo } from './config';
 import type { RequestDetail } from './contracts';
 import { Badge, Notice, Page, Panel, money } from './ui';
 import { useWorkspace } from './workspace';
@@ -153,7 +154,9 @@ export function Playground() {
 
   return <Page title="Playground" subtitle="Run an explicit completion in your selected project and inspect its response.">
     <div className="two-grid playground-grid"><Panel title="Request" note="The gateway selects an eligible model for this input.">
-      {workspace.demo && <div className="information"><FlaskConical size={16}/>Demo mode cannot send inference. <Link to="/connect">Connect a workspace</Link></div>}
+      {workspace.demo && <div className="information"><FlaskConical size={16}/>{publicDemo
+        ? 'The public demo uses sample data. Inference is available in the local workspace.'
+        : <>Demo mode cannot send inference. <Link to="/connect">Connect a workspace</Link></>}</div>}
       <form onSubmit={submit} className="stack-form">
         <div className="segment" aria-label="Request input mode">
           <button type="button" aria-pressed={mode === 'text'} onClick={() => setMode('text')}>Prompt</button>
