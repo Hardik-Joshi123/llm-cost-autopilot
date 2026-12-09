@@ -55,6 +55,8 @@ A cheaper model is not necessarily cheaper for the **entire workflow**. Retries,
 
 The **live app** runs React and FastAPI on Render with Neon PostgreSQL. An issued platform API key opens the authenticated workspace and its dashboards. Live model generation requires server-side provider credentials. [Open the live app](https://llm-cost-autopilot-hardik.onrender.com/)
 
+We migrated 35 application tables and 42 rows from Render PostgreSQL to Neon Free. The cutover preserved the existing app URL, platform key, project and budget. Render connects to Neon over certificate-verified TLS, with the connection string stored as a server-side secret. The live app no longer depends on Render PostgreSQL's 30-day database limit. Neon Free quotas apply. [Neon Free plan](https://neon.com/pricing)
+
 The **sample dashboard** opens without credentials and uses synthetic data. The local console guide walks through authenticated mock inference and request accounting. [Sample dashboard](https://hardik-joshi123.github.io/llm-cost-autopilot/) · [Local console guide](docs/local-console.md)
 
 <table>
@@ -407,6 +409,6 @@ The browser suite requires the supported browser and backend fixture prerequisit
 
 <div align="center">
 
-**Hardik Joshi** · [GitHub](https://github.com/Hardik-Joshi123)
+**Hardik Joshi** · [GitHub](https://github.com/Hardik-Joshi123) · [MIT License](LICENSE)
 
 </div>
